@@ -60,7 +60,7 @@ jobs:
           exit 0
 
       - name: Utwórz Issue przy błędzie kaskady/skryptu
-        if: steps.update.outputs.exit_code != '0'
+        if: steps.update.outputs.exit_code != '0' && !inputs.dry_run
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -99,14 +99,15 @@ jobs:
       - name: Czy są nowe dane?
         id: check
         run: |
-          if git diff --quiet -- prototyp/data/processed/talent_published.json prototyp/data/processed/talent_w_walutach.csv; then
-            echo "nowe=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "nowe=true" >> "$GITHUB_OUTPUT"
+          if ! git diff --quiet -- prototyp/data/processed/talent_published.json prototyp/data/processed/talent_w_walutach.csv; then
+            echo "strona=true" >> "$GITHUB_OUTPUT"
+          fi
+          if ! git diff --quiet -- prototyp/data/first_prints_pln.json prototyp/data/processed/talent_published.json prototyp/data/processed/talent_w_walutach.csv; then
+            echo "dane=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Builder strony (build_strona.py)
-        if: steps.check.outputs.nowe == 'true'
+        if: steps.check.outputs.strona == 'true'
         working-directory: prototyp
         run: python src/build_strona.py
 
@@ -119,7 +120,7 @@ jobs:
           git diff --stat
 
       - name: Commit i push
-        if: steps.check.outputs.nowe == 'true' && github.event.inputs.dry_run != 'true'
+        if: steps.check.outputs.dane == 'true' && !inputs.dry_run
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -134,12 +135,14 @@ jobs:
             prototyp/data/processed/talent_anchors.json \
             prototyp/data/processed/talent_published.json \
             prototyp/data/processed/talent_w_walutach.csv \
-            index.html talent_strona.html whitepaper.html wprowadzenie.html \
+            index.html talent_strona.html whitepaper.html wprowadzenie.html faq.html \
             regula_publikacyjna.html wyscig_kandydatow.html \
             wyniki_test_stulecia_usa.html wyniki_kruche_gospodarki.html \
-            wyniki_talent_dwustronny.html tip.html
+            wyniki_talent_dwustronny.html walidacja_wag_talenta.html tip.html
 
-          if [ -z "$MONTH_VAL" ]; then
+          if [ "${{ steps.check.outputs.strona }}" != 'true' ]; then
+            git commit -m "Zapisz nowe dane wejściowe GUS"
+          elif [ -z "$MONTH_VAL" ]; then
             git commit -m "Aktualizacja przeliczeń walut TLN"
           elif [ -n "$ALERTS" ]; then
             git commit -m "Kotwica TLN-PLN za ${MONTH_VAL}" -m "$ALERTS"

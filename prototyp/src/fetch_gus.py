@@ -51,8 +51,9 @@ CPI_TABLE_URL = (
     "miesieczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych-od-1982-roku/"
 )
 CPI_CSV_LINK_RE = re.compile(
-    r'href="(/download/[^"]*/'
-    r'miesiecznewskaznikicentowarowiuslugkonsumpcyjnychod1982roku(?:_\d+)?\.csv)"',
+    r'''href\s*=\s*["'](/download/[^"']*/'''
+    r'miesieczne_?wskazniki_?cen_?towarow_?i_?uslug_?konsumpcyjnych_?od_?1982_?roku'
+    r'''(?:_+\d+)*\.csv)["']''',
     re.IGNORECASE,
 )
 CPI_SOURCE_NAME = (

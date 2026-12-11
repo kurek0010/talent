@@ -23,8 +23,10 @@ cron `0 9 25 * *` (25. dnia miesiąca, 09:00 UTC):
    Kaskada awaryjna: 1 brakujący miesiąc CPI = carry-forward ostatniej dynamiki
    + alert; 2 kolejne braki = przerwanie **bez** publikacji (Issue w repo).
 3. `prototyp/src/update_fx.py` — uzupełnia przeliczenia na podstawie kursów NBP, po czym `prototyp/src/build_strona.py` przebudowuje stronę.
-4. Commit (`github-actions[bot]`) i push — **tylko gdy są nowe kotwice**;
-   komunikat: `Kotwica TLN-PLN za YYYY-MM: <wartość>` + alerty.
+4. Workflow zapisuje nowe dane wejściowe GUS również wtedy, gdy kolejna
+   kotwica nie jest jeszcze wymagana. Po zmianie kotwic lub przeliczeń NBP
+   zapisuje również wygenerowaną stronę. Commit z nową kotwicą ma tytuł
+   `Kotwica TLN-PLN za YYYY-MM: <wartość>` i zawiera ewentualne alerty.
 
 **Ręczne uruchomienie:** zakładka Actions → „Publikacja kotwicy TLN-PLN" →
 Run workflow (opcjonalnie zaznacz `dry_run`, żeby zobaczyć podgląd zmian bez
