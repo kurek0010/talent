@@ -87,14 +87,18 @@
     return;
   }
 
-  const form = document.getElementById('contract-form');
+  const calculator = document.getElementById('contract-form');
   const rates = JSON.parse(document.getElementById('contract-rates').textContent);
-  const fields = form.elements;
+  const amountField = calculator.querySelector('[name="amount"]');
+  const startField = calculator.querySelector('[name="start"]');
+  const endField = calculator.querySelector('[name="end"]');
+  const modeButtons = calculator.querySelectorAll('[data-contract-mode]');
+  let mode = 'invoice';
   const months = Object.keys(rates).sort();
   const firstDay = `${months[0]}-01`;
   const [lastYear, lastMonth] = months.at(-1).split('-').map(Number);
   const lastDay = new Date(Date.UTC(lastYear, lastMonth, 0)).toISOString().slice(0, 10);
-  for (const field of [fields.start, fields.end]) {
+  for (const field of [startField, endField]) {
     field.min = firstDay;
     field.max = lastDay;
   }
@@ -121,11 +125,11 @@
     loanNote.hidden = true;
     let row;
     let totals;
-    const start = fields.start.value;
-    const end = fields.end.value;
-    const installments = fields.mode.value === 'loan';
+    const start = startField.value;
+    const end = endField.value;
+    const installments = mode === 'loan';
     try {
-      const amount = parseAmount(fields.amount.value);
+      const amount = parseAmount(amountField.value);
       row = calculate(rates, amount, start, end);
       totals = installments ? loanInstallments(rates, amount, start, end) : row;
     } catch (error) {
@@ -152,31 +156,27 @@
     }
   }
 
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    render();
-  });
   function update() {
-    if (fields.amount.value && fields.start.value && fields.end.value) {
+    if (amountField.value && startField.value && endField.value) {
       render();
     } else {
       status.textContent = '';
       result.hidden = true;
     }
   }
-  form.addEventListener('input', update);
-  form.addEventListener('change', update);
+  calculator.addEventListener('input', update);
+  calculator.addEventListener('change', update);
 
-  for (const button of form.querySelectorAll('[data-contract-example]')) {
+  for (const button of modeButtons) {
     button.addEventListener('click', () => {
-      const mode = button.dataset.contractExample;
-      const example = mode === 'invoice' ? invoice : loan;
-      fields.mode.value = mode;
-      fields.amount.value = example.amount;
-      fields.start.value = example.start;
-      fields.end.value = example.end;
-      render();
+      mode = button.dataset.contractMode;
+      for (const option of modeButtons) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+      update();
     });
+    button.disabled = false;
   }
-  for (const button of form.querySelectorAll('button')) button.disabled = false;
+  for (const field of [amountField, startField, endField]) field.disabled = false;
+  update();
 })();

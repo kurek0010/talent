@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const vm = require('node:vm');
 const {parseAmount, calculate, loanInstallments, loanPaymentDates, invoice, loan} = require('../src/kalkulator_umowy.js');
 
 const html = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8');
@@ -38,6 +39,44 @@ test('krótki termin i mała kwota ograniczają liczbę rat', () => {
   assert.deepEqual(loanPaymentDates(1000n, '2022-01-01', '2022-01-03'), ['2022-01-02', '2022-01-03']);
   assert.deepEqual(loanPaymentDates(1n, '2022-01-01', '2022-05-01'), ['2022-05-01']);
   assert.deepEqual(loanPaymentDates(1000n, '2022-01-01', '2022-01-01'), ['2022-01-01']);
+});
+
+test('zmiana rodzaju rozliczenia nie nadpisuje kwoty ani dat wpisanych przez użytkownika', () => {
+  const elements = new Map();
+  function element(id) {
+    if (!elements.has(id)) elements.set(id, {
+      value: '', hidden: true, events: {},
+      addEventListener(event, handler) { this.events[event] = handler; },
+      setAttribute(name, value) { this[name] = value; },
+    });
+    return elements.get(id);
+  }
+  const calculator = element('contract-form');
+  const fields = {amount: element('amount'), start: element('start'), end: element('end')};
+  const buttons = ['invoice', 'loan'].map(mode => ({...element(mode), dataset: {contractMode: mode}}));
+  calculator.querySelector = selector => fields[selector.match(/name="(\w+)"/)[1]];
+  calculator.querySelectorAll = () => buttons;
+  element('contract-rates').textContent = data[1];
+  const script = /<script id="contract-script">([\s\S]*?)<\/script>/.exec(html)[1];
+  vm.runInNewContext(script, {document: {getElementById: element}});
+
+  assert.ok(Object.values(fields).every(field => field.value === ''));
+  assert.equal(element('contract-result').hidden, true);
+  fields.amount.value = '100000';
+  fields.start.value = '2021-12-31';
+  fields.end.value = '2023-12-31';
+  calculator.events.input();
+  assert.match(element('contract-talent').textContent, /125\s092,45/);
+  buttons[1].events.click();
+  assert.equal(fields.amount.value, '100000');
+  assert.equal(fields.start.value, '2021-12-31');
+  assert.equal(fields.end.value, '2023-12-31');
+  assert.equal(buttons[1]['aria-pressed'], 'true');
+  assert.equal(element('contract-loan-note').hidden, false);
+  assert.match(element('contract-loan-note').textContent, /31\.12\.2023/);
+  fields.end.value = '';
+  calculator.events.change();
+  assert.equal(element('contract-result').hidden, true);
 });
 
 test('daty z tego samego miesiąca dają te same odczyty i kwotę', () => {

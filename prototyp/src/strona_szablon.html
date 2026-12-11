@@ -132,15 +132,14 @@ a{color:var(--ac)}
 .contract-form{margin:16px 0}
 .contract-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .contract-inputs label{display:grid;gap:4px;font:bold .875rem/1.4 Arial,sans-serif}
-.contract-inputs input,.contract-inputs select{width:100%;min-width:0;padding:10px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--tx);font:1rem Arial,sans-serif}
-.contract-mode{grid-column:1/-1;max-width:22rem}
+.contract-inputs input{width:100%;min-width:0;padding:10px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--tx);font:1rem Arial,sans-serif}
 :root[data-theme="dark"] input[type="date"]{color-scheme:dark}
 .contract-form button{min-height:40px;padding:8px 12px;border:1px solid var(--border-hover);border-radius:6px;background:var(--card);color:var(--tx);font:.875rem Arial,sans-serif;cursor:pointer}
 .contract-form button:disabled{opacity:.55;cursor:default}
-.contract-form .contract-submit{background:var(--ac);color:var(--card);border-color:var(--ac);font-weight:bold}
-:root[data-theme="light"] .contract-submit,:root[data-theme="sepia"] .contract-submit{color:#fff}
+.contract-form button[aria-pressed="true"]{background:var(--ac);color:var(--card);border-color:var(--ac);font-weight:bold}
+:root[data-theme="light"] .contract-form button[aria-pressed="true"],:root[data-theme="sepia"] .contract-form button[aria-pressed="true"]{color:#fff}
 .contract-form :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.contract-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.contract-modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .contract-meta,.contract-readings{color:var(--mut);font-size:.85rem}
 .contract-meta{margin-top:8px}
 .contract-readings{display:block;font-weight:normal}
@@ -285,26 +284,19 @@ __LOAN_EXAMPLE__
 </section>
 <section class="section" id="waloryzacja" aria-labelledby="contract-heading">
 <h2 id="contract-heading">Kalkulator waloryzacji umowy</h2>
-<p id="contract-help">Wpisz kwotę i własne daty. Faktura to jedna płatność, a pożyczka jest dzielona na maksymalnie cztery raty rozłożone w wybranym okresie. Obliczenia uwzględniają miesięczne odczyty i pomijają odsetki oraz opłaty.</p>
+<p id="contract-help">Wynik pojawi się po wpisaniu kwoty i obu dat. Faktura to jedna płatność, a pożyczka jest dzielona na maksymalnie cztery raty. Obliczenia uwzględniają miesięczne odczyty i pomijają odsetki oraz opłaty.</p>
 <p id="contract-source" hidden>Obliczenia uruchomisz w <a href="../../index.html#waloryzacja">wygenerowanym kalkulatorze</a>.</p>
-<form class="contract-form card" id="contract-form" aria-describedby="contract-help contract-series" novalidate>
+<div class="contract-form card" id="contract-form" role="group" aria-describedby="contract-help contract-series">
+<div class="contract-modes" role="group" aria-label="Rodzaj rozliczenia">
+<button type="button" data-contract-mode="invoice" aria-pressed="true" disabled>Faktura</button>
+<button type="button" data-contract-mode="loan" aria-pressed="false" disabled>Pożyczka</button>
+</div>
 <div class="contract-inputs">
-<label class="contract-mode">Rodzaj rozliczenia
-<select name="mode">
-<option value="invoice">Faktura · jedna płatność</option>
-<option value="loan">Pożyczka · do czterech rat</option>
-</select>
-</label>
-<label>Kwota początkowa w PLN <input name="amount" type="text" inputmode="decimal" placeholder="10 000,00" required></label>
-<label>Data początkowa <input name="start" type="date" required></label>
-<label>Data rozliczenia <input name="end" type="date" required></label>
+<label>Kwota początkowa w PLN <input name="amount" type="text" inputmode="decimal" autocomplete="off" required disabled></label>
+<label>Data początkowa <input name="start" type="date" autocomplete="off" required disabled></label>
+<label>Data rozliczenia <input name="end" type="date" autocomplete="off" required disabled></label>
 </div>
-<div class="contract-actions">
-<button class="contract-submit" type="submit" disabled>Oblicz</button>
-<button type="button" data-contract-example="invoice" disabled>Przykład faktury</button>
-<button type="button" data-contract-example="loan" disabled>Przykład pożyczki</button>
 </div>
-</form>
 <p class="contract-meta" id="contract-series"><span id="contract-range"></span>Historyczna seria badawcza TLN-PLN, baza 01.1996 = 100. Odczyty miesięczne mogły ukazać się po wybranym dniu. <a href="regula_publikacyjna.html">Źródła i status serii</a>.</p>
 <p id="contract-status" role="status"></p>
 <noscript><p>Włącz JavaScript, aby obliczyć waloryzację.</p></noscript>
