@@ -2,7 +2,7 @@
 (() => {
   const invoice = {amount: '100000', start: '2021-12-31', end: '2022-12-31'};
   const loan = {amount: '10000', start: '2026-05-31', end: '2026-09-30'};
-  const loanPaymentDates = ['2026-06-30', '2026-07-31', '2026-08-31', loan.end];
+  const DAY_MS = 86_400_000;
 
   function parseAmount(value) {
     const parts = value.trim().match(/^(\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.](\d{1,2}))?$/);
@@ -26,9 +26,13 @@
     return (2n * numerator + denominator) / (2n * denominator);
   }
 
-  function calculate(rates, amount, start, end) {
+  function validateDates(start, end) {
     if (!isDate(start) || !isDate(end)) throw new Error('Podaj obie pełne daty.');
     if (start > end) throw new Error('Data rozliczenia nie może poprzedzać daty początkowej.');
+  }
+
+  function calculate(rates, amount, start, end) {
+    validateDates(start, end);
 
     const startMonth = start.slice(0, 7);
     const endMonth = end.slice(0, 7);
@@ -50,9 +54,26 @@
     };
   }
 
-  function loanInstallments(rates) {
-    return loanPaymentDates.reduce((sum, date) => {
-      const row = calculate(rates, 250000n, loan.start, date);
+  function loanPaymentDates(amount, start, end) {
+    validateDates(start, end);
+    if (amount <= 0n) throw new Error('Kwota początkowa musi być większa od zera.');
+    const startTime = Date.parse(start);
+    const dayCount = (Date.parse(end) - startTime) / DAY_MS;
+    // Najwyżej cztery wpłaty, każda w innym dniu i z co najmniej 1 gr kapitału.
+    const count = Math.min(4, Math.max(1, dayCount), Number(amount));
+    return Array.from({length: count}, (_, i) => {
+      const offset = Math.floor(dayCount * (i + 1) / count);
+      return new Date(startTime + offset * DAY_MS).toISOString().slice(0, 10);
+    });
+  }
+
+  function loanInstallments(rates, amount = parseAmount(loan.amount), start = loan.start, end = loan.end) {
+    const dates = loanPaymentDates(amount, start, end);
+    const count = BigInt(dates.length);
+    const principal = amount / count;
+    const remainder = Number(amount % count);
+    return dates.reduce((sum, date, i) => {
+      const row = calculate(rates, principal + (i < remainder ? 1n : 0n), start, date);
       return {
         nominal: sum.nominal + row.nominal,
         cpi: sum.cpi + row.cpi,
@@ -62,7 +83,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {parseAmount, calculate, loanInstallments, invoice, loan};
+    module.exports = {parseAmount, calculate, loanInstallments, loanPaymentDates, invoice, loan};
     return;
   }
 
@@ -70,6 +91,13 @@
   const rates = JSON.parse(document.getElementById('contract-rates').textContent);
   const fields = form.elements;
   const months = Object.keys(rates).sort();
+  const firstDay = `${months[0]}-01`;
+  const [lastYear, lastMonth] = months.at(-1).split('-').map(Number);
+  const lastDay = new Date(Date.UTC(lastYear, lastMonth, 0)).toISOString().slice(0, 10);
+  for (const field of [fields.start, fields.end]) {
+    field.min = firstDay;
+    field.max = lastDay;
+  }
   document.getElementById('contract-range').textContent =
     `Dostępne odczyty od ${months[0]} do ${months.at(-1)}. `;
   const status = document.getElementById('contract-status');
@@ -79,6 +107,7 @@
     style: 'currency', currency: 'PLN', useGrouping: 'always',
   });
   const index = new Intl.NumberFormat('pl-PL', {minimumFractionDigits: 3, maximumFractionDigits: 3});
+  const formatDate = new Intl.DateTimeFormat('pl-PL', {dateStyle: 'short', timeZone: 'UTC'});
 
   function formatPLN(cents) {
     const fraction = String(cents % 100n).padStart(2, '0');
@@ -91,31 +120,34 @@
     result.hidden = true;
     loanNote.hidden = true;
     let row;
+    let totals;
     const start = fields.start.value;
     const end = fields.end.value;
+    const installments = fields.mode.value === 'loan';
     try {
-      row = calculate(rates, parseAmount(fields.amount.value), start, end);
+      const amount = parseAmount(fields.amount.value);
+      row = calculate(rates, amount, start, end);
+      totals = installments ? loanInstallments(rates, amount, start, end) : row;
     } catch (error) {
       status.textContent = error.message;
       return;
     }
 
     for (const method of ['nominal', 'cpi', 'talent']) {
-      document.getElementById(`contract-${method}`).textContent = formatPLN(row[method]);
+      document.getElementById(`contract-${method}`).textContent = formatPLN(totals[method]);
     }
     for (const [position, method] of ['cpi', 'talent'].entries()) {
       document.getElementById(`contract-${method}-readings`).textContent =
-        `${index.format(row.from[position] / 1000)} → ${index.format(row.to[position] / 1000)} pkt`;
+        installments
+          ? `Odczyt początkowy: ${index.format(row.from[position] / 1000)} pkt`
+          : `${index.format(row.from[position] / 1000)} → ${index.format(row.to[position] / 1000)} pkt`;
     }
     status.textContent = `Odczyty za ${row.startMonth} i ${row.endMonth}.`;
     result.hidden = false;
 
-    if (row.nominal === 1000000n && start === loan.start && end === loan.end
-        && loanPaymentDates.every(date => rates[date.slice(0, 7)])) {
-      const installments = loanInstallments(rates);
-      loanNote.textContent = 'Suma czterech rat od czerwca do września 2026 r., po 2 500 zł przed waloryzacją.'
-        + ` Nominał ${formatPLN(installments.nominal)}, CPI ${formatPLN(installments.cpi)},`
-        + ` Talent ${formatPLN(installments.talent)}.`;
+    if (installments) {
+      const dates = loanPaymentDates(row.nominal, start, end);
+      loanNote.textContent = 'Terminy rat: ' + dates.map(date => formatDate.format(new Date(date))).join(', ') + '.';
       loanNote.hidden = false;
     }
   }
@@ -124,14 +156,22 @@
     event.preventDefault();
     render();
   });
-  form.addEventListener('input', () => {
-    status.textContent = '';
-    result.hidden = true;
-  });
+  function update() {
+    if (fields.amount.value && fields.start.value && fields.end.value) {
+      render();
+    } else {
+      status.textContent = '';
+      result.hidden = true;
+    }
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
 
   for (const button of form.querySelectorAll('[data-contract-example]')) {
     button.addEventListener('click', () => {
-      const example = button.dataset.contractExample === 'invoice' ? invoice : loan;
+      const mode = button.dataset.contractExample;
+      const example = mode === 'invoice' ? invoice : loan;
+      fields.mode.value = mode;
       fields.amount.value = example.amount;
       fields.start.value = example.start;
       fields.end.value = example.end;

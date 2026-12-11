@@ -132,7 +132,8 @@ a{color:var(--ac)}
 .contract-form{margin:16px 0}
 .contract-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .contract-inputs label{display:grid;gap:4px;font:bold .875rem/1.4 Arial,sans-serif}
-.contract-inputs input{width:100%;min-width:0;padding:10px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--tx);font:1rem Arial,sans-serif}
+.contract-inputs input,.contract-inputs select{width:100%;min-width:0;padding:10px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--tx);font:1rem Arial,sans-serif}
+.contract-mode{grid-column:1/-1;max-width:22rem}
 :root[data-theme="dark"] input[type="date"]{color-scheme:dark}
 .contract-form button{min-height:40px;padding:8px 12px;border:1px solid var(--border-hover);border-radius:6px;background:var(--card);color:var(--tx);font:.875rem Arial,sans-serif;cursor:pointer}
 .contract-form button:disabled{opacity:.55;cursor:default}
@@ -284,9 +285,16 @@ __LOAN_EXAMPLE__
 </section>
 <section class="section" id="waloryzacja" aria-labelledby="contract-heading">
 <h2 id="contract-heading">Kalkulator waloryzacji umowy</h2>
-<p id="contract-help">Porównaj trzy sposoby rozliczenia jednej płatności w PLN, bez odsetek i opłat. Każda data wskazuje miesiąc odczytu.</p>
+<p id="contract-help">Wpisz kwotę i własne daty. Faktura to jedna płatność, a pożyczka jest dzielona na maksymalnie cztery raty rozłożone w wybranym okresie. Obliczenia uwzględniają miesięczne odczyty i pomijają odsetki oraz opłaty.</p>
+<p id="contract-source" hidden>Obliczenia uruchomisz w <a href="../../index.html#waloryzacja">wygenerowanym kalkulatorze</a>.</p>
 <form class="contract-form card" id="contract-form" aria-describedby="contract-help contract-series" novalidate>
 <div class="contract-inputs">
+<label class="contract-mode">Rodzaj rozliczenia
+<select name="mode">
+<option value="invoice">Faktura · jedna płatność</option>
+<option value="loan">Pożyczka · do czterech rat</option>
+</select>
+</label>
 <label>Kwota początkowa w PLN <input name="amount" type="text" inputmode="decimal" placeholder="10 000,00" required></label>
 <label>Data początkowa <input name="start" type="date" required></label>
 <label>Data rozliczenia <input name="end" type="date" required></label>
@@ -302,7 +310,7 @@ __LOAN_EXAMPLE__
 <noscript><p>Włącz JavaScript, aby obliczyć waloryzację.</p></noscript>
 <div id="contract-result" hidden>
 <table class="contract-result">
-<thead><tr><th scope="col">Sposób rozliczenia</th><th scope="col">Do zapłaty</th></tr></thead>
+<thead><tr><th scope="col">Sposób rozliczenia</th><th scope="col">Razem do zapłaty</th></tr></thead>
 <tbody>
 <tr><th scope="row">Kwota nominalna</th><td id="contract-nominal"></td></tr>
 <tr><th scope="row">Waloryzacja CPI <small class="contract-readings" id="contract-cpi-readings"></small></th><td id="contract-cpi"></td></tr>
@@ -355,6 +363,7 @@ if (document.getElementById('contract-rates').textContent.trim().startsWith('{')
 __CONTRACT_SCRIPT__
 } else {
  document.getElementById('template-notice').hidden=false;
+ document.getElementById('contract-source').hidden=false;
 }
 </script>
 <script type="application/json" id="talent-anchors">__DATA__</script>

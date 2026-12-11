@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
-const {parseAmount, calculate, loanInstallments, invoice, loan} = require('../src/kalkulator_umowy.js');
+const {parseAmount, calculate, loanInstallments, loanPaymentDates, invoice, loan} = require('../src/kalkulator_umowy.js');
 
 const html = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8');
 const data = /<script type="application\/json" id="contract-rates">([^<]+)<\/script>/.exec(html);
@@ -22,6 +22,22 @@ test('faktura roczna jest waloryzowana według miesięcznych odczytów', () => {
 test('pożyczka odróżnia płatność jednorazową od sumy czterech rat', () => {
   assert.deepEqual(amounts(loan), {nominal: 1000000n, cpi: 996999n, talent: 1003200n});
   assert.deepEqual(loanInstallments(rates), {nominal: 1000000n, cpi: 997000n, talent: 1002612n});
+});
+
+test('harmonogram pożyczki korzysta z nowych dat i zachowuje wszystkie grosze kapitału', () => {
+  const start = '2022-01-01';
+  const end = '2022-05-01';
+  const readings = {'2022-01': [100, 100], '2022-03': [120, 160], '2022-04': [130, 80], '2022-05': [140, 200]};
+  assert.deepEqual(loanPaymentDates(10001n, start, end), ['2022-01-31', '2022-03-02', '2022-04-01', end]);
+  assert.deepEqual(loanInstallments(readings, 10001n, start, end),
+    {nominal: 10001n, cpi: 12251n, talent: 13501n});
+  assert.throws(() => loanInstallments({...readings, '2022-03': undefined}, 10001n, start, end), /2022-03/);
+});
+
+test('krótki termin i mała kwota ograniczają liczbę rat', () => {
+  assert.deepEqual(loanPaymentDates(1000n, '2022-01-01', '2022-01-03'), ['2022-01-02', '2022-01-03']);
+  assert.deepEqual(loanPaymentDates(1n, '2022-01-01', '2022-05-01'), ['2022-05-01']);
+  assert.deepEqual(loanPaymentDates(1000n, '2022-01-01', '2022-01-01'), ['2022-01-01']);
 });
 
 test('daty z tego samego miesiąca dają te same odczyty i kwotę', () => {
