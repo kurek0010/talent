@@ -9,7 +9,7 @@ Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wy
 - [Wprowadzenie](strona/wprowadzenie.md) i [FAQ](strona/faq.md) omawiają zasadę waloryzacji na przykładach pożyczki i płatności odroczonej.
 - [Whitepaper](strona/whitepaper.md) definiuje indeks jako średnią geometryczną cen i płac. Dowód minimalizacji dotyczy konkretnej dwustronnej miary żalu w modelu jednej płatności.
 - [Reguła publikacyjna](strona/regula_publikacyjna.md) i [polityka danych](POLITYKA_danych_v0.1.md) opisują miesięczną aktualizację i ograniczenia prototypu. Zmiany metody przechodzą przez [TIP](TIP/).
-- [Kalkulator waloryzacji umowy](index.html#waloryzacja) porównuje nominał, CPI i Talent dla faktury lub pożyczki w ratach na podstawie miesięcznych odczytów i dat wybranych przez użytkownika. [Przelicznik Talenta](index.html#dane) przelicza kwoty między TLN a PLN według odczytu za miesiąc wybranej daty.
+- [Kalkulator waloryzacji umowy](index.html#waloryzacja) rozlicza fakturę lub wylicza dziesięć rocznych rat pożyczki według miesięcznych odczytów Talenta. [Przelicznik Talenta](index.html#dane) przelicza kwoty między TLN a PLN według odczytu za miesiąc wybranej daty.
 
 ## Wyniki historyczne
 

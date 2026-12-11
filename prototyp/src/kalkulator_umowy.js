@@ -1,8 +1,6 @@
 // Osobna sekcja strony, działająca również bez wykresu i jego biblioteki.
 (() => {
-  const invoice = {amount: '100000', start: '2021-12-31', end: '2022-12-31'};
-  const loan = {amount: '10000', start: '2026-05-31', end: '2026-09-30'};
-  const DAY_MS = 86_400_000;
+  const LOAN_YEARS = 10;
 
   function parseAmount(value) {
     const parts = value.trim().match(/^(\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.](\d{1,2}))?$/);
@@ -54,64 +52,106 @@
     };
   }
 
-  function loanPaymentDates(amount, start, end) {
-    validateDates(start, end);
-    if (amount <= 0n) throw new Error('Kwota początkowa musi być większa od zera.');
-    const startTime = Date.parse(start);
-    const dayCount = (Date.parse(end) - startTime) / DAY_MS;
-    // Najwyżej cztery wpłaty, każda w innym dniu i z co najmniej 1 gr kapitału.
-    const count = Math.min(4, Math.max(1, dayCount), Number(amount));
-    return Array.from({length: count}, (_, i) => {
-      const offset = Math.floor(dayCount * (i + 1) / count);
-      return new Date(startTime + offset * DAY_MS).toISOString().slice(0, 10);
+  function daysInMonth(year, month) {
+    return new Date(Date.UTC(year, month, 0)).getUTCDate();
+  }
+
+  function anniversary(date, offset) {
+    const [yearText, month, day] = date.split('-');
+    const year = Number(yearText) + offset;
+    const lastDay = daysInMonth(year, Number(month));
+    return `${year}-${month}-${String(Math.min(Number(day), lastDay)).padStart(2, '0')}`;
+  }
+
+  function annualLoanSchedule(rates, amount, start) {
+    if (!isDate(start)) throw new Error('Podaj pełną datę wypłaty pożyczki.');
+    const count = BigInt(LOAN_YEARS);
+    const principal = amount / count;
+    const remainder = Number(amount % count);
+    return Array.from({length: LOAN_YEARS}, (_, i) => {
+      const date = anniversary(start, i + 1);
+      const payment = calculate(rates, principal + (i < remainder ? 1n : 0n), start, date);
+      return {date, nominal: payment.nominal, talent: payment.talent, anchor: payment.to[1]};
     });
   }
 
-  function loanInstallments(rates, amount = parseAmount(loan.amount), start = loan.start, end = loan.end) {
-    const dates = loanPaymentDates(amount, start, end);
-    const count = BigInt(dates.length);
-    const principal = amount / count;
-    const remainder = Number(amount % count);
-    return dates.reduce((sum, date, i) => {
-      const row = calculate(rates, principal + (i < remainder ? 1n : 0n), start, date);
-      return {
-        nominal: sum.nominal + row.nominal,
-        cpi: sum.cpi + row.cpi,
-        talent: sum.talent + row.talent,
-      };
-    }, {nominal: 0n, cpi: 0n, talent: 0n});
-  }
-
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {parseAmount, calculate, loanInstallments, loanPaymentDates, invoice, loan};
+    module.exports = {parseAmount, calculate, annualLoanSchedule};
     return;
   }
 
   const calculator = document.getElementById('contract-form');
   const rates = JSON.parse(document.getElementById('contract-rates').textContent);
   const amountField = calculator.querySelector('[name="amount"]');
-  const startField = calculator.querySelector('[name="start"]');
-  const endField = calculator.querySelector('[name="end"]');
+  const calculateButton = document.getElementById('contract-calculate');
   const modeButtons = calculator.querySelectorAll('[data-contract-mode]');
-  let mode = 'invoice';
-  const months = Object.keys(rates).sort();
-  const firstDay = `${months[0]}-01`;
-  const [lastYear, lastMonth] = months.at(-1).split('-').map(Number);
-  const lastDay = new Date(Date.UTC(lastYear, lastMonth, 0)).toISOString().slice(0, 10);
-  for (const field of [startField, endField]) {
-    field.min = firstDay;
-    field.max = lastDay;
-  }
-  document.getElementById('contract-range').textContent =
-    `Dostępne odczyty od ${months[0]} do ${months.at(-1)}. `;
   const status = document.getElementById('contract-status');
-  const result = document.getElementById('contract-result');
-  const loanNote = document.getElementById('contract-loan-note');
+  const invoiceDates = document.getElementById('contract-invoice-dates');
+  const loanDates = document.getElementById('contract-loan-dates');
+  const invoiceResult = document.getElementById('contract-result');
+  const loanResult = document.getElementById('contract-loan-result');
+  const loanTotal = document.getElementById('contract-loan-total');
+  let mode = 'invoice';
   const currency = new Intl.NumberFormat('pl-PL', {
     style: 'currency', currency: 'PLN', useGrouping: 'always',
   });
   const index = new Intl.NumberFormat('pl-PL', {minimumFractionDigits: 3, maximumFractionDigits: 3});
-  const formatDate = new Intl.DateTimeFormat('pl-PL', {dateStyle: 'short', timeZone: 'UTC'});
+  const plnRate = new Intl.NumberFormat('pl-PL', {minimumFractionDigits: 2, maximumFractionDigits: 5});
+  const dateFormat = new Intl.DateTimeFormat('pl-PL', {dateStyle: 'short', timeZone: 'UTC'});
+  const monthFormat = new Intl.DateTimeFormat('pl-PL', {month: 'long', timeZone: 'UTC'});
+
+  const months = Object.keys(rates).sort();
+  const loanMonths = months.filter(month => Array.from({length: LOAN_YEARS}, (_, i) =>
+    anniversary(`${month}-01`, i + 1).slice(0, 7)).every(period => rates[period]));
+  document.getElementById('contract-range').textContent =
+    `Dostępne odczyty od ${months[0]} do ${months.at(-1)}. `;
+  document.getElementById('contract-loan-range').textContent = loanMonths.length
+    ? `Pełny harmonogram historyczny jest dostępny dla pożyczek wypłaconych od ${loanMonths[0]} do ${loanMonths.at(-1)}.`
+    : 'Brakuje odczytów potrzebnych do wyliczenia dziesięciu rocznych rat.';
+
+  function setOptions(select, placeholder, values, label = value => value) {
+    const previous = select.value;
+    select.replaceChildren(new Option(placeholder, ''), ...values.map(value => new Option(label(value), value)));
+    select.value = values.includes(previous) ? previous : '';
+    select.disabled = values.length === 0;
+  }
+
+  function datePicker(id, periods) {
+    const [year, month, day] = document.getElementById(id).querySelectorAll('select');
+    const years = [...new Set(periods.map(period => period.slice(0, 4)))].reverse();
+    setOptions(year, 'Rok', years);
+
+    function updateDays() {
+      const count = year.value && month.value ? daysInMonth(Number(year.value), Number(month.value)) : 0;
+      const days = Array.from({length: count}, (_, i) => String(i + 1).padStart(2, '0'));
+      setOptions(day, 'Dzień', days);
+    }
+
+    function updateMonths() {
+      const available = periods.filter(period => period.slice(0, 4) === year.value).map(period => period.slice(5));
+      setOptions(month, 'Miesiąc', available, value => monthFormat.format(new Date(Date.UTC(2000, Number(value) - 1))));
+      updateDays();
+    }
+
+    updateMonths();
+    year.addEventListener('change', () => { updateMonths(); resetResult(); });
+    month.addEventListener('change', () => { updateDays(); resetResult(); });
+    day.addEventListener('change', resetResult);
+    return () => year.value && month.value && day.value ? `${year.value}-${month.value}-${day.value}` : '';
+  }
+
+  const issueDate = datePicker('contract-issued', months);
+  const paymentDate = datePicker('contract-paid', months);
+  const loanDate = datePicker('contract-disbursed', loanMonths);
+  const body = document.getElementById('contract-loan-rows');
+  const loanRows = Array.from({length: LOAN_YEARS}, (_, i) => {
+    const row = body.insertRow();
+    const heading = document.createElement('th');
+    heading.scope = 'row';
+    heading.textContent = String(i + 1);
+    row.appendChild(heading);
+    return [row.insertCell(), row.insertCell(), row.insertCell()];
+  });
 
   function formatPLN(cents) {
     const fraction = String(cents % 100n).padStart(2, '0');
@@ -120,52 +160,45 @@
     ).join('');
   }
 
-  function render() {
-    result.hidden = true;
-    loanNote.hidden = true;
-    let row;
-    let totals;
-    const start = startField.value;
-    const end = endField.value;
-    const installments = mode === 'loan';
+  function resetResult() {
+    status.textContent = '';
+    invoiceResult.hidden = true;
+    loanTotal.hidden = true;
+    for (const cells of loanRows) {
+      for (const cell of cells) cell.textContent = '—';
+    }
+    const hasDates = mode === 'invoice' ? issueDate() && paymentDate() : loanDate();
+    calculateButton.disabled = !amountField.value.trim() || !hasDates;
+  }
+
+  calculateButton.addEventListener('click', () => {
+    if (calculateButton.disabled) return;
     try {
       const amount = parseAmount(amountField.value);
-      row = calculate(rates, amount, start, end);
-      totals = installments ? loanInstallments(rates, amount, start, end) : row;
+      if (mode === 'invoice') {
+        const row = calculate(rates, amount, issueDate(), paymentDate());
+        document.getElementById('contract-talent').textContent = formatPLN(row.talent);
+        document.getElementById('contract-talent-readings').textContent =
+          `Talent: ${index.format(row.from[1] / 1000)} pkt (${row.startMonth}) → ${index.format(row.to[1] / 1000)} pkt (${row.endMonth}).`;
+        invoiceResult.hidden = false;
+      } else {
+        const schedule = annualLoanSchedule(rates, amount, loanDate());
+        for (const [i, payment] of schedule.entries()) {
+          const [date, anchor, installment] = loanRows[i];
+          date.textContent = dateFormat.format(new Date(payment.date));
+          anchor.textContent = plnRate.format(payment.anchor / 100_000);
+          installment.textContent = formatPLN(payment.talent);
+        }
+        const total = schedule.reduce((sum, payment) => sum + payment.talent, 0n);
+        document.getElementById('contract-loan-amount').textContent = formatPLN(total);
+        loanTotal.hidden = false;
+      }
+      status.textContent = 'Obliczono waloryzację Talentem.';
     } catch (error) {
       status.textContent = error.message;
-      return;
     }
-
-    for (const method of ['nominal', 'cpi', 'talent']) {
-      document.getElementById(`contract-${method}`).textContent = formatPLN(totals[method]);
-    }
-    for (const [position, method] of ['cpi', 'talent'].entries()) {
-      document.getElementById(`contract-${method}-readings`).textContent =
-        installments
-          ? `Odczyt początkowy: ${index.format(row.from[position] / 1000)} pkt`
-          : `${index.format(row.from[position] / 1000)} → ${index.format(row.to[position] / 1000)} pkt`;
-    }
-    status.textContent = `Odczyty za ${row.startMonth} i ${row.endMonth}.`;
-    result.hidden = false;
-
-    if (installments) {
-      const dates = loanPaymentDates(row.nominal, start, end);
-      loanNote.textContent = 'Terminy rat: ' + dates.map(date => formatDate.format(new Date(date))).join(', ') + '.';
-      loanNote.hidden = false;
-    }
-  }
-
-  function update() {
-    if (amountField.value && startField.value && endField.value) {
-      render();
-    } else {
-      status.textContent = '';
-      result.hidden = true;
-    }
-  }
-  calculator.addEventListener('input', update);
-  calculator.addEventListener('change', update);
+  });
+  amountField.addEventListener('input', resetResult);
 
   for (const button of modeButtons) {
     button.addEventListener('click', () => {
@@ -173,10 +206,12 @@
       for (const option of modeButtons) {
         option.setAttribute('aria-pressed', String(option === button));
       }
-      update();
+      invoiceDates.hidden = mode !== 'invoice';
+      loanDates.hidden = loanResult.hidden = mode !== 'loan';
+      resetResult();
     });
     button.disabled = false;
   }
-  for (const field of [amountField, startField, endField]) field.disabled = false;
-  update();
+  amountField.disabled = false;
+  resetResult();
 })();
