@@ -127,6 +127,31 @@
    "fetched": "2026-07-09",
    "source": "GUS, tabela \"Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 roku\" (Poprzedni miesiąc = 100)",
    "value": 99.7
+  },
+  "2026-06": {
+   "fetched": "2026-12-11",
+   "source": "GUS, tabela \"Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 roku\" (Poprzedni miesiąc = 100)",
+   "value": 99.5
+  },
+  "2026-07": {
+   "fetched": "2026-12-11",
+   "source": "GUS, tabela \"Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 roku\" (Poprzedni miesiąc = 100)",
+   "value": 100.8
+  },
+  "2026-08": {
+   "fetched": "2026-12-11",
+   "source": "GUS, tabela \"Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 roku\" (Poprzedni miesiąc = 100)",
+   "value": 100.3
+  },
+  "2026-09": {
+   "fetched": "2026-12-11",
+   "source": "GUS, tabela \"Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 roku\" (Poprzedni miesiąc = 100)",
+   "value": 100.7
+  },
+  "2026-10": {
+   "fetched": "2026-12-11",
+   "source": "GUS, tabela \"Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 roku\" (Poprzedni miesiąc = 100)",
+   "value": 99.6
   }
  },
  "wage_annual": {
