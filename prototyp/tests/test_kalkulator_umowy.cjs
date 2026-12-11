@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
-const {parseAmount, calculate, annualLoanSchedule} = require('../src/kalkulator_umowy.js');
+const {parseAmount, calculate, annualLoanScheduleThrough} = require('../src/kalkulator_umowy.js');
 
 const html = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8');
 const data = /<script type="application\/json" id="contract-rates">([^<]+)<\/script>/.exec(html);
@@ -22,7 +22,7 @@ test('faktura roczna jest waloryzowana według miesięcznych odczytów', () => {
 });
 
 test('pożyczka rozlicza dziesięć rocznych rat według odczytów za miesiące spłat', () => {
-  const rows = annualLoanSchedule(rates, 5000000n, '2016-10-31');
+  const rows = annualLoanScheduleThrough(rates, 5000000n, '2016-10-31', '2026-10-31');
   assert.equal(rows.length, 10);
   assert.equal(rows[0].date, '2017-10-31');
   assert.equal(rows.at(-1).date, '2026-10-31');
@@ -30,16 +30,26 @@ test('pożyczka rozlicza dziesięć rocznych rat według odczytów za miesiące 
   const start = BigInt(rates['2016-10'][1]);
   const end = BigInt(rates['2026-10'][1]);
   assert.equal(rows.at(-1).talent, (2n * 500000n * end + start) / (2n * start));
-  assert.throws(() => annualLoanSchedule({...rates, '2022-10': undefined}, 5000000n, '2016-10-31'), /2022-10/);
+  const missing = annualLoanScheduleThrough({...rates, '2022-10': undefined}, 5000000n, '2016-10-31', '2026-10-31');
+  assert.equal(missing[5].status, 'missing');
 });
 
 test('harmonogram zachowuje grosze kapitału i obsługuje datę 29 lutego', () => {
-  const rows = annualLoanSchedule(rates, 12341n, '2016-02-29');
+  const rows = annualLoanScheduleThrough(rates, 12341n, '2016-02-29', '2026-02-28');
   assert.equal(rows[0].date, '2017-02-28');
   assert.equal(rows[3].date, '2020-02-29');
   assert.equal(rows[0].nominal, 1235n);
   assert.equal(rows.at(-1).nominal, 1234n);
   assert.equal(rows.reduce((sum, row) => sum + row.nominal, 0n), 12341n);
+});
+
+test('harmonogram na wybraną datę rozróżnia przyszłe raty od brakujących odczytów', () => {
+  const readings = {'2017-12': [100, 100], '2018-12': [100, 120], '2027-12': [100, 150]};
+  const rows = annualLoanScheduleThrough(readings, 5000000n, '2017-12-11', '2019-12-11');
+  assert.equal(rows.length, 10);
+  assert.deepEqual(rows[0], {date: '2018-12-11', nominal: 500000n, status: 'known', talent: 600000n, anchor: 120});
+  assert.equal(rows[1].status, 'missing');
+  assert.equal(rows.at(-1).status, 'future');
 });
 
 test('kalkulator czeka na kliknięcie i pokazuje dziesięć wierszy już po wyborze pożyczki', () => {
@@ -76,9 +86,14 @@ test('kalkulator czeka na kliknięcie i pokazuje dziesięć wierszy już po wybo
       return cell;
     }};
   };
-  element('contract-rates').textContent = data[1];
+  const ratesAsOfTestDate = Object.fromEntries(Object.entries(rates).filter(([month]) => month <= '2026-10'));
+  element('contract-rates').textContent = JSON.stringify(ratesAsOfTestDate);
   const script = /<script id="contract-script">([\s\S]*?)<\/script>/.exec(html)[1];
+  class TestDate extends Date {
+    constructor(...args) { super(...(args.length ? args : ['2026-12-11T12:00:00Z'])); }
+  }
   vm.runInNewContext(script, {
+    Date: TestDate,
     document: {getElementById: element, createElement: makeElement},
     Option: function(text, value) { this.text = text; this.value = value; },
   });
@@ -112,6 +127,17 @@ test('kalkulator czeka na kliknięcie i pokazuje dziesięć wierszy już po wybo
   compute.events.click();
   assert.match(rows.at(-1)[1].textContent, /31\.10\.2026/);
   assert.equal(element('contract-loan-total').hidden, false);
+  element('contract-last-decade').events.click();
+  assert.deepEqual(pickers['contract-disbursed'].map(field => field.value), ['2016', '12', '11']);
+  assert.equal(element('contract-loan-total').hidden, true);
+  compute.events.click();
+  assert.equal(rows.at(-1)[1].textContent, '11.12.2026');
+  assert.equal(rows.at(-1)[3].textContent, 'Brak odczytu');
+  assert.equal(element('contract-loan-total-label').textContent, 'Suma wyliczonych rat (9 z 10)');
+  choose('contract-disbursed', '2026-12-11');
+  compute.events.click();
+  assert.equal(rows[0][3].textContent, 'Rata przyszła');
+  assert.equal(element('contract-loan-total').hidden, true);
   buttons[0].events.click();
   assert.equal(pickers['contract-paid'][0].value, '2023');
 });

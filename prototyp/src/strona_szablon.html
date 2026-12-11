@@ -324,6 +324,7 @@ __LOAN_EXAMPLE__
 <select aria-label="Miesiąc wypłaty pożyczki" disabled><option value="">Miesiąc</option></select>
 <select aria-label="Dzień wypłaty pożyczki" disabled><option value="">Dzień</option></select>
 </div>
+<button type="button" class="contract-calculate" id="contract-last-decade" disabled>Ostatnie 10 lat do dziś</button>
 </fieldset>
 <p class="contract-meta" id="contract-loan-range"></p>
 </div>
@@ -337,11 +338,11 @@ __LOAN_EXAMPLE__
 <p class="contract-meta" id="contract-talent-readings"></p>
 </div>
 <div id="contract-loan-result" hidden>
-<p>Dziesięć rocznych rat waloryzowanych Talentem, bez odsetek i opłat.</p>
+<p>Dziesięć rocznych terminów spłaty. Kalkulator wylicza raty do dzisiejszej daty na podstawie dostępnych odczytów Talenta, bez odsetek i opłat.</p>
 <table class="contract-result">
 <thead><tr><th scope="col">Rok spłaty</th><th scope="col">Termin</th><th scope="col">1 TLN (zł)</th><th scope="col">Rata (zł)</th></tr></thead>
 <tbody id="contract-loan-rows"></tbody>
-<tfoot id="contract-loan-total" hidden><tr><th scope="row" colspan="3">Łącznie do spłaty</th><td id="contract-loan-amount"></td></tr></tfoot>
+<tfoot id="contract-loan-total" hidden><tr><th scope="row" colspan="3" id="contract-loan-total-label">Łącznie do spłaty</th><td id="contract-loan-amount"></td></tr></tfoot>
 </table>
 </div>
 </section>
