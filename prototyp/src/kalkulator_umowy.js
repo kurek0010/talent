@@ -69,6 +69,9 @@
   const form = document.getElementById('contract-form');
   const rates = JSON.parse(document.getElementById('contract-rates').textContent);
   const fields = form.elements;
+  const months = Object.keys(rates).sort();
+  document.getElementById('contract-range').textContent =
+    `Dostępne odczyty od ${months[0]} do ${months.at(-1)}. `;
   const status = document.getElementById('contract-status');
   const result = document.getElementById('contract-result');
   const loanNote = document.getElementById('contract-loan-note');
@@ -135,4 +138,5 @@
       render();
     });
   }
+  for (const button of form.querySelectorAll('button')) button.disabled = false;
 })();
