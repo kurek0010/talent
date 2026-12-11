@@ -9,7 +9,7 @@ Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wy
 - [Wprowadzenie](strona/wprowadzenie.md) i [FAQ](strona/faq.md) omawiają zasadę waloryzacji na przykładach pożyczki i płatności odroczonej.
 - [Whitepaper](strona/whitepaper.md) definiuje indeks jako średnią geometryczną cen i płac. Dowód minimalizacji dotyczy konkretnej dwustronnej miary żalu w modelu jednej płatności.
 - [Reguła publikacyjna](strona/regula_publikacyjna.md) i [polityka danych](POLITYKA_danych_v0.1.md) opisują miesięczną aktualizację i ograniczenia prototypu. Zmiany metody przechodzą przez [TIP](TIP/).
-- [Kalkulator waloryzacji umowy](index.html#waloryzacja) porównuje płatność nominalną, CPI i Talent na historycznych odczytach miesięcznych. [Przelicznik walutowy](index.html#dane) pokazuje odpowiedniki polskiej kotwicy.
+- [Kalkulator waloryzacji umowy](index.html#waloryzacja) porównuje płatność nominalną, CPI i Talent na historycznych odczytach miesięcznych. [Przelicznik Talenta](index.html#dane) przelicza kwoty między TLN a PLN według ostatniej kotwicy.
 
 ## Wyniki historyczne
 

@@ -3,6 +3,7 @@
 Zasada: NIE edytuj recznie index.html, talent_strona.html ani stron
 dokumentow (whitepaper.html itd.) — kazde uruchomienie buildera je nadpisze.
 - uklad strony glownej: prototyp/src/strona_szablon.html (edytuj TO)
+- przyklad pozyczki na stronie glownej: strona/pozyczka_w_talentach.md
 - tresc dokumentow: pliki .md w strona/ oraz materialy/ (edytuj TE) — patrz DOCS
 Po zmianach uruchom: python src/build_strona.py
 """
@@ -21,8 +22,6 @@ import pandas as pd
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parents[1]          # korzen repo
 DATA = SRC.parent / "data" / "processed"
-
-RZYMSKIE = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
 
 # ---------------------------------------------------------------- strona glowna
 
@@ -53,35 +52,16 @@ def build_index() -> None:
             contract_data[key] = [round(price * 1000), round(anchor * 1000)]
     avg_ic_2020 = a.loc[a.index.year == 2020, "I_c"].mean()
     hook_pct = round(avg_ic_2020 / a["I_c"].iloc[-1] * 100)
-
-    fx = pd.read_csv(DATA / "talent_w_walutach.csv", index_col=0, parse_dates=True)
-    fx_last_date = fx.index[-1]
-    fx.index = fx.index.to_period("M").astype(str)
-
-    # Odetnij szum ostatniej cyfry float przed zaokrągleniem na wykresie.
-    # Odczyt CSV może różnić się o ten bit między platformami.
-    fxd = {
-        c.replace("TLN_", ""): [round(float(f"{v:.15g}"), 3) for v in fx[c]]
-        for c in fx.columns
-    }
-    last = fx.iloc[-1]
-    fx_date = f"{RZYMSKIE[fx_last_date.month - 1]} {fx_last_date.year}"
-    cur_cards = "".join(
-        f'<div class="card mtile" data-series="{c}"><div class="l">1 TLN w {c}</div>'
-        f'<div class="v">{last["TLN_"+c]:.2f}</div>'
-        f'<div class="d">{c}, {fx_date}</div></div>'
-        for c in ["PLN", "USD", "EUR", "CHF", "GBP", "JPY"])
+    loan_example = (ROOT / "strona/pozyczka_w_talentach.md").read_text(encoding="utf-8")
 
     html = (tpl
             .replace("__DATA__", json.dumps(anchors, separators=(",", ":")))
             .replace("__CONTRACT_DATA__", json.dumps(contract_data, separators=(",", ":")))
             .replace("__CONTRACT_SCRIPT__", (SRC / "kalkulator_umowy.js").read_text().rstrip())
-            .replace("__FX__", json.dumps({"labels": list(fx.index), "series": fxd},
-                                          separators=(",", ":")))
-            .replace("__CURCARDS__", cur_cards)
             .replace("__HOOK_PCT__", str(hook_pct))
             .replace("__ANCHORFOR__", anchor_month)
-            .replace("__UPDATED__", published_on))
+            .replace("__UPDATED__", published_on)
+            .replace("__LOAN_EXAMPLE__", markdown.markdown(loan_example, extensions=["tables", "md_in_html"])))
     index_path.write_text(html)
     (ROOT / "talent_strona.html").write_text(html)
     print(f"index.html + talent_strona.html: {len(html)//1024} KB")

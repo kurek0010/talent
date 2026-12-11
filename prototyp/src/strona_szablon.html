@@ -33,19 +33,11 @@ h1{font-size:1.9em;letter-spacing:.02em}
 h1 span{color:var(--ac)}
 h2{font-size:1.15em;margin:26px 0 10px;color:var(--tx)}
 .card{background:var(--card);border-radius:10px;padding:16px 18px}
-.card .l{color:var(--mut);font-size:.78em;text-transform:uppercase;letter-spacing:.08em}
-.card .v{font-size:1.7em;color:var(--ac);font-variant-numeric:tabular-nums}
-.card .d{color:var(--mut);font-size:.8em}
 .cap{color:var(--mut);font-size:.8em;margin:0 4px 20px}
 .foot{color:var(--mut);font-size:.85em;border-top:1px solid var(--border);padding-top:14px;margin-top:16px}
 a{color:var(--ac)}
 
 /* --- sekcja rynkowa --- */
-.tiles-col{display:flex;flex-direction:column;gap:10px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mtile{cursor:pointer;border:1px solid transparent;transition:border-color .15s}
-.mtile:hover{border-color:var(--border-hover)}
-.mtile.active{border-color:var(--ac)}
 .panel{background:var(--card);border-radius:10px;padding:18px;min-width:0}
 .panel-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .panel-head .mname{font-size:1.05em;color:var(--tx)}
@@ -63,29 +55,20 @@ a{color:var(--ac)}
 .period.active{border-color:var(--ac);color:var(--ac)}
 
 /* --- przelicznik --- */
-.calc{border:1px solid var(--tint-border);background:var(--tint)}
-.calc-h{color:var(--ac);font-size:.78em;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.calc{max-width:620px;border:1px solid var(--tint-border);background:var(--tint)}
 .calc-in{display:flex;gap:8px;margin-bottom:12px}
 .calc-in input{flex:1;min-width:0;background:var(--bg);color:var(--tx);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font:1.05em/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
 .calc-in select{background:var(--bg);color:var(--tx);border:1px solid var(--border);border-radius:8px;padding:0 8px;font:.95em/1.2 Georgia,serif;cursor:pointer}
 .calc-in input:focus,.calc-in select:focus{outline:none;border-color:var(--ac)}
 .calc-out{font-size:1.7em;color:var(--ac);font-variant-numeric:tabular-nums;line-height:1.1}
 .calc-out .calc-unit{font-size:.5em;color:var(--mut);letter-spacing:.06em;margin-left:2px}
-.calc-break{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px 12px;font-size:.82em;font-variant-numeric:tabular-nums}
-.calc-break b{color:var(--tx);font-weight:normal}
-.calc-break span{color:var(--mut)}
 .calc-note{color:var(--mut);font-size:.72em;margin-top:10px}
-.idxline{font-size:.82em;color:var(--mut);padding:8px 10px;border-radius:8px;border:1px solid transparent;cursor:pointer;font-variant-numeric:tabular-nums}
-.idxline:hover{border-color:var(--border-hover)}
-.idxline.active{border-color:var(--ac);color:var(--tx)}
-.idxline b{color:var(--tx)}
-.idxline .idxdate{font-size:.85em;color:var(--mut)}
 
 .topbar{align-items:center;border-bottom:1px solid var(--border);padding-bottom:16px}
 .brand{font-size:1.25rem;font-weight:bold;text-decoration:none;color:var(--tx)}
 .brand span{color:var(--ac)}
 .topbar nav,.actions{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.topbar nav,.actions,.calc,.tab,.period,.card .d,.cap,.foot,.status{font-family:Arial,sans-serif}
+.topbar nav,.actions,.calc,.tab,.period,.cap,.foot,.status{font-family:Arial,sans-serif}
 .topbar nav a{color:var(--tx);font-size:.875rem;text-decoration:none}
 .topbar nav a:hover{text-decoration:underline}
 .hero{padding:50px 0 34px;max-width:770px}
@@ -114,16 +97,12 @@ a{color:var(--ac)}
 .example tbody tr:last-child td{border-bottom:0;background:var(--tint)}
 .example caption{font-size:.85rem;text-align:left;padding:0 0 8px;color:var(--mut)}
 @media(max-width:820px){.read-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){body{padding:16px}.hero{padding:34px 0 24px}.read-grid{grid-template-columns:1fr}.topbar nav{order:3;width:100%;row-gap:5px}.card .v{font-size:1.35em}}
+@media(max-width:580px){body{padding:16px}.hero{padding:34px 0 24px}.read-grid{grid-template-columns:1fr}.topbar nav{order:3;width:100%;row-gap:5px}}
 
 .chart-frame{position:relative;height:clamp(215px,29vw,305px)}
 .panel-head .mvalue{font-size:1.8rem;line-height:1.15}
 .panel .cap{line-height:1.5}
-.variant-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:start;gap:12px 20px}
-.variant-calc .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-.variant-calc .idxline{grid-column:1/-1;justify-self:start}
-@media(max-width:700px){.variant-calc{grid-template-columns:1fr}}
-@media(max-width:450px){.variant-calc .tiles{grid-template-columns:1fr 1fr}.periods{gap:5px}.period{padding:5px 8px}.panel{padding:13px}.chart-frame{height:215px}}
+@media(max-width:450px){.periods{gap:5px}.period{padding:5px 8px}.panel{padding:13px}.chart-frame{height:215px}}
 
 .split-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding:28px 0}
 .split-hero .hero{padding:0}
@@ -134,6 +113,18 @@ a{color:var(--ac)}
 .scenarios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .scenario{display:flex;flex-direction:column;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--card)}
 .scenario-note{margin-top:12px}
+.loan-example{margin-top:24px}
+.loan-example h3{margin:0 0 12px}
+.loan-example h4{margin:20px 0 10px}
+.loan-comparison{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px 20px;align-items:start}
+.loan-variant{min-width:0;overflow-x:auto}
+.loan-variant h5{font-size:1.04rem;margin:0 0 8px}
+.loan-example table{width:100%;margin:0 0 12px;border-spacing:0;border:1px solid var(--border);border-radius:8px;background:var(--card);font-size:.9rem;font-variant-numeric:tabular-nums}
+.loan-example th,.loan-example td{padding:7px 8px;border-bottom:1px solid var(--border)}
+.loan-example th:first-child,.loan-example td:first-child{text-align:left}
+.loan-example td{white-space:nowrap}
+.loan-example tbody tr:last-child td{border-bottom:0;background:var(--tint)}
+@media(max-width:960px){.loan-comparison{grid-template-columns:minmax(0,1fr)}}
 .scenario h3{font-size:1.13rem;margin-bottom:4px}
 .scenario .example{width:100%;margin:auto 0 0}
 .scenario .example th,.scenario .example td{padding:8px 10px}
@@ -185,9 +176,9 @@ a{color:var(--ac)}
 <div class="hero" aria-labelledby="tytul">
 <p class="status">Prototyp badawczy · Polska</p>
 <h1 id="tytul">Talent (TLN) — propozycja standardu rozliczania umów</h1>
-<p>Talent to propozycja wspólnego standardu rozliczania umów dla osób prywatnych i przedsiębiorstw. W rozwijanej obecnie polskiej wersji opiera się na otwartej regule waloryzacji, która według uzgodnionej wcześniej zasady dzieli między strony wpływ zmian cen i przeciętnych wynagrodzeń. Strony przyjmują tę regułę dobrowolnie.</p>
-<p>Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wyniku oraz ocenę skutków przyjętej zasady. Projekt pozostaje prototypem badawczym. Jego zastosowania i ograniczenia są przedmiotem weryfikacji. Obecny zakres to polska gospodarka i rozliczenia w PLN.</p>
-<p>Wykres pokazuje, jak zmieniał się indeks Talenta. Przelicznik pozwala sprawdzić wartość wybranej kwoty w talentach, złotych i innych walutach według ostatniego miesiąca dostępnego w tabeli przeliczeń.</p>
+<p>Talent to propozycja standardu rozliczania umów dla osób prywatnych i przedsiębiorstw. W rozwijanej obecnie wersji dla Polski opiera się na otwartej regule waloryzacji, która dzieli między strony wpływ zmian cen i przeciętnych wynagrodzeń. Tę samą zasadę można zastosować w innych gospodarkach, dla których dostępne są regularne i porównywalne dane o cenach i płacach.</p>
+<p>Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wyniku oraz ocenę skutków przyjętej zasady.</p>
+<p>Wykres pokazuje, jak zmieniał się indeks Talenta. Przelicznik pozwala sprawdzić wartość wybranej kwoty w talentach i złotych.</p>
 <div class="actions"><a class="primary" href="#jak-dziala">Jak działa Talent</a><a href="#waloryzacja">Oblicz waloryzację</a></div>
 </div>
 <div class="panel">
@@ -200,11 +191,6 @@ a{color:var(--ac)}
 <div class="tabs">
 <button class="tab" data-series="idx">Indeks TLN-PLN</button>
 <button class="tab" data-series="PLN">w PLN</button>
-<button class="tab" data-series="USD">w USD</button>
-<button class="tab" data-series="EUR">w EUR</button>
-<button class="tab" data-series="CHF">w CHF</button>
-<button class="tab" data-series="GBP">w GBP</button>
-<button class="tab" data-series="JPY">w JPY</button>
 </div>
 <div class="periods">
 <button class="period active" data-period="1R">1 rok</button>
@@ -218,8 +204,8 @@ a{color:var(--ac)}
 </section>
 <section class="section" id="jak-dziala">
 <h2>Jak działa Talent</h2>
-<p>Wzrost cen zmniejsza siłę nabywczą kwoty ustalonej w umowie. Zmiana wynagrodzeń wpływa z kolei na to, jaką część przeciętnej pensji trzeba przeznaczyć na zapłatę. Talent łączy oba wskaźniki za pomocą średniej geometrycznej. Uczciwość oznacza tu uzgodnioną wcześniej zasadę podziału skutków zmian gospodarczych. Symetria dotyczy zmian w skali logarytmicznej.</p>
-<p>Porównajmy trzy sposoby rozliczenia kwoty 10 000 zł przy dwóch różnych zmianach cen i płac.</p>
+<p>Wzrost cen zmniejsza siłę nabywczą kwoty ustalonej w umowie. Zmiana wynagrodzeń wpływa z kolei na to, jaką część przeciętnej pensji trzeba przeznaczyć na zapłatę. Talent łączy oba wskaźniki za pomocą średniej geometrycznej. Każda ze stron umowy może liczyć, że jej interes będzie w ten sposób odpowiednio zabezpieczony, biorąc pod uwagę niezależne zmiany w gospodarce.</p>
+<p>Porównajmy trzy sposoby rozliczenia 10 000 zł w czterech scenariuszach zmian cen i płac.</p>
 <div class="scenarios">
 <article class="scenario">
 <h3>Ceny rosną szybciej niż płace</h3>
@@ -245,33 +231,49 @@ a{color:var(--ac)}
 </tbody>
 </table>
 </article>
+<article class="scenario">
+<h3>Ceny spadają, płace rosną</h3>
+<p>Ceny spadają o 4%, a przeciętne wynagrodzenia rosną o 6%.</p>
+<table class="example" aria-label="Ceny spadają, płace rosną">
+<thead><tr><th scope="col">Sposób rozliczenia</th><th scope="col">Kwota do zapłaty</th></tr></thead>
+<tbody>
+<tr><td>Kwota stała</td><td>10 000,00 zł</td></tr>
+<tr><td>Waloryzacja cenami</td><td>9 600,00 zł</td></tr>
+<tr><td>Waloryzacja Talentem</td><td>10 087,62 zł</td></tr>
+</tbody>
+</table>
+</article>
+<article class="scenario">
+<h3>Płace spadają, ceny rosną</h3>
+<p>Przeciętne wynagrodzenia spadają o 8%, a ceny rosną o 3%.</p>
+<table class="example" aria-label="Płace spadają, ceny rosną">
+<thead><tr><th scope="col">Sposób rozliczenia</th><th scope="col">Kwota do zapłaty</th></tr></thead>
+<tbody>
+<tr><td>Kwota stała</td><td>10 000,00 zł</td></tr>
+<tr><td>Waloryzacja cenami</td><td>10 300,00 zł</td></tr>
+<tr><td>Waloryzacja Talentem</td><td>9 734,47 zł</td></tr>
+</tbody>
+</table>
+</article>
 </div>
-<p class="scenario-note">Talent daje tę samą kwotę w obu przykładach, bo średnia geometryczna zależy od iloczynu obu wskaźników. Zamiana ich miejscami daje ten sam wynik.</p>
+<p class="scenario-note">W dwóch pierwszych przykładach zamiana tempa wzrostu cen i płac daje tę samą kwotę. W dwóch kolejnych jeden wskaźnik rośnie, a drugi spada. O tym, czy kwota wzrośnie, czy spadnie, decyduje ich iloczyn.</p>
+<div class="loan-example" id="pozyczka">
+__LOAN_EXAMPLE__
+</div>
 </section>
 
 <section class="section" id="dane">
-<h2>Przelicznik i kursy walutowe</h2>
-<p>Przeliczenia pokazują odpowiednik polskiego TLN w innych walutach. Bieżące wiersze tabeli wykorzystują średnie kursy NBP z ostatniego dostępnego dnia notowań w danym miesiącu. Rozliczenia w rozwijanym standardzie są w PLN.</p>
-<div class="tiles-col variant-calc">
+<h2>Przelicznik Talenta</h2>
 <div class="card calc">
-<div class="calc-h">Przelicznik Talenta</div>
 <div class="calc-in">
 <input id="calcAmt" type="number" min="0" step="any" value="1000" inputmode="decimal" aria-label="Kwota">
 <select id="calcFrom" aria-label="Jednostka">
 <option value="PLN" selected>PLN</option>
 <option value="TLN">TLN</option>
-<option value="USD">USD</option>
-<option value="EUR">EUR</option>
-<option value="CHF">CHF</option>
-<option value="GBP">GBP</option>
 </select>
 </div>
-<div class="calc-out"><b id="calcOut">—</b><span class="calc-unit" id="calcUnit">TLN</span></div>
-<div class="calc-break" id="calcBreak"></div>
+<div class="calc-out" aria-live="polite"><b id="calcOut">—</b><span class="calc-unit" id="calcUnit"></span></div>
 <div class="calc-note" id="calcNote"></div>
-</div>
-<div class="tiles">__CURCARDS__</div>
-<div class="idxline mtile active" data-series="idx" title="Pokaż wykres indeksu TLN-PLN">Ostatnia kotwica TLN-PLN: <b id="anchorValue">—</b> <span class="idxdate" id="anchorMonth"></span></div>
 </div>
 </section>
 <section class="section" id="waloryzacja" aria-labelledby="contract-heading">
@@ -347,8 +349,6 @@ __CONTRACT_SCRIPT__
 <script>
 const A=__DATA__;
 const per=Object.keys(A),val=Object.values(A);
-document.getElementById('anchorValue').textContent=val.at(-1).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
-document.getElementById('anchorMonth').textContent=per.at(-1);
 
 function themeAxisColors(){
  const cs=getComputedStyle(document.documentElement);
@@ -356,47 +356,32 @@ function themeAxisColors(){
 }
 const axis=themeAxisColors();
 
-const FX=__FX__;
-const cols={PLN:'#d4a017',USD:'#4c9f70',EUR:'#5b8dbe',CHF:'#c0504d',GBP:'#8064a2',JPY:'#9aa2ab'};
 const SERIES={
- idx:{name:'Indeks TLN-PLN',labels:per,values:val,color:cols.PLN},
- PLN:{name:'TLN w PLN',labels:FX.labels,values:FX.series.PLN,color:cols.PLN},
- USD:{name:'TLN w USD',labels:FX.labels,values:FX.series.USD,color:cols.USD},
- EUR:{name:'TLN w EUR',labels:FX.labels,values:FX.series.EUR,color:cols.EUR},
- CHF:{name:'TLN w CHF',labels:FX.labels,values:FX.series.CHF,color:cols.CHF},
- GBP:{name:'TLN w GBP',labels:FX.labels,values:FX.series.GBP,color:cols.GBP},
- JPY:{name:'TLN w JPY',labels:FX.labels,values:FX.series.JPY,color:cols.JPY},
+ idx:{name:'Indeks TLN-PLN',values:val},
+ PLN:{name:'1 TLN w PLN',values:val.map(anchor=>anchor/100)},
 };
 
 let curSeries='idx', curPeriod='1R';
 
 function sliceWindow(key,period){
- const s=SERIES[key], n=s.labels.length;
+ const n=per.length;
  let start=0;
  if(period==='1R') start=Math.max(0,n-12);
  else if(period==='5L') start=Math.max(0,n-60);
  else if(period==='10L') start=Math.max(0,n-120);
- return {labels:s.labels.slice(start),values:s.values.slice(start)};
+ return {labels:per.slice(start),values:SERIES[key].values.slice(start)};
 }
 
 const mChart=new Chart(document.getElementById('mchart'),{type:'line',
- data:{labels:[],datasets:[{data:[],borderColor:cols.PLN,backgroundColor:'rgba(212,160,23,.1)',fill:true,pointRadius:0,borderWidth:2,tension:.25}]},
+ data:{labels:[],datasets:[{data:[],borderColor:'#d4a017',backgroundColor:'rgba(212,160,23,.12)',fill:true,pointRadius:0,borderWidth:2,tension:.25}]},
  options:{maintainAspectRatio:false,plugins:{legend:{display:false}},interaction:{intersect:false,mode:'index'},
  scales:{x:{...axis,ticks:{...axis.ticks,maxTicksLimit:10}},y:axis}}});
-
-function hexToRgba(hex,a){
- const v=hex.replace('#','');
- const r=parseInt(v.substring(0,2),16),g2=parseInt(v.substring(2,4),16),b=parseInt(v.substring(4,6),16);
- return `rgba(${r},${g2},${b},${a})`;
-}
 
 function renderMarket(){
  const s=SERIES[curSeries];
  const {labels,values}=sliceWindow(curSeries,curPeriod);
  mChart.data.labels=labels;
  mChart.data.datasets[0].data=values;
- mChart.data.datasets[0].borderColor=s.color;
- mChart.data.datasets[0].backgroundColor=hexToRgba(s.color,.12);
  mChart.update();
 
  const lastV=values[values.length-1], firstV=values[0];
@@ -407,12 +392,11 @@ function renderMarket(){
  chgEl.textContent=(chg>=0?'+':'')+chg.toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+'% w widocznym okresie';
  chgEl.className='chg '+(chg>=0?'pos':'neg');
 
- document.querySelectorAll('.mtile').forEach(el=>el.classList.toggle('active',el.dataset.series===curSeries));
  document.querySelectorAll('.tab[data-series]').forEach(el=>el.classList.toggle('active',el.dataset.series===curSeries));
  document.querySelectorAll('.period').forEach(el=>el.classList.toggle('active',el.dataset.period===curPeriod));
 }
 
-document.querySelectorAll('.mtile, .tab[data-series]').forEach(el=>{
+document.querySelectorAll('.tab[data-series]').forEach(el=>{
  el.addEventListener('click',()=>{curSeries=el.dataset.series;renderMarket();});
 });
 document.querySelectorAll('.period').forEach(el=>{
@@ -420,24 +404,18 @@ document.querySelectorAll('.period').forEach(el=>{
 });
 renderMarket();
 
-/* --- przelicznik: PLN/waluty <-> Talenty --- */
-const CALC_CURS=['PLN','USD','EUR','CHF','GBP'];
-const PRICE={};                       // 1 TLN = PRICE[cur] jednostek danej waluty (ostatnia kotwica)
-CALC_CURS.forEach(c=>{const s=FX.series[c]; PRICE[c]=s[s.length-1];});
-const fmt=(x,d=2)=>x.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d});
+/* --- przelicznik PLN ↔ TLN --- */
+const plnPerTalent=SERIES.PLN.values.at(-1);
+const plnRate=plnPerTalent.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:5});
+document.getElementById('calcNote').textContent=`1 TLN = ${plnRate} zł · kotwica za ${per.at(-1)}`;
 function calcRender(){
  const outEl=document.getElementById('calcOut'), unitEl=document.getElementById('calcUnit');
- const breakEl=document.getElementById('calcBreak'), noteEl=document.getElementById('calcNote');
- const amt=parseFloat(document.getElementById('calcAmt').value);
- const from=document.getElementById('calcFrom').value;
- if(!isFinite(amt)||amt<0){outEl.textContent='—';unitEl.textContent='';breakEl.innerHTML='';noteEl.textContent='';return;}
- const tln=(from==='TLN')?amt:amt/PRICE[from];          // ile Talentów reprezentuje kwota
- if(from==='TLN'){outEl.textContent=fmt(tln*PRICE.PLN); unitEl.textContent='PLN';}
- else{outEl.textContent=fmt(tln); unitEl.textContent='TLN';}
- const parts=(from==='TLN')?[]:[`<b>${fmt(tln)}</b> <span>TLN</span>`];
- CALC_CURS.forEach(c=>{ if(c===from) return; parts.push(`<b>${fmt(tln*PRICE[c])}</b> <span>${c}</span>`); });
- breakEl.innerHTML='to&nbsp;odpowiada: '+parts.join(' &middot; ');
- noteEl.textContent=`1 TLN = ${fmt(PRICE.PLN)} zł · kotwica i kursy NBP za ${FX.labels.at(-1)}`;
+ const amt=document.getElementById('calcAmt').valueAsNumber;
+ if(!Number.isFinite(amt)||amt<0){outEl.textContent='—';unitEl.textContent='';return;}
+ const fromTalent=document.getElementById('calcFrom').value==='TLN';
+ const converted=fromTalent?amt*plnPerTalent:amt/plnPerTalent;
+ outEl.textContent=converted.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
+ unitEl.textContent=fromTalent?'PLN':'TLN';
 }
 document.getElementById('calcAmt').addEventListener('input',calcRender);
 document.getElementById('calcFrom').addEventListener('change',calcRender);

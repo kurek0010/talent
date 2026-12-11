@@ -2,8 +2,8 @@ name: Przebudowa strony po zmianie treści
 
 # Wyzwala builder (prototyp/src/build_strona.py) na push do main, ale WYLACZNIE
 # gdy zmienil sie plik faktycznie kompilowany na strone: dokladnie klucze
-# slownika DOCS w build_strona.py + szablon/builder same w sobie. Zrodla
-# artykulow sa w strona/, strony dowodowe w materialy/. Dokumenty czysto
+# slownika DOCS w build_strona.py, przyklad pozyczki na stronie glownej oraz
+# szablon/builder. Zrodla artykulow sa w strona/, strony dowodowe w materialy/. Dokumenty czysto
 # robocze (materialy/SZKIC_, materialy/TALENTY_, materialy/waluty/,
 # materialy/ZRODLA_ itd.) NIE sa na tej liscie i nie uruchamiaja builda.
 #
@@ -21,6 +21,7 @@ on:
       - "strona/whitepaper.md"
       - "strona/wprowadzenie.md"
       - "strona/faq.md"
+      - "strona/pozyczka_w_talentach.md"
       - "strona/regula_publikacyjna.md"
       - "materialy/wyscig_kandydatow.md"
       - "materialy/wyniki_test_stulecia_usa.md"
