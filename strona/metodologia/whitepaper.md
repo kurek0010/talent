@@ -1,8 +1,8 @@
 # Talent — reguła waloryzacji dla umów rozliczanych w PLN
 
-Talent to propozycja wspólnego standardu rozliczania umów dla osób prywatnych i przedsiębiorstw. W rozwijanej obecnie polskiej wersji opiera się na otwartej regule waloryzacji, która według uzgodnionej wcześniej zasady dzieli między strony wpływ zmian cen i przeciętnych wynagrodzeń. Przyjęcie reguły jest dobrowolne. Obecny zakres to polska gospodarka i rozliczenia w PLN.
+Talent (TLN) jest jednostką rozliczeniową, która pozwala przeliczać kwotę zobowiązania wraz ze zmianami cen i przeciętnych wynagrodzeń. Strony dobrowolnie uzgadniają tę regułę, a płatność nadal odbywa się w złotych. Opisana tu metoda dotyczy polskiej gospodarki.
 
-Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wyniku oraz ocenę skutków przyjętej zasady.
+Jawność reguły, danych i obliczeń umożliwia niezależne sprawdzenie wyniku na dostępnych danych oraz ocenę skutków przyjętej zasady.
 
 ## 1. Problem i założenia
 
@@ -10,13 +10,15 @@ W pożyczce lub umowie z odroczoną płatnością strony mogą uzgodnić, jak zm
 
 **Założenie modelu.** CPI jest punktem odniesienia dla wierzyciela, a przeciętne wynagrodzenie dla dłużnika. Odpowiadają one za porównywalność kwoty względem koszyka cen i przeciętnej płacy. Przeciętna płaca może się zmieniać inaczej niż płaca lub dochód konkretnego kontrahenta. CPI może się zmieniać inaczej niż koszty produkcji konkretnego przedsiębiorstwa.
 
-Uczciwość oznacza tutaj świadomą zgodę obu stron na jawną zasadę podziału skutków zmian gospodarczych, zanim te zmiany nastąpią. Symetria obu punktów odniesienia jest wyborem projektowym.
+Strony przyjmują zasadę podziału skutków zmian gospodarczych przed ich wystąpieniem. Symetria obu punktów odniesienia jest założeniem modelu, a nie wynikiem pomiaru indywidualnej korzyści każdej ze stron.
 
-## 2. Definicja indeksu i metryki
+## 2. Definicja indeksu
 
-Dla dodatnich indeksów cen \\(C(t)\\) i płac \\(W(t)\\) indeks bazowy Talenta wynosi
+Dla dodatnich indeksów cen \\(I_c(m)\\) i płac \\(I_w(m)\\) wartość kotwicy w miesiącu obserwacji \\(m\\) wynosi:
 
-$$T(t) = 100 \cdot \sqrt{\frac{C(t) \cdot W(t)}{C(0) \cdot W(0)}}.$$
+$$A(m)=100\cdot\sqrt{\frac{I_c(m)\cdot I_w(m)}{I_c(m_0)\cdot I_w(m_0)}}.$$
+
+Miesiącem bazowym \\(m_0\\) jest styczeń 1996 r. Gdy oba indeksy są już wyrażone we wspólnej bazie równej 100, wzór upraszcza się do \\(A(m)=\sqrt{I_c(m)I_w(m)}\\).
 
 Rozważmy pojedynczą płatność. Niech \\(R\\) będzie ilorazem kwoty końcowej i początkowej w PLN, a \\(C\\) i \\(W\\) ilorazami poziomów cen i płac między tymi samymi datami. Waloryzacja Talentem daje \\(R=\sqrt{CW}\\). Iloraz indeksu między dwiema datami jest niezależny od wyboru bazy, a ilorazy dla kolejnych okresów można mnożyć.
 
@@ -34,7 +36,7 @@ Wyobraźmy sobie dwa kolejne okresy. W pierwszym ceny mnożą się przez \\(C\\)
 
 Z symetrii wynika, że Talent ma dać w każdym z tych okresów taki sam mnożnik \\(R\\). Spójność w czasie mówi, że trzeba te dwa wyniki pomnożyć. Dostajemy \\(R \times R = CW\\). Jedyna dodatnia liczba spełniająca ten warunek to \\(R = \sqrt{CW}\\). Ten wzór spełnia wszystkie trzy warunki dla dowolnych dodatnich mnożników cen i płac.
 
-Jeśli ceny rosną o 20%, a płace o 10%, mnożnik Talenta wynosi \\(\sqrt{1{,}20 \times 1{,}10} \approx 1{,}1489\\). Płatność w wysokości 10 000 zł wzrosłaby do około 11 489 zł. Jeśli później ceny i płace wrócą dokładnie do poziomów wyjściowych, waloryzacja za cały okres da z powrotem 10 000 zł.
+Jeśli ceny rosną o 20%, a płace o 10%, mnożnik Talentu wynosi \\(\sqrt{1{,}20 \times 1{,}10} \approx 1{,}1489\\). Płatność w wysokości 10 000 zł wzrosłaby do około 11 489 zł. Jeśli później ceny i płace wrócą dokładnie do poziomów wyjściowych, waloryzacja za cały okres da z powrotem 10 000 zł.
 
 Ten sam rachunek można powtórzyć na rzeczywistych danych. W przykładzie dla lat 2021–2022 z trzech komunikatów GUS i kwoty 10 000 zł otrzymujemy 11 323,04 zł. [Dane, daty i arkusz do samodzielnego przeliczenia](../../materialy/walidacja_wag_talenta.md)
 
@@ -47,11 +49,13 @@ Ten sam rachunek można powtórzyć na rzeczywistych danych. W przykładzie dla 
 
 ## 4. Jak formuła rozkłada odchylenia od cen i płac
 
-Dla pojedynczej płatności definiujemy projektowy żal (*regret*) jako dodatnie odchylenie od przyjętego punktu odniesienia. Dłużnik porównuje spłatę z płacami, a wierzyciel ceny ze spłatą.
+Dla pojedynczej płatności definiujemy miarę odchylenia (żal, ang. *regret*) jako dodatnie odchylenie od przyjętego punktu odniesienia. Dłużnik porównuje spłatę z płacami, a wierzyciel ceny ze spłatą.
 
-$$J_D = \max(0,R/W-1), \qquad J_V = \max(0,C/R-1), \qquad J = \max(J_D,J_V).$$
+$$J_D=\max\left(0,\frac{R}{W}-1\right),\qquad J_V=\max\left(0,\frac{C}{R}-1\right).$$
 
-Wzrost obciążenia względem płac wynosi \\(R/W-1\\). Zwykły procent utraty siły nabywczej wynosi \\(1-R/C\\), podczas gdy metryka wierzyciela używa odwrotnego ilorazu \\(C/R\\). Dlatego żal wierzyciela może przekroczyć 100%.
+$$J=\max(J_D,J_V).$$
+
+Względna zmiana obciążenia w relacji do płac wynosi \\(R/W-1\\). Zwykły procent utraty siły nabywczej wynosi \\(1-R/C\\), podczas gdy metryka wierzyciela używa odwrotnego ilorazu \\(C/R\\). Dlatego żal wierzyciela może przekroczyć 100%.
 
 ### Twierdzenie i dowód
 
@@ -59,7 +63,7 @@ Wzrost obciążenia względem płac wynosi \\(R/W-1\\). Zwykły procent utraty s
 
 **Dowód.** Iloczyn \\((R/W)(C/R)=C/W\\) jest stały. Większy z dwóch dodatnich czynników jest co najmniej równy ich średniej geometrycznej, a równość zachodzi, gdy czynniki są równe. Dla \\(C>W\\) daje to \\(R=\sqrt{CW}\\) i \\(J=\sqrt{C/W}-1\\). Dla \\(C\le W\\) oba składniki żalu są zerowe wtedy i tylko wtedy, gdy \\(C\le R\le W\\).
 
-Średnia geometryczna jest środkiem w skali logarytmicznej także w przedziale zerowego żalu. Jej wybór pozwala stosować tę samą symetryczną regułę niezależnie od tego, czy ceny wyprzedzą płace. Minimalizacja dotyczy określonej wyżej metryki i modelu pojedynczej płatności. Szkody indywidualne i skutki dla wypłacalności wymagają dodatkowych miar.
+Średnia geometryczna jest środkiem w skali logarytmicznej przedziału od mniejszego do większego z mnożników cen i płac. Jej wybór pozwala stosować tę samą symetryczną regułę niezależnie od tego, czy ceny wyprzedzą płace. Minimalizacja dotyczy określonej wyżej metryki i modelu pojedynczej płatności. Szkody indywidualne i skutki dla wypłacalności wymagają dodatkowych miar.
 
 **Przykład.** Jeśli ceny wzrosną o 50%, a płace o 20%, mnożnik spłaty wyniesie \\(\sqrt{1{,}50\cdot1{,}20}\approx1{,}3416\\). Obciążenie względem przeciętnej płacy wzrośnie o 11,8%, a siła nabywcza spłaty spadnie o 10,6%. Zgodnie z definicją projektowy żal obu stron wyniesie 11,8%. Przy indeksacji samym CPI żal dłużnika wyniósłby 25%, a przy spłacie nominalnej żal wierzyciela wyniósłby 50%.
 
@@ -75,13 +79,13 @@ Testy obejmują wszystkie dostępne roczne daty startu dla wybranych horyzontów
 
 W amerykańskiej próbie płacowej rozszerzenie obliczeń na wszystkie całkowite horyzonty od 3 do 30 lat daje 7,06% w latach 1978–1993. Wyniki zależą od punktów odniesienia, lat i horyzontów. [Raport polski](../../materialy/wyniki_kruche_gospodarki.md) · [Raport USA](../../materialy/wyniki_test_stulecia_usa.md)
 
-Testy roczne nie odtwarzają operacyjnej ścieżki z opóźnieniami, pierwszymi odczytami i brakami danych. Interpolacja rocznych płac użyta do rekonstrukcji miesięcznej może korzystać z informacji dostępnej dopiero później. [Archiwalne porównanie kandydatów, w tym AUV](../../materialy/wyscig_kandydatow.md) korzystało z CPI USA i dochodu na osobę na świecie. [Eksperyment dwustronny PL–US](../../materialy/wyniki_talent_dwustronny.md) stanowi dalszy temat badawczy.
+Testy roczne nie odtwarzają operacyjnej ścieżki z opóźnieniami, pierwszymi odczytami i brakami danych. Interpolacja rocznych płac użyta do rekonstrukcji miesięcznej może korzystać z informacji dostępnej dopiero później. [Eksperyment dwustronny PL–US](../../materialy/wyniki_talent_dwustronny.md) stanowi dalszy temat badawczy.
 
 ## 6. Miesięczne odczyty TLN-PLN
 
-Strona pokazuje miesięczne kotwice, czyli wartości indeksu przypisane do miesięcy obserwacji. Miesiąc obserwacji, data ogłoszenia i miesiąc obowiązywania wartości są odrębnymi informacjami. Od stycznia 2027 r. obowiązuje reguła miesięcznego przesunięcia publikacji na okres obowiązywania. Historyczne symulacje do grudnia 2026 r. włącznie pozostają bez zmian. Aktywny aktualizator dopisuje je w oparciu o CPI GUS i interpolowane roczne przeciętne wynagrodzenia, z przenoszeniem ostatniej wartości składnika płacowego poza zakresem interpolacji. Obliczenia z funduszem płac i wygładzonym zatrudnieniem są propozycją badaną osobno.
+Strona pokazuje miesięczne kotwice, czyli wartości indeksu przypisane do miesięcy obserwacji. Miesiąc obserwacji, data ogłoszenia i miesiąc obowiązywania kursu są odrębnymi informacjami. Od stycznia 2027 r. kurs na cały miesiąc wyznacza ostatnia kotwica ogłoszona przed jego rozpoczęciem (TIP-0004). Historyczne symulacje do grudnia 2026 r. włącznie pozostają bez zmian. Aktualizator dopisuje kotwice na podstawie CPI GUS i interpolowanych rocznych przeciętnych wynagrodzeń, z przenoszeniem ostatniej wartości składnika płacowego poza zakresem interpolacji. Obliczenia z funduszem płac i wygładzonym zatrudnieniem są propozycją badaną osobno.
 
-Szereg dzienny jest demonstracją. Dotychczasowy wzór przedłuża ostatnią dynamikę i może powodować skoki między oknami. Miesięczny workflow nie aktualizuje tego szeregu. Projekt przyjmuje zasadę zachowania opublikowanej historii. Skuteczne powiązanie każdej kotwicy z jej wejściami, datą i wersją kodu pozostaje zadaniem wdrożeniowym. [Reguła publikacyjna](regula_publikacyjna.md) · [Specyfikacja](../../specyfikacja.html)
+Szereg dzienny jest demonstracją. Dotychczasowy wzór przedłuża ostatnią dynamikę i może powodować skoki między oknami. Zautomatyzowany miesięczny cykl publikacji nie aktualizuje tego szeregu. Projekt przyjmuje zasadę zachowania opublikowanej historii. Skuteczne powiązanie każdej kotwicy z jej wejściami, datą i wersją kodu pozostaje zadaniem wdrożeniowym. [Reguła publikacyjna](regula_publikacyjna.md) · [Specyfikacja](../../specyfikacja.html)
 
 ## 7. Hipoteza ekonomiczna i plan badań
 
@@ -89,4 +93,4 @@ Podział skutków zmian cen i płac może ograniczyć nadmierne obciążenie jed
 
 W polskich próbach porównaliśmy kwotę nominalną, CPI, płace oraz cztery sposoby łączenia cen i płac na tych samych fakturach i pożyczkach. Średnie geometryczna i arytmetyczna 50/50 dały zbliżone wyniki w oknach, w których budżet dłużnika oparto na dochodach GUS. Najmniejsza skrajna luka gotówkowa zależała od rodzaju umowy, zakresu badania i założeń o budżecie. [Wyniki i kod do ich odtworzenia](../../materialy/walidacja_wag_talenta.md)
 
-Odtworzono kotwice z czerwca–września 2026 r. Trwają testy prospektywnej reguły opisanej w TIP-0003. Wersje dla innych gospodarek i rozliczenia wielostronne pozostają poza bieżącym zakresem.
+Odtworzono kotwice z czerwca–września 2026 r. Regułę prospektywnych odczytów opisaną w TIP-0003 testowano niezależnie od obowiązującego mechanizmu publikacji. Wersje dla innych gospodarek i rozliczenia wielostronne pozostają poza bieżącym zakresem.

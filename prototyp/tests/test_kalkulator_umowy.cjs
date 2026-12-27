@@ -387,3 +387,34 @@ test('headless: przejście granicy stycznia i późna publikacja nie zmieniają 
     assert.deepEqual(errors,[]);
   }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 });
+
+test('headless: published research and methodology render native MathML offline on mobile', {skip:!playwrightPath,timeout:90000}, async()=>{
+  const {chromium}=require(playwrightPath);
+  const {pathToFileURL}=require('node:url');
+  const browser=await chromium.launch({executablePath:process.env.TALENT_QA_CHROME||undefined,headless:true,args:['--disable-background-networking']});
+  try{
+    const context=await browser.newContext({viewport:{width:390,height:844},offline:true});
+    const p=await context.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
+    const documents=['specyfikacja','whitepaper','regula_publikacyjna','dla_agenta','tip','wyniki_finansowania','wyniki_test_stulecia_usa','wyniki_kruche_gospodarki','wyniki_talent_dwustronny'];
+    const withEquations=new Set(['specyfikacja','whitepaper','regula_publikacyjna','dla_agenta','wyniki_test_stulecia_usa','wyniki_kruche_gospodarki','wyniki_talent_dwustronny']);
+    for(const name of documents){
+      await p.goto(pathToFileURL(path.join(ROOT,name+'.html')).href);
+      const stats=await p.evaluate(()=>({
+        equations:document.querySelectorAll('math[display="block"]').length,
+        correctNamespace:[...document.querySelectorAll('math')].every(e=>e.namespaceURI==='http://www.w3.org/1998/Math/MathML'),
+        visible:[...document.querySelectorAll('math[display="block"]')].every(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0),
+        viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth
+      }));
+      assert.ok(stats.correctNamespace&&stats.visible,name);
+      if(withEquations.has(name))assert.ok(stats.equations>0,name);
+      assert.ok(stats.scroll<=stats.viewport+1,name+' mobile overflow');
+    }
+    await p.goto(pathToFileURL(path.join(ROOT,'whitepaper.html')).href);
+    assert.equal(await p.locator('a[href="wyscig_kandydatow.html"]').count(),0);
+    await p.goto(pathToFileURL(path.join(ROOT,'specyfikacja.html')).href);
+    assert.ok(await p.locator('math msqrt').count()>0);
+    assert.ok(await p.locator('math mfrac').count()>0);
+    assert.ok(await p.locator('math msub').count()>0);
+    assert.deepEqual(errors,[]);
+  }finally{await browser.close();}
+});

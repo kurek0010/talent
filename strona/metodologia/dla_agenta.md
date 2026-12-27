@@ -1,8 +1,10 @@
-# Sprawdź obliczenia Talenta
+# Sprawdź obliczenia Talentu
 
-Publiczny kod i dołączone migawki pozwalają sprawdzić historyczne symulacje. Pełne odtworzenie dawnych publikacji TLN-PLN wymaga ustalenia wersji kodu i wejść użytych dla każdej kotwicy. [Specyfikacja obliczeń](specyfikacja.md)
+Publiczny kod i dołączone dane pozwalają sprawdzić historyczne symulacje. Pełne odtworzenie dawnych publikacji TLN-PLN wymaga ustalenia wersji kodu i wejść użytych dla każdej kotwicy. [Specyfikacja obliczeń](specyfikacja.md)
 
-## Zadanie dla agenta lub osoby odtwarzającej wyniki
+## Instrukcja odtworzenia wyników
+
+Skopiuj i przekaż poniższą instrukcję agentowi albo wykonaj kolejne kroki samodzielnie.
 
 ```text
 Pracuj w odrębnej kopii repozytorium. Użyj danych zapisanych w prototyp/data/
@@ -25,4 +27,10 @@ Zachowaj opublikowane pliki kotwic i zapisane raporty.
    dla CPI i płac. Szerszy zestaw horyzontów jest osobnym testem.
 ```
 
-Zgodność rachunku potwierdza odtworzenie wyniku na zapisanych wejściach. Wiarygodność danych i zastosowanie wskaźnika w konkretnej umowie wymagają odrębnej oceny. [Raport Polski](../../materialy/wyniki_kruche_gospodarki.md) · [Raport USA](../../materialy/wyniki_test_stulecia_usa.md)
+W kroku 3 obliczamy miarę odchylenia (żal, ang. *regret*) w skali logarytmicznej:
+
+$$j=\max\left(0,\ln\frac{R}{W},\ln\frac{C}{R}\right),\qquad J=e^j-1.$$
+
+Przemnożenie \\(J\\) przez 100 daje wynik procentowy.
+
+Zgodność rachunku potwierdza odtworzenie wyniku na zapisanych danych wejściowych. Wiarygodność danych i zastosowanie wskaźnika w konkretnej umowie wymagają odrębnej oceny. [Raport polski](../../materialy/wyniki_kruche_gospodarki.md) · [Raport USA](../../materialy/wyniki_test_stulecia_usa.md)

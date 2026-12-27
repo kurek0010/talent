@@ -22,6 +22,9 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 import markdown
+from markdown.extensions import Extension
+from markdown.inlinepatterns import InlineProcessor
+from latex2mathml.converter import convert as latex_to_mathml
 import pandas as pd
 
 import talent_effective
@@ -127,12 +130,31 @@ def read_md(path: str) -> str:
     return (ROOT / path).read_text(encoding="utf-8")
 
 
+class MathInlineProcessor(InlineProcessor):
+    """Render LaTeX to MathML before Markdown interprets its special characters."""
+    def handleMatch(self, match, data):
+        display = match.group(1) is not None
+        formula = (match.group(1) if display else match.group(2)).strip()
+        markup = latex_to_mathml(formula, display="block" if display else "inline")
+        return self.md.htmlStash.store(markup), match.start(0), match.end(0)
+
+
+class MathExtension(Extension):
+    def extendMarkdown(self, md):
+        # Backtick code (priority 190) and fenced code remain literal. Accept both
+        # standard LaTeX delimiters and the older double-escaped Markdown syntax.
+        # Single $ is deliberately not a delimiter: financial amounts use it.
+        md.inlinePatterns.register(
+            MathInlineProcessor(r"\$\$([\s\S]+?)\$\$|\\{1,2}\(([^\n]+?)\\{1,2}\)", md),
+            "latex-math", 185)
+
+
 def render_md(path: str, *, content: str | None = None,
               anchor_month: str = "", published_on: str = "") -> str:
     text = read_md(path) if content is None else content
     if anchor_month:
         text = text.replace("__ANCHORFOR__", anchor_month).replace("__UPDATED__", published_on)
-    rendered = markdown.markdown(text.replace(LEAD_MARKER, ""), extensions=["tables", "fenced_code", "md_in_html"])
+    rendered = markdown.markdown(text.replace(LEAD_MARKER, ""), extensions=["tables", "fenced_code", "md_in_html", MathExtension()])
     return rewrite_links(rendered, path)
 
 
@@ -232,18 +254,6 @@ def build_index(published_on_override: str | None = None) -> None:
 
 # ------------------------------------------------------------- dokumenty md->html
 
-# KaTeX auto-render (cdnjs). Delimitery: $$ dla wzorow blokowych; celowo BEZ
-# pojedynczego $ (kolizja z kwotami typu "147 $" w tresciach finansowych) -
-# wzory w linii pisz jako \( ... \). auto-render domyslnie ignoruje <pre>/<code>
-# (zweryfikowane w cdnjs katex 0.16.47/contrib/auto-render.min.js), wiec bloki
-# kodu z formulami (np. regula_publikacyjna.html) zostaja nietkniete.
-KATEX_RENDER_JS = (
-    "renderMathInElement(document.body, {"
-    "delimiters: [{left: '$$', right: '$$', display: true}, "
-    "{left: '\\\\(', right: '\\\\)', display: false}], "
-    "throwOnError: false});"
-)
-
 # Ten sam mechanizm motywu (Ciemny/Sepia/Jasny) co na stronie glownej
 # (strona_szablon.html), zeby wybor przenosil sie miedzy stronami przez
 # wspolny klucz localStorage "tln-theme". Inline skrypt w <head> ustawia
@@ -281,7 +291,6 @@ SHELL = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {theme_head}
 <title>{title} — Talent (TLN)</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.css">
 <style>
 :root[data-theme="dark"]{{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--border:#2a323c}}
 :root[data-theme="sepia"]{{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--border:#ded0b0}}
@@ -296,6 +305,9 @@ ul,ol{{padding-left:22px;margin:0 0 12px}}
 code{{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--card);border-radius:6px;padding:1px 6px}}
 pre{{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);padding:14px 16px;overflow-x:auto;margin:0 0 14px}}
 pre code{{background:none;padding:0}}
+math{{font-size:1.04em}}
+math[display="block"]{{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}}
+@media(max-width:640px){{body{{padding:16px}}table{{display:block;max-width:100%;overflow-x:auto}}}}
 table{{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}}
 th,td{{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}}
 th{{color:var(--mut);font-weight:normal}}
@@ -321,8 +333,6 @@ blockquote{{border-left:3px solid var(--border);padding-left:14px;color:var(--mu
 <p class="gen">Strona wygenerowana automatycznie z pliku <code>{src}</code> w
 <a href="https://github.com/kurek0010/talent">repozytorium</a> —
 wersja markdown jest kanoniczna.</p>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/contrib/auto-render.min.js" onload="{katex_js}"></script>
 <script>{theme_js}</script>
 </body>
 </html>
@@ -336,11 +346,10 @@ def build_docs() -> None:
                       if l.startswith("# ")), out_name)
         body = render_md(src_name, content=text)
         (ROOT / out_name).write_text(
-            SHELL.format(title=html_lib.escape(title), body=body, src=html_lib.escape(src_name), katex_js=KATEX_RENDER_JS,
+            SHELL.format(title=html_lib.escape(title), body=body, src=html_lib.escape(src_name),
                          theme_head=THEME_HEAD_SCRIPT, theme_switch=THEME_SWITCH_HTML,
                          theme_js=THEME_JS, extra_css=(
                              "img{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:10px}\n"
-                             "@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}\n"
                              if src_name == FINANCING_STUDY else "")))
         print(f"{out_name} <- {src_name}")
 

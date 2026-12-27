@@ -13,7 +13,6 @@
 })();
 </script>
 <title>Test stulecia — zachowanie jednostki na danych USA 1929–2025 — Talent (TLN)</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.css">
 <style>
 :root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--border:#2a323c}
 :root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--border:#ded0b0}
@@ -28,6 +27,9 @@ ul,ol{padding-left:22px;margin:0 0 12px}
 code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--card);border-radius:6px;padding:1px 6px}
 pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);padding:14px 16px;overflow-x:auto;margin:0 0 14px}
 pre code{background:none;padding:0}
+math{font-size:1.04em}
+math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
+@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}
 table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
 th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
 th{color:var(--mut);font-weight:normal}
@@ -57,15 +59,18 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <p><strong>Data:</strong> 2026-07-04
 <strong>Kod:</strong> <code>prototyp/src/regret_century.py</code> (odtwarzalny). Dane: FRED — CPI (CPIAUCNS, średnie roczne, od 1913), nominalny PKB na osobę (A939RC0A052NBEA, od 1929), płaca godzinowa produkcyjna w przemyśle (CES3000000008, od 1939); pobrane 2026-07-04, zapisane w <code>prototyp/data/raw/</code>. Wyniki: <code>prototyp/data/processed/regret_century.csv</code>.</p>
 <p><strong>Korekta 2026-11-15.</strong> Doprecyzowano zakres prób, jednostkę metryki i interpretację wyników. Tabele zachowują wartości z pierwotnego raportu.</p>
-<p><strong>Status:</strong> historyczne badanie porównawcze na danych USA. Skrypt bierze wszystkie dostępne lata startu dla horyzontów 3, 5, 10, 20 i 30 lat. Dla mnożników spłaty R, cen C i płac lub PKB na osobę W żal okna wynosi max(0, R/W − 1, C/R − 1). Skrypt liczy równoważną miarę logarytmiczną j i raportuje 100(eʲ − 1). „Zero-regret” oznacza j &lt; 0,02, czyli poniżej około 2,02% w skali raportu. C/R − 1 różni się od zwykłej utraty siły nabywczej 1 − R/C.</p>
-<h2>Bieg 1: 1929–2025 (w próbie Wielki Kryzys, WWII, stagflacja, 2022)</h2>
-<p>Benchmark dochodowy: PKB nominalny/os. Jednostka testowana:</p>
-<p>$$JW(t) = \sqrt{CPI(t) \cdot \text{Dochód}(t)}$$</p>
+<p><strong>Status:</strong> historyczne badanie porównawcze na danych USA. Skrypt obejmuje wszystkie dostępne lata startu dla horyzontów 3, 5, 10, 20 i 30 lat. Dla mnożników spłaty <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math>, cen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> oraz płac lub PKB na osobę <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> miara odchylenia („żal”, ang. <em>regret</em>) wynosi:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mfrac><mrow><mi>R</mi></mrow><mrow><mi>W</mi></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mfrac><mrow><mi>C</mi></mrow><mrow><mi>R</mi></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002E;</mo></mrow></math>
+<p>Skrypt oblicza równoważną miarę logarytmiczną <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math> i raportuje <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo stretchy="false">&#x00028;</mo><msup><mi>e</mi><mi>j</mi></msup><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. Wynik poniżej progu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi><mo>&#x0003C;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>02</mn></mrow></math> odpowiada wartości poniżej około 2,02% w skali raportu. Kolumna p95 oznacza 95. percentyl. Miara <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0002F;</mo><mi>R</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> różni się od zwykłego ubytku siły nabywczej <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mi>R</mi><mo>&#x0002F;</mo><mi>C</mi></mrow></math>.</p>
+<h2>1. Lata 1929–2025: PKB na osobę jako punkt odniesienia</h2>
+<p>Punktem odniesienia jest nominalny PKB na osobę. Badane okna obejmują m.in. Wielki Kryzys, II wojnę światową, stagflację oraz rok 2022. Testowana jednostka wartości (JW) to średnia geometryczna indeksu cen i indeksu dochodu:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">J</mi><mi mathvariant="normal">W</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msqrt><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></msqrt><mo>&#x0002E;</mo></mrow></math>
+<p>Tutaj <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math> oznacza indeks CPI, a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math> indeks nominalnego PKB na osobę, znormalizowane do wspólnej bazy.</p>
 <table>
 <thead>
 <tr>
 <th>Kandydat</th>
-<th>% okien zero-regret</th>
+<th>Odsetek okien poniżej progu</th>
 <th>Mediana</th>
 <th>p95</th>
 <th>Najgorszy przypadek</th>
@@ -94,7 +99,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <td>43,3% (wierzyciel, 1929→1932)</td>
 </tr>
 <tr>
-<td>nominal</td>
+<td>Kwota nominalna</td>
 <td>2%</td>
 <td>33,0%</td>
 <td>283,1%</td>
@@ -102,13 +107,13 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 </tr>
 </tbody>
 </table>
-<h2>Bieg 2: 1939–2025, punkt odniesienia dłużnika to płaca</h2>
+<h2>2. Lata 1939–2025: płace jako punkt odniesienia</h2>
 <p>Punktem odniesienia jest płaca godzinowa pracowników produkcyjnych w przemyśle. Wariant z PKB na osobę w tej tabeli oceniamy względem płac.</p>
 <table>
 <thead>
 <tr>
 <th>Kandydat</th>
-<th>% okien zero-regret</th>
+<th>Odsetek okien poniżej progu</th>
 <th>Mediana</th>
 <th>p95</th>
 <th>Najgorszy przypadek</th>
@@ -151,7 +156,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <td>63,2% (dłużnik, 1977→2007)</td>
 </tr>
 <tr>
-<td>nominal</td>
+<td>Kwota nominalna</td>
 <td>1%</td>
 <td>32,5%</td>
 <td>301,7%</td>
@@ -164,15 +169,13 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <li><strong>1929–2025, CPI i PKB na osobę.</strong> Maksimum w badanych oknach to 19,7% (1929–1932). Jest to ocena względem PKB na osobę.</li>
 <li><strong>1939–2025, CPI i płace.</strong> Maksimum wynosi 6,1% (1978–2008). W 88% okien wynik był poniżej tolerancji. Kontrola zakresu na tych samych danych dla wszystkich całkowitych horyzontów od 3 do 30 lat dała maksimum <strong>7,0551% (1978–1993)</strong>. To dodatkowy wynik, poza pierwotną tabelą.</li>
 <li><strong>Spłata nominalna 1965–1995.</strong> Żal wierzyciela 383,6% odpowiada odzyskaniu około 21% początkowej siły nabywczej, czyli utracie około 79% według CPI.</li>
-<li>Przy jednakowej wadze obu miar średnia geometryczna daje równe ilorazy R/W i C/R. Etykieta strony przy maksimum Talenta w tabeli pochodzi z wyboru w kodzie przy dwóch równych teoretycznie odchyleniach.</li>
+<li>Przy jednakowej wadze obu miar średnia geometryczna daje równe ilorazy R/W i C/R. Etykieta strony przy maksimum Talentu w tabeli pochodzi z wyboru w kodzie przy dwóch równych teoretycznie odchyleniach.</li>
 </ul>
 <h2>Ograniczenia</h2>
-<p>Płace w tej próbie dotyczą jednej grupy pracowników. Wyniki zależą od doboru serii, lat i horyzontów. Test używa rocznych danych historycznych i uproszczonego indeksu. Badanie skutków opóźnień, rewizji oraz dostępności danych w dniu publikacji wymaga innego schematu testu. Obecne prace nad prototypem dotyczą Polski. <a href="whitepaper.html">Metoda i dowód</a></p>
+<p>Płace w tej próbie dotyczą jednej grupy pracowników. Wyniki zależą od doboru serii, lat i horyzontów. Test używa rocznych danych historycznych i uproszczonego indeksu. Badanie skutków opóźnień, rewizji oraz dostępności danych w dniu publikacji wymaga innego schematu testu. Eksperyment nie jest publikacją kursu TLN dla USA. Miesięczna reguła rozliczeniowa TIP-0004 obowiązuje w polskim projekcie od stycznia 2027 r. i nie zmienia tych retrospektywnych wyników. <a href="whitepaper.html">Metoda i dowód</a> · <a href="regula_publikacyjna.html">Aktualna reguła publikacyjna</a></p>
 <p class="gen">Strona wygenerowana automatycznie z pliku <code>materialy/wyniki_test_stulecia_usa.md</code> w
 <a href="https://github.com/kurek0010/talent">repozytorium</a> —
 wersja markdown jest kanoniczna.</p>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
 <script>function setTheme(t){
  document.documentElement.setAttribute('data-theme',t);
  try{localStorage.setItem('tln-theme',t);}catch(e){}

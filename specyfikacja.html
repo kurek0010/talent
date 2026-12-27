@@ -13,7 +13,6 @@
 })();
 </script>
 <title>Specyfikacja obliczeń TLN-PLN — Talent (TLN)</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.css">
 <style>
 :root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--border:#2a323c}
 :root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--border:#ded0b0}
@@ -28,6 +27,9 @@ ul,ol{padding-left:22px;margin:0 0 12px}
 code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--card);border-radius:6px;padding:1px 6px}
 pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);padding:14px 16px;overflow-x:auto;margin:0 0 14px}
 pre code{background:none;padding:0}
+math{font-size:1.04em}
+math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
+@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}
 table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
 th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
 th{color:var(--mut);font-weight:normal}
@@ -54,46 +56,56 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 </div>
 </div>
 <h1>Specyfikacja obliczeń TLN-PLN</h1>
-<p>Stan dokumentacji: 2026-12-27. Aktualizator kotwic i pokazowa ścieżka dzienna mają osobne wejścia. Odrębna reguła kursu rozliczeniowego rozpoczyna się w I 2027. <a href="regula_publikacyjna.html">Reguła publikacyjna</a> · <a href="https://github.com/kurek0010/talent/blob/main/POLITYKA_danych_v0.1.md">Polityka danych</a></p>
-<h2>Kotwica miesięczna</h2>
-<p>Indeksy cen i płac są wyrażone we wspólnej bazie (styczeń 1996 = 100). W takim zapisie wzór przyjmuje postać:</p>
-<pre><code class="language-text">A(m) = √(I_c(m) × I_w(m))
-</code></pre>
-<ol>
-<li><code>talent_update.py</code> czyta ostatni miesiąc z rejestru publikacji i pobiera odpowiadające mu poziomy z CSV kotwic. Od 25. dnia miesiąca oczekuje kotwicy za poprzedni miesiąc.</li>
-<li>Indeks cen <code>I_c</code> jest mnożony przez dynamikę CPI m/m z <code>first_prints_pln.json</code> podzieloną przez 100. Przy jednym brakującym miesiącu skrypt może przenieść ostatnią dynamikę. Przy dwóch kolejnych brakach przerywa aktualizację.</li>
-<li>Indeks płac <code>I_w</code> jest obliczany przez interpolację logarytmów rocznych przeciętnych wynagrodzeń między punktami lipcowymi i skalowanie do indeksu z lipca 2024 r. Po końcu interpolacji aktualizator przenosi ostatnią wartość.</li>
-<li>Flaga <code>tryb_awaryjny</code> oznacza zmianę kotwicy o więcej niż 15% w dowolną stronę. Pełne archiwum wejść i wdrożenie trybu awaryjnego pozostają do rozstrzygnięcia.</li>
-</ol>
-<p>Kontrola zapisanych danych: kotwica za grudzień 2025 r. w obecnym CSV to <strong>568,215</strong>. Starszy wynik demonstracji <strong>552,7</strong> należał do innej ścieżki. Korekta opisu z 2026-11-15 rozróżnia pochodzenie tych wartości.</p>
-<h2>Kurs obowiązujący przez miesiąc (TIP-0004)</h2>
-<p>Miesiąc rozliczenia X nie oznacza miesiąca obserwacji kotwicy. Dla X ≥ 2027-01 odczyt obowiązujący w X to najnowsza udokumentowana publikacja sprzed początku X (w polskiej strefie czasowej):</p>
-<pre><code class="language-text">B(X) = ostatnia A(m) spośród publikacji o dacie p &lt; X-01
-kurs PLN/TLN w X = B(X) / 100
-</code></pre>
-<p>Rejestr <code>talent_effective.json</code> przechowuje kotwice i indeks CPI w tysięcznych częściach punktu (<code>anchor</code>, <code>price</code>), rzeczywistą datę ogłoszenia (<code>publishedOn</code>), miesiąc obserwacji (<code>observationMonth</code>) i ślad publikacji (<code>evidence</code>). <code>values</code> zachowuje wartości utrwalone dla rozpoczętych miesięcy, a brakujący rozpoczęty miesiąc wynika deterministycznie z publikacji sprzed jego początku. Zapowiedź następnego miesiąca nie jest zamrażana przed jego rozpoczęciem.</p>
-<p>Pierwsza zapowiedź na I 2027: <code>anchor=581947</code>, <code>observationMonth=2026-11</code>, <code>publishedOn=2026-12-25</code>, czyli 5,81947 PLN/TLN. Ogłoszenie w X nie zmienia wartości w X. Starsze symulacje pozostają retrospektywne. <a href="https://github.com/kurek0010/talent/blob/main/TIP/TIP-0004-staly-kurs-miesieczny.md">TIP-0004 i testy</a>.</p>
-<h2>Ścieżka dzienna — demonstracja</h2>
-<p><code>talent_daily.py</code> liczy osobne kotwice z CPI w <code>monthly.parquet</code> i rocznych płac z <code>regret_poland.py</code>. Wygładza indeks płac średnią kroczącą z 12 miesięcy, a w miesiącu kalendarzowym m+1 przedłuża ostatnią dynamikę:</p>
-<pre><code class="language-text">g = A(m) / A(m−1)
-T(d_k) = A(m) × g^(k/K)     k = 1…K (dni miesiąca m+1)
-</code></pre>
-<p>Na granicy miesięcy może wystąpić skok. Osobna decyzja przez TIP ma określić wzór i kalendarz przyszłej publikacji. Skrypt zapisuje wyniki w <code>prototyp/data/research/</code>.</p>
-<h2>Warianty badawcze płac i cen</h2>
-<p>TIP-0001 opisuje fundusz płac dzielony przez średnią kroczącą zatrudnienia, zbadany na danych USA. Mediana poziomów wynagrodzeń z badania GUS, rozważana w TIP-0002, jest dostępna za miesiące od stycznia 2024 r. Pierwsze odczyty są opóźnione, np. dane za marzec 2026 r. ukazały się 2 września. Aktualizator nie korzysta z tych wariantów. HICP Polski i CPI mają wspólne dane źródłowe. <a href="tip.html">Rejestr TIP</a> · <a href="https://stat.gov.pl/dla-mediow/informacje-prasowe/informacja-o-badaniu-rozklad-wynagrodzen-w-gospodarce-narodowej%2C2%2C1.html?contrast=default">Zapowiedź GUS</a> · <a href="https://stat.gov.pl/kalendarium/02-09-2026.html">Kalendarium GUS</a> · <a href="https://ec.europa.eu/eurostat/cache/metadata/EN/prc_hicp_esmshi4_pl.htm">Metadane HICP, §18.5.2</a></p>
-<h2>Sprawdzenie metryki w testach historycznych</h2>
-<pre><code class="language-text">R = mnożnik spłaty, C = mnożnik cen, W = mnożnik płac lub dochodu
-żal okna = max(0, R/W − 1, C/R − 1)
-j = max(0, log(R/W), log(C/R))
-próg tabelaryczny „zero” = j &lt; 0,02, czyli 100 × (exp(j) − 1) &lt; ok. 2,02%
-</code></pre>
-<p>Przy stałych C i W oraz C &gt; W minimum największego żalu daje R = √(C×W). Dla C ≤ W całe pasmo od C do W daje żal równy zero. <a href="whitepaper.html">Dowód i przykład</a></p>
+<p>Stan dokumentacji: 27 grudnia 2026 r. Wartość miesięcznej kotwicy wynika z indeksów cen i płac, a kurs rozliczeniowy zależy od daty jej ogłoszenia. Poniżej opisano oba mechanizmy oraz niezależną demonstrację wartości dziennych. <a href="regula_publikacyjna.html">Reguła publikacyjna</a> · <a href="https://github.com/kurek0010/talent/blob/main/POLITYKA_danych_v0.1.md">Polityka danych</a></p>
+<h2>1. Kotwica miesięczna</h2>
+<p>Niech <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math> oznacza miesiąc obserwacji, a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow></math> i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow></math> odpowiednio indeks cen i indeks płac. Oba indeksy są wyrażone we wspólnej bazie (styczeń 1996 = 100). Kotwica jest ich średnią geometryczną:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msqrt><mrow><msub><mi>I</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><msub><mi>I</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow></msqrt><mo>&#x0002E;</mo></mrow></math>
+<p>Aktualizator <code>talent_update.py</code> wykonuje następujące operacje.</p>
+<p><strong>Ostatnia publikacja.</strong> Ustala ostatni opublikowany miesiąc na podstawie rejestru <code>talent_published.json</code> i pobiera jego poziomy indeksów z pliku CSV kotwic. Od 25. dnia miesiąca oczekuje kotwicy za poprzedni miesiąc.</p>
+<p><strong>Ceny.</strong> Aktualizuje indeks cen na podstawie miesięcznej dynamiki CPI GUS zapisanej w <code>first_prints_pln.json</code>. Jeśli <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow></math> to wartość CPI w skali, w której poprzedni miesiąc = 100, obowiązuje wzór:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>I</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>I</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><mfrac><mrow><msub><mi>D</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>100</mn></mrow></mfrac><mo>&#x0002E;</mo></mrow></math>
+<p>Przy jednym brakującym miesiącu skrypt może przenieść ostatnią znaną dynamikę CPI. Przy dwóch kolejnych brakach przerywa aktualizację.</p>
+<p><strong>Płace.</strong> Oblicza indeks płac przez logarytmiczną interpolację rocznych przeciętnych wynagrodzeń przypisanych do lipca. Jeżeli <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>y</mi></msub></mrow></math> i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mrow><mi>y</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow></math> oznaczają te wynagrodzenia, a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> liczbę miesięcy od lipca roku <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math>, interpolowana płaca wynosi:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>exp</mi><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mi>k</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>ln</mi><msub><mi>P</mi><mi>y</mi></msub><mo>&#x0002B;</mo><mfrac><mrow><mi>k</mi></mrow><mrow><mn>12</mn></mrow></mfrac><mi>ln</mi><msub><mi>P</mi><mrow><mi>y</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0002C;</mo><mspace width="2em" /><mi>k</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mn>12</mn><mo>&#x0002E;</mo></mrow></math>
+<p>Indeks płac jest skalowany względem poziomu indeksu z lipca 2024 r. (miesiąc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mi>b</mi></msub></mrow></math>):</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>I</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>I</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mi>b</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mi>b</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002E;</mo></mrow></math>
+<p>Po końcu interpolacji aktualizator przenosi ostatnią wartość indeksu płac.</p>
+<p><strong>Kontrola.</strong> Zapisuje flagę <code>tryb_awaryjny</code>, jeżeli bezwzględna względna zmiana kotwicy przekroczy 15%:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mfrac><mrow><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow><mo>&#x0003E;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>15</mn><mo>&#x0002E;</mo></mrow></math>
+<p>W zapisanych plikach poziomy indeksów i kotwice zaokrągla do trzech miejsc po przecinku, a miesięczny mnożnik kotwicy do pięciu miejsc po przecinku. Flaga jest wyznaczana przed zaokrągleniem. Pełne archiwum danych wejściowych i mechanizm postępowania w trybie awaryjnym pozostają do rozstrzygnięcia.</p>
+<p>Kontrola zapisanych danych: kotwica za grudzień 2025 r. w pliku CSV opublikowanej serii wynosi <strong>568,215</strong>. Starszy wynik demonstracji, <strong>552,7</strong>, pochodził z odrębnej ścieżki obliczeń. Korekta dokumentacji z 15 listopada 2026 r. rozróżnia pochodzenie tych wartości.</p>
+<h2>2. Kurs rozliczeniowy obowiązujący przez miesiąc (TIP-0004)</h2>
+<p>Miesiąc rozliczenia <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math> nie jest miesiącem obserwacji kotwicy. Od stycznia 2027 r. kurs na cały miesiąc wyznacza najnowsza udokumentowana publikacja sprzed jego rozpoczęcia, według czasu polskiego. Dla każdej publikacji <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math> oznaczmy datę ogłoszenia przez <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow></math>, miesiąc obserwacji przez <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mi>i</mi></msub></mrow></math>, a pierwszy dzień miesiąca rozliczenia przez <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>X</mi></msub></mrow></math>. Wybieramy publikację <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>i</mi><mi>X</mi></msub></mrow></math> o najpóźniejszej dacie; przy tej samej dacie decyduje najnowszy miesiąc obserwacji (maksimum leksykograficzne):</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mrow><msub><mi>i</mi><mi>X</mi></msub></mrow></msub><mo>&#x0002C;</mo><msub><mi>m</mi><mrow><msub><mi>i</mi><mi>X</mi></msub></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>max</mo><mo stretchy="false">&#x0007B;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mi>:</mi><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0003C;</mo><msub><mi>d</mi><mi>X</mi></msub><mo stretchy="false">&#x0007D;</mo><mo>&#x0002E;</mo></mrow></math>
+<p>Kotwicę przypisaną do miesiąca rozliczenia oznaczmy przez <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, a kurs w PLN za 1 TLN przez <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></math>:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>B</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>A</mi><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mrow><msub><mi>i</mi><mi>X</mi></msub></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>K</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>B</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>100</mn></mrow></mfrac><mo>&#x0002E;</mo></mrow></math>
+<p>Przy braku nowego ogłoszenia obowiązuje ostatni znany kurs. Ogłoszenie w trakcie miesiąca nie zmienia jego kursu.</p>
+<p>Rejestr <code>talent_effective.json</code> przechowuje kotwice i indeks CPI przeskalowane do tysięcznych części punktu indeksu (pola <code>anchor</code> i <code>price</code>), rzeczywistą datę ogłoszenia (<code>publishedOn</code>), miesiąc obserwacji (<code>observationMonth</code>) oraz ślad publikacji (<code>evidence</code>). Pole <code>values</code> zawiera utrwalone kursy rozpoczętych miesięcy. Brakujący wpis dla rozpoczętego miesiąca jest jednoznacznie wyznaczany z publikacji sprzed jego początku. Zapowiedź kolejnego miesiąca nie zostaje utrwalona przed jego rozpoczęciem.</p>
+<p>Pierwsza zapowiedź na styczeń 2027 r. wynikała z publikacji <code>anchor=581947</code>, <code>observationMonth=2026-11</code>, <code>publishedOn=2026-12-25</code>:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>K</mi><mo stretchy="false">&#x00028;</mo><mtext>2027-01</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>581</mn><mrow><mo>&#x0002C;</mo></mrow><mn>947</mn></mrow><mrow><mn>100</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>5</mn><mrow><mo>&#x0002C;</mo></mrow><mn>81947</mn><mspace width="1em" /><mtext>PLN/TLN</mtext><mo>&#x0002E;</mo></mrow></math>
+<p>Jest to kurs stycznia, o ile do jego początku nie pojawi się nowsze ogłoszenie. Symulacje do grudnia 2026 r. pozostają retrospektywne. <a href="https://github.com/kurek0010/talent/blob/main/TIP/TIP-0004-staly-kurs-miesieczny.md">TIP-0004 i testy</a>.</p>
+<h2>3. Wartości dzienne – odrębna demonstracja</h2>
+<p>Skrypt <code>talent_daily.py</code> oblicza osobne kotwice z CPI w <code>monthly.parquet</code> i rocznych płac z <code>regret_poland.py</code>. Wygładza indeks płac średnią kroczącą z 12 miesięcy. W miesiącu kalendarzowym <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math> ekstrapoluje dynamikę ostatniej kotwicy:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>g</mi><mi>m</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>T</mi><mo stretchy="false">&#x00028;</mo><msub><mi>d</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><msubsup><mi>g</mi><mi>m</mi><mrow><mi>k</mi><mo>&#x0002F;</mo><mi>K</mi></mrow></msubsup><mo>&#x0002C;</mo><mspace width="1em" /><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mi>K</mi><mo>&#x0002E;</mo></mrow></math>
+<p>We wzorze <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math> jest liczbą dni miesiąca <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math>, a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></math> jego <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math>-tym dniem. Wszystkie wielkości we wzorze pochodzą z serii demonstracyjnej. Na granicy miesięcy może wystąpić skok. Ewentualna publikacja wartości dziennych wymaga odrębnej decyzji w ramach TIP. Skrypt zapisuje wyniki w <code>prototyp/data/research/</code>.</p>
+<h2>4. Warianty badawcze płac i cen</h2>
+<p>TIP-0001 opisuje fundusz płac dzielony przez średnią kroczącą zatrudnienia, zbadany na danych USA. Mediana wynagrodzeń z badania GUS, rozważana w TIP-0002, jest dostępna za miesiące od stycznia 2024 r. Odczyty mają opóźnienie (np. dane za marzec 2026 r. ukazały się 2 września). Aktualizator nie korzysta z tych wariantów. HICP Polski i CPI częściowo opierają się na wspólnych danych źródłowych.</p>
+<p><a href="tip.html">Rejestr TIP</a> · <a href="https://stat.gov.pl/dla-mediow/informacje-prasowe/informacja-o-badaniu-rozklad-wynagrodzen-w-gospodarce-narodowej%2C2%2C1.html?contrast=default">Zapowiedź GUS</a> · <a href="https://stat.gov.pl/kalendarium/02-09-2026.html">Kalendarium GUS</a> · <a href="https://ec.europa.eu/eurostat/cache/metadata/EN/prc_hicp_esmshi4_pl.htm">Metadane HICP, §18.5.2</a></p>
+<h2>5. Metryka w testach historycznych</h2>
+<p>Niech <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math> oznacza mnożnik spłaty, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> mnożnik cen, a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> mnożnik płac lub dochodu. W badanym oknie definiujemy miarę odchylenia (żal, ang. <em>regret</em>) jako największe dodatnie odchylenie od punktu odniesienia:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mfrac><mrow><mi>R</mi></mrow><mrow><mi>W</mi></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mfrac><mrow><mi>C</mi></mrow><mrow><mi>R</mi></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002E;</mo></mrow></math>
+<p>Skrypty testowe stosują zapis logarytmiczny i przeliczenie na skalę procentową:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>j</mi><mo>&#x0003D;</mo><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>ln</mi><mfrac><mrow><mi>R</mi></mrow><mrow><mi>W</mi></mrow></mfrac><mo>&#x0002C;</mo><mi>ln</mi><mfrac><mrow><mi>C</mi></mrow><mrow><mi>R</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="2em" /><mn>100</mn><mi>J</mi><mo>&#x0003D;</mo><mn>100</mn><mo stretchy="false">&#x00028;</mo><msup><mi>e</mi><mi>j</mi></msup><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+<p>Próg tabelaryczny „zero” oznacza <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi><mo>&#x0003C;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>02</mn></mrow></math>, co odpowiada granicy:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003C;</mo><msup><mi>e</mi><mrow><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>02</mn></mrow></msup><mo>&#x02212;</mo><mn>1</mn><mo>&#x02248;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>0202</mn><mo>&#x0002E;</mo></mrow></math>
+<p>Granica odpowiada w przybliżeniu 2,02%.</p>
+<p>Przy ustalonych dodatnich <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math>, gdy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003E;</mo><mi>W</mi></mrow></math>, największy żal minimalizuje jednoznacznie <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0003D;</mo><msqrt><mrow><mi>C</mi><mi>W</mi></mrow></msqrt></mrow></math>. Gdy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x02264;</mo><mi>W</mi></mrow></math>, każdy mnożnik od <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> do <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> daje żal równy zero. <a href="whitepaper.html">Dowód i przykład</a>.</p>
 <table>
 <thead>
 <tr>
 <th>Próba</th>
 <th>Punkty odniesienia</th>
-<th>Maksymalny żal Talenta</th>
+<th>Maksymalny żal Talentu</th>
 </tr>
 </thead>
 <tbody>
@@ -104,22 +116,20 @@ próg tabelaryczny „zero” = j &lt; 0,02, czyli 100 × (exp(j) − 1) &lt; ok
 </tr>
 <tr>
 <td>USA 1939–2025</td>
-<td>CPI i płaca pracowników produkcyjnych w przemyśle</td>
+<td>CPI i płaca godzinowa pracowników produkcyjnych w przemyśle</td>
 <td>6,1% (1978–2008)</td>
 </tr>
 <tr>
 <td>USA 1929–2025</td>
-<td>CPI i PKB na osobę</td>
+<td>CPI i nominalny PKB na osobę</td>
 <td>19,7% (1929–1932)</td>
 </tr>
 </tbody>
 </table>
-<p>Dla każdej próby powyżej badano horyzonty 3, 5, 10, 20 i 30 lat. <a href="dla_agenta.html">Odtwarzanie testów z pomocą agenta</a></p>
+<p>W każdej próbie badano horyzonty 3, 5, 10, 20 i 30 lat. <a href="dla_agenta.html">Odtwarzanie testów z pomocą agenta</a>.</p>
 <p class="gen">Strona wygenerowana automatycznie z pliku <code>strona/metodologia/specyfikacja.md</code> w
 <a href="https://github.com/kurek0010/talent">repozytorium</a> —
 wersja markdown jest kanoniczna.</p>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
 <script>function setTheme(t){
  document.documentElement.setAttribute('data-theme',t);
  try{localStorage.setItem('tln-theme',t);}catch(e){}

@@ -12,6 +12,8 @@
 
 - [x] Uproszczono sekcję „Zastosowania” na stronie głównej do jednego zdania i odnośników; przeniesiono tam przykład pożyczki. Usunięto ramkę informacyjną o przejściu na TIP-0004; mechanizm kursu, dane i przelicznik pozostają bez zmian.
 
+- [x] Ujednolicono język i pojęcia dziewięciu artykułów działów „Wyniki badań” i „Metodologia i dane”; wzory LaTeX generator przetwarza na natywne MathML bez zależności przeglądarkowej od CDN. Usunięto odnośnik do archiwalnego porównania AUV z whitepaper, pozostawiając archiwum. Bez zmian wzoru Talentu, wag, danych lub wyników historycznych.
+
 ## 2. Kolejny krok: bezpieczne wdrożenie i weryfikacja operacyjna
 
 - [x] 27.12.2026 — po akceptacji autora opublikowano tylko pliki publiczne, bez prywatnych recenzji i roboczego planu. Wdrożenie GitHub Pages dla [4bd254f](https://github.com/kurek0010/talent/commit/4bd254f1120d4e665b01e361dc857ff48e133d6a) zakończone pomyślnie, domena talent-index.pl zwróciła nową stronę i kalkulator. Wszystkie historyczne kotwice zachowane. [Instrukcja publikacji](INSTRUKCJA_publikacja_www.md).

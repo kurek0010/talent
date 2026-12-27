@@ -110,6 +110,37 @@ class SiteAcceptance(unittest.TestCase):
         self.assertEqual((self.repo / "index.html").read_bytes(),
                          (self.repo / "talent_strona.html").read_bytes())
 
+    def test_math_is_native_and_code_is_literal(self):
+        for name in ("specyfikacja.html", "whitepaper.html", "regula_publikacyjna.html",
+                     "wyniki_test_stulecia_usa.html", "wyniki_talent_dwustronny.html"):
+            with self.subTest(page=name):
+                html = (self.repo / name).read_text(encoding="utf-8")
+                self.assertIn('<math xmlns="http://www.w3.org/1998/Math/MathML"', html)
+                self.assertIn('display="block"', html)
+                self.assertIn("<msqrt>", html)
+                self.assertNotIn("KaTeX", html)
+                self.assertNotIn('href="wyscig_kandydatow.html"', html)
+        for name in sorted(self.outputs):
+            html = (self.repo / name).read_text(encoding="utf-8")
+            with self.subTest(valid_mathml=name):
+                for formula in re.findall(r"<math\b.*?</math>", html, re.S):
+                    ET.fromstring(formula)
+        code = r"""
+import sys
+sys.path.insert(0, 'prototyp/src')
+from build_strona import render_md
+text = """ + repr("Kwota 147 $; wzór \\(R<W\\) i starszy zapis \\\\(I_c\\\\).\n\n$$A=\\sqrt{I_c\\cdot I_w}$$\n\n`$$N=1$$`\n\n```text\n$$N=2$$\n```") + r"""
+print(render_md('strona/metodologia/specyfikacja.md', content=text))
+"""
+        rendered = subprocess.run([sys.executable, "-c", code], cwd=self.repo,
+                                  capture_output=True, text=True, check=True).stdout
+        self.assertIn("Kwota 147 $", rendered)
+        self.assertEqual(rendered.count("<math "), 3)
+        self.assertIn("<msqrt>", rendered)
+        self.assertIn("<code>$$N=1$$</code>", rendered)
+        self.assertIn("$$N=2$$", rendered)
+        self.assertIn("&#x0003C;", rendered)
+
     def test_internal_links_and_unique_ids(self):
         parsed = {name: Page(self.repo / name) for name in self.outputs}
         for name, page in parsed.items():

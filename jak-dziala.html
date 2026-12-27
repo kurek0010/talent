@@ -13,7 +13,6 @@
 })();
 </script>
 <title>Jak działa Talent — Talent (TLN)</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.css">
 <style>
 :root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--border:#2a323c}
 :root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--border:#ded0b0}
@@ -28,6 +27,9 @@ ul,ol{padding-left:22px;margin:0 0 12px}
 code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--card);border-radius:6px;padding:1px 6px}
 pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);padding:14px 16px;overflow-x:auto;margin:0 0 14px}
 pre code{background:none;padding:0}
+math{font-size:1.04em}
+math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
+@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}
 table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
 th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
 th{color:var(--mut);font-weight:normal}
@@ -73,8 +75,6 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <p class="gen">Strona wygenerowana automatycznie z pliku <code>strona/artykuly/jak-dziala-talent.md</code> w
 <a href="https://github.com/kurek0010/talent">repozytorium</a> —
 wersja markdown jest kanoniczna.</p>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
 <script>function setTheme(t){
  document.documentElement.setAttribute('data-theme',t);
  try{localStorage.setItem('tln-theme',t);}catch(e){}

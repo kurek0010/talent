@@ -13,7 +13,6 @@
 })();
 </script>
 <title>Talent wobec kredytów i obligacji. Czy można inaczej rozłożyć ciężar spłaty? — Talent (TLN)</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.css">
 <style>
 :root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--border:#2a323c}
 :root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--border:#ded0b0}
@@ -28,6 +27,9 @@ ul,ol{padding-left:22px;margin:0 0 12px}
 code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--card);border-radius:6px;padding:1px 6px}
 pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);padding:14px 16px;overflow-x:auto;margin:0 0 14px}
 pre code{background:none;padding:0}
+math{font-size:1.04em}
+math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
+@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}
 table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
 th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
 th{color:var(--mut);font-weight:normal}
@@ -43,7 +45,6 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 .theme-btn.active{border-color:var(--ac);color:var(--ac)}
 .gen{color:var(--mut);font-size:.78em;border-top:1px solid var(--border);margin-top:30px;padding-top:12px}
 img{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:10px}
-@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -234,7 +235,7 @@ img{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:10px
 <p>Wyniki dotyczą jednej polskiej historii dezinflacji i konwergencji płac, a kohorty w dużej mierze się pokrywają. Nie dowodzą powszechnej przewagi kosztowej, rentowności inwestycyjnej ani wypłacalności. W długookresowej próbie polskiej nie odnotowano końcowej utraty siły nabywczej w pięcioletnich i dziesięcioletnich oknach pojedynczej wypłaty, a w części okresów wartość TLN była zbliżona do wyniku EDO; mediana realnej rocznej stopy zwrotu EDO brutto była jednak wyższa. Uzasadniona pozostaje teza węższa: Talent może rozłożyć ciężar zobowiązania bardziej równomiernie względem zmian przeciętnych płac i pozwolić wierzycielowi uczestniczyć w części zmian płac realnych.</p>
 <p><strong>Pożyczka rodzinna na mieszkanie</strong> jest naturalnym przykładem takiego rozliczenia. Rodzice mogą pożyczyć dziecku część ceny mieszkania, a kwotę zobowiązania prowadzić w publicznie obliczanej jednostce wartości, spłacanej w złotych. Ta sama miara pozwala porównać ekonomiczną skalę wsparcia udzielanego dzieciom w różnych latach, bez konieczności nabywania produktu inwestycyjnego. Takie porównanie nie tworzy samo roszczenia ani nie zastępuje zasad rozliczeń spadkowych. Warunki spłaty, zabezpieczenie, wcześniejsza spłata, ryzyko kontrahenta oraz skutki podatkowe pozostają przedmiotem uzgodnień i oceny konkretnej umowy.</p>
 <h2>Dane, ograniczenia i odtwarzalność</h2>
-<p>W historycznych symulacjach wykorzystano oryginalne odczyty TLN dostępne 27 grudnia 2026 r. Nie przeliczamy wartości wstecz. Dane do 2026 r. są retrospektywne, nie stanowią rejestru wartości faktycznie znanych stronom. Nowa reguła miesięcznego obowiązywania działa od stycznia 2027 r. Przyjęty deflator CPI dla kredytów korzysta z FRED/OECD do marca 2025 r. i regularnych odczytów GUS od kwietnia; dla obligacji główną miarą jest październikowy GUS r/r. W XI2026 niezależny deflator przekraczał projektowy indeks cen o 1,61%; nie jest to korekta TLN. Płace są uśrednione/interpolowane, a dane 2026 szacowane. Nakładające się okna nie są niezależnymi doświadczeniami: w ośmiu kohortach hipotecznych wspólna historia obejmuje znaczną część każdego okresu. Kolejną kontrolą powinno być porównanie ex ante na danych dostępnych przy zawieraniu umowy, z uwzględnieniem kosztów finansowania, alternatywnych rosnących harmonogramów nominalnych, indeksacji płacowej i innych krajów. Koszt finansowania, ryzyko kredytowe, zabezpieczenia i indywidualne podatki nie są wyrównane. Kwalifikacja prawna i podatkowa wymaga odrębnej oceny konkretnej umowy.</p>
+<p>W historycznych symulacjach wykorzystano oryginalne odczyty TLN dostępne 27 grudnia 2026 r. Nie przeliczamy wartości wstecz. Dane do 2026 r. są retrospektywne, nie stanowią rejestru wartości faktycznie znanych stronom. Reguła TIP-0004 określa miesięczne wartości obowiązujące od stycznia 2027 r.; przedstawione wyniki historyczne nie stanowią jej odtworzenia. <a href="regula_publikacyjna.html">Aktualna reguła publikacyjna</a>. Przyjęty deflator CPI dla kredytów korzysta z FRED/OECD do marca 2025 r. i regularnych odczytów GUS od kwietnia; dla obligacji główną miarą jest październikowy GUS r/r. W XI2026 niezależny deflator przekraczał projektowy indeks cen o 1,61%; nie jest to korekta TLN. Płace są uśrednione/interpolowane, a dane 2026 szacowane. Nakładające się okna nie są niezależnymi doświadczeniami: w ośmiu kohortach hipotecznych wspólna historia obejmuje znaczną część każdego okresu. Kolejną kontrolą powinno być porównanie ex ante na danych dostępnych przy zawieraniu umowy, z uwzględnieniem kosztów finansowania, alternatywnych rosnących harmonogramów nominalnych, indeksacji płacowej i innych krajów. Koszt finansowania, ryzyko kredytowe, zabezpieczenia i indywidualne podatki nie są wyrównane. Kwalifikacja prawna i podatkowa wymaga odrębnej oceny konkretnej umowy.</p>
 <p><strong>Źródła i materiały odtworzeniowe</strong></p>
 <ul>
 <li>Profile rat i kontrola równej PV: <a href="materialy/badanie-finansowania/dane/uzytecznosc-rat/profil_roczny.csv">roczne profile (CSV)</a> · <a href="materialy/badanie-finansowania/dane/uzytecznosc-rat/porownanie_parowane_kohorty.csv">porównania parowane kohort (CSV)</a> · <a href="materialy/badanie-finansowania/dane/uzytecznosc-rat/hipoteczny-profil-raty-dane.csv">dane dwupanelowego wykresu (CSV)</a> · <a href="materialy/badanie-finansowania/dane/kontrola-npv/kohorty_npv.csv">kontrola PV dla kohort (CSV)</a> · <a href="materialy/badanie-finansowania/dane/kontrola-npv/mediany_npv.csv">mediany PV (CSV)</a> · <a href="materialy/badanie-finansowania/dane/uzytecznosc-wycena/rowna_wycena_kohorty.csv">dodatkowe warianty równej wyceny (CSV)</a>.</li>
@@ -255,8 +256,6 @@ img{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:10px
 <p class="gen">Strona wygenerowana automatycznie z pliku <code>materialy/wyniki_finansowania.md</code> w
 <a href="https://github.com/kurek0010/talent">repozytorium</a> —
 wersja markdown jest kanoniczna.</p>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
 <script>function setTheme(t){
  document.documentElement.setAttribute('data-theme',t);
  try{localStorage.setItem('tln-theme',t);}catch(e){}

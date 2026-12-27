@@ -12,8 +12,7 @@
  }catch(e){document.documentElement.setAttribute('data-theme','dark');}
 })();
 </script>
-<title>Talent umowy międzynarodowej — wyniki PL-US (2002–2024) — Talent (TLN)</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.css">
+<title>Talent w umowie międzynarodowej — wyniki Polska–USA (2002–2024) — Talent (TLN)</title>
 <style>
 :root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--border:#2a323c}
 :root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--border:#ded0b0}
@@ -28,6 +27,9 @@ ul,ol{padding-left:22px;margin:0 0 12px}
 code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--card);border-radius:6px;padding:1px 6px}
 pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);padding:14px 16px;overflow-x:auto;margin:0 0 14px}
 pre code{background:none;padding:0}
+math{font-size:1.04em}
+math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
+@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}
 table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
 th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
 th{color:var(--mut);font-weight:normal}
@@ -53,21 +55,22 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <button class="theme-btn" data-theme-btn="light">Jasny</button>
 </div>
 </div>
-<h1>Talent umowy międzynarodowej — wyniki PL-US (2002–2024)</h1>
+<h1>Talent w umowie międzynarodowej — wyniki Polska–USA (2002–2024)</h1>
 <p><strong>Data:</strong> 2026-07-04 · <strong>Kod:</strong> <code>prototyp/src/regret_bilateral.py</code></p>
 <p><strong>Korekta 2026-11-15.</strong> Zawężono zakres wniosku do porównanych wariantów i poprawiono długość okna z maksimum. Tabela zachowuje opublikowane liczby.</p>
-<p><strong>Status:</strong> eksperyment PL–US do dalszego zbadania. Obecnie rozwijany TLN-PLN opiera się na danych Polski i rozliczeniach w PLN.</p>
+<p><strong>Status:</strong> retrospektywny eksperyment Polska–USA, nie wdrożony kurs rozliczeniowy. Aktywna reguła TLN-PLN opiera się na danych polskich i obowiązuje miesięcznie od stycznia 2027 r. (TIP-0004); nie obejmuje eksperymentu TLN-2 ani nie zmienia jego historycznych wyników. <a href="regula_publikacyjna.html">Aktualna reguła publikacyjna</a>.</p>
 <h2>Konstrukcja</h2>
-<p>Talent dwustronny (TLN-2) dla umowy polsko-amerykańskiej: <strong>środek geometryczny obu Talentów krajowych z kursem rozłożonym po połowie</strong>:</p>
-<p>$$V_{PLN}(t) = \sqrt{TLN_{PL}(t) \cdot TLN_{US}(t) \cdot \frac{S(t)}{S(0)}} \qquad V_{USD}(t) = \frac{V_{PLN}(t)}{S(t)/S(0)}$$</p>
-<p>gdzie S to kurs PLN/USD; po stronie USD wzór jest symetryczny.</p>
-<p>Żal liczony w obu krajach naraz: jednostka oceniana w PLN względem korytarza [CPI-PL, płaca-PL] i w USD względem [CPI-US, płaca-US]; żal okna = największe przekroczenie któregokolwiek z 4 brzegów (każda strona może być dłużnikiem lub wierzycielem). Wszystkie dostępne lata startu dla horyzontów 3, 5, 10 i 20 lat. „Zero-żal” oznacza wynik poniżej 0,02 w logarytmach, czyli poniżej około 2,02% w skali raportu.</p>
+<p>Talent dwustronny (TLN-2) dla umowy polsko-amerykańskiej jest średnią geometryczną dwóch hipotetycznych krajowych indeksów TLN po sprowadzeniu ich do tej samej waluty. Każdy indeks jest znormalizowany do 1 w roku bazowym 2002. Zmianę kursu walutowego dzieli się po połowie w skali logarytmicznej:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>V</mi><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">N</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msqrt><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">N</mi></mrow><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">L</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">N</mi></mrow><mrow><mrow><mi mathvariant="normal">U</mi><mi mathvariant="normal">S</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mfrac><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></msqrt><mo>&#x0002E;</mo></mrow></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>V</mi><mrow><mrow><mi mathvariant="normal">U</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>V</mi><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">N</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>S</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002E;</mo></mrow></math>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math> oznacza liczbę PLN za 1 USD w roku <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>, a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math> kurs roku bazowego. Oba wyniki są bezwymiarowymi mnożnikami zmiany wartości w swojej walucie.</p>
+<p>Miara odchylenia („żal”, ang. <em>regret</em>) uwzględnia jednocześnie cztery punkty odniesienia: CPI i wynagrodzenia w Polsce, wyrażone w PLN, oraz CPI i wynagrodzenia w USA, wyrażone w USD. Wynik okna stanowi największe dodatnie odchylenie od któregokolwiek punktu odniesienia, zgodnie z kierunkiem porównania dla wierzyciela i dłużnika. Każda strona może pełnić obie role. Badano wszystkie dostępne lata startu dla horyzontów 3, 5, 10 i 20 lat. Wynik poniżej progu 0,02 w skali logarytmicznej odpowiada wartości poniżej około 2,02% w skali raportu. Kolumna p95 oznacza 95. percentyl.</p>
 <h2>Wyniki</h2>
 <table>
 <thead>
 <tr>
 <th>Jednostka umowy</th>
-<th>% okien zero-żalu</th>
+<th>Odsetek okien poniżej progu</th>
 <th>Mediana</th>
 <th>p95</th>
 <th>Najgorszy przypadek</th>
@@ -118,17 +121,15 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 </tr>
 </tbody>
 </table>
-<p>Kontekst próby: płace PL ×3,84 vs płace US ×1,82 (konwergencja), CPI PL ×2,01 vs US ×1,74, kurs bez zmian (×0,98) — realny rozjazd gospodarek ~2×.</p>
+<p>Kontekst próby: mnożnik wynagrodzeń w Polsce wyniósł 3,84, a w USA 1,82; mnożnik CPI odpowiednio 2,01 i 1,74. Kurs zmienił się nieznacznie (mnożnik 0,98). Relacja mnożników płac realnych w Polsce i w USA wynosiła około 1,83 (w przybliżeniu dwukrotność). W próbie widoczna była znaczna konwergencja wynagrodzeń.</p>
 <h2>Interpretacja</h2>
 <p>W tej próbie TLN-2 ma najniższe maksimum spośród wymienionych wariantów, 34,3%, w oknie 2003–2008 (pięć lat). Porównanie wariantów nie ustanawia własności minimaksowej względem czterech ograniczeń. Kontrola dla tego pojedynczego okna dała minimum ex post około 27,95%, wobec około 34,34% dla TLN-2. Minimum jednego okna nie rozstrzyga, jak zaprojektować jedną regułę dla wszystkich okien.</p>
 <p>Porównanie innych par gospodarek oraz wersje wielostronne pozostają tematami dalszych badań.</p>
 <h2>Zastrzeżenia</h2>
-<p>Dane roczne; płace PL z tablic GUS/ZUS (do weryfikacji, jak w <code>materialy/wyniki_kruche_gospodarki.md</code>); płace US = produkcyjni w przemyśle; kurs = średnia roczna NBP. Wyniki wrażliwe na dobór próby 2002–2024 (jedna wielka konwergencja) — wskazany test na dłuższej parze (np. US-UK od 1939).</p>
+<p>Dane roczne: wynagrodzenia w Polsce pochodzą z tablic GUS/ZUS (zakres weryfikacji i ograniczenia opisuje <a href="wyniki_kruche_gospodarki.html">raport dla Polski</a>); wynagrodzenia w USA dotyczą pracowników produkcyjnych w przemyśle; kurs jest średnią roczną NBP. CPI dla Polski pochodzi z FRED/OECD, a CPI i płace dla USA z FRED. Wyniki są wrażliwe na dobór próby 2002–2024, obejmującej okres znacznej konwergencji. Wskazane są testy innych par gospodarek w dłuższym horyzoncie (np. USA–Wielka Brytania od 1939 r.), z uwzględnieniem rzeczywistych dat publikacji danych.</p>
 <p class="gen">Strona wygenerowana automatycznie z pliku <code>materialy/wyniki_talent_dwustronny.md</code> w
 <a href="https://github.com/kurek0010/talent">repozytorium</a> —
 wersja markdown jest kanoniczna.</p>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
 <script>function setTheme(t){
  document.documentElement.setAttribute('data-theme',t);
  try{localStorage.setItem('tln-theme',t);}catch(e){}
