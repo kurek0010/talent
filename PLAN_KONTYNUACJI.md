@@ -16,10 +16,12 @@
 
 - [x] Domyślny motyw witryny: sepia na stronie głównej, w kalkulatorach i artykułach. Wyraźny wybór motywu przez użytkownika jest zapamiętywany.
 
+- [x] Po niezależnym audycie merytorycznym doprecyzowano konwencję obserwacji i kursu, różnicę między historycznym i bieżącym składnikiem płacowym, konstrukcję szczytu raty przy wyrównanym PV, porównanie obciążenia i salda, założenia płynności oraz geometryczny wariant PL–US. Potwierdzono liczby, wagi i kotwice; bez zmian formuły lub danych.
+
 ## 2. Kolejny krok: bezpieczne wdrożenie i weryfikacja operacyjna
 
 - [x] 27.12.2026 — po akceptacji autora opublikowano tylko pliki publiczne, bez prywatnych recenzji i roboczego planu. Wdrożenie GitHub Pages dla [4bd254f](https://github.com/kurek0010/talent/commit/4bd254f1120d4e665b01e361dc857ff48e133d6a) zakończone pomyślnie, domena talent-index.pl zwróciła nową stronę i kalkulator. Wszystkie historyczne kotwice zachowane. [Instrukcja publikacji](INSTRUKCJA_publikacja_www.md).
-- [ ] Sprawdzić 1 stycznia 2027, czy witryna poprawnie przedstawia zapowiedzianą wartość jako obowiązującą, a przycisk „Dziś” i rozliczenie wpłat nie czekają na dane styczniowe.
+- [ ] Sprawdzić 1 stycznia 2027, czy przelicznik i kalkulator z przyciskiem „Dziś” wykorzystują styczniowy kurs obowiązujący i nie czekają na dane styczniowe.
 - [ ] Po kolejnym rzeczywistym cyklu (planowo 25 stycznia) potwierdzić, że `talent_effective.json` zawiera nową udokumentowaną publikację, styczeń jest utrwalony, a publikacja wyznacza kurs lutowy, nie zmieniając stycznia. Zweryfikować datę i dane, nie polegać wyłącznie na zielonym statusie Actions. [Instrukcja aktualizacji](INSTRUKCJA_aktualizacji.md).
 - [ ] Po pierwszym rozpoczętym kolejnym miesiącu skontrolować przekazanie zapowiedzi do obowiązującego kursu oraz zachowanie ostatniej wartości w razie opóźnienia.
 - [ ] W lutym sprawdzić rzeczywisty roczny odczyt GUS wynagrodzeń oraz obsługę zachowanego szacunku. Nie korygować dotychczas opublikowanych kotwic.

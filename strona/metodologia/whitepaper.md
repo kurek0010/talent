@@ -22,6 +22,12 @@ Miesiącem bazowym \\(m_0\\) jest styczeń 1996 r. Gdy oba indeksy są już wyra
 
 Rozważmy pojedynczą płatność. Niech \\(R\\) będzie ilorazem kwoty końcowej i początkowej w PLN, a \\(C\\) i \\(W\\) ilorazami poziomów cen i płac między tymi samymi datami. Waloryzacja Talentem daje \\(R=\sqrt{CW}\\). Iloraz indeksu między dwiema datami jest niezależny od wyboru bazy, a ilorazy dla kolejnych okresów można mnożyć.
 
+Własności i przykłady poniżej dotyczą mnożników między miesiącami obserwacji użytych kotwic. Od stycznia 2027 r. w rzeczywistej umowie mnożnik między miesiącami rozliczenia \\(X_1\\) i \\(X_2\\) wynosi:
+
+$$R=\frac{B(X_2)}{B(X_1)},$$
+
+gdzie \\(B(X)\\) oznacza opublikowaną kotwicę wybraną zgodnie z [TIP-0004](../../TIP/TIP-0004-staly-kurs-miesieczny.md). Nie musi on odpowiadać zmianom cen i płac z samych miesięcy rozliczenia; odpowiada zmianom indeksów w miesiącach obserwacji przypisanych użytym kotwicom.
+
 ## 3. Dlaczego średnia geometryczna?
 
 Jeśli ceny rosną o 20%, ich mnożnik wynosi 1,20. Jeśli potem spadają o 10%, mnożymy przez 0,90. Po obu zmianach otrzymujemy 1,20 × 0,90 = 1,08, czyli wzrost o 8%. Tak samo mnożą się kolejne zmiany płac. Chcemy, żeby waloryzacja działała według tej samej zasady.
@@ -69,7 +75,7 @@ Względna zmiana obciążenia w relacji do płac wynosi \\(R/W-1\\). Zwykły pro
 
 ## 5. Wyniki historyczne i zakres prób
 
-Testy obejmują wszystkie dostępne roczne daty startu dla wybranych horyzontów **3, 5, 10, 20 i 30 lat**. Symulują jedną płatność z prostą waloryzacją średnią geometryczną. Skrypty liczą żal w logarytmach i raportują go jako \\(100(e^j-1)\\). Kategoria „zero” w tabelach obejmuje wyniki poniżej 0,02 w logarytmach, czyli poniżej około 2,02% w skali raportu.
+Testy obejmują wszystkie dostępne roczne daty startu dla wybranych horyzontów **3, 5, 10, 20 i 30 lat**. Symulują jedną płatność z prostą waloryzacją średnią geometryczną. Skrypty liczą żal w logarytmach i raportują go jako \\(100(e^j-1)\\). Kategoria „zero” w tabelach obejmuje wyniki poniżej 0,02 w logarytmach, czyli poniżej około 2,02% w skali raportu. W tabelach testów rocznych mediana jest górną środkową obserwacją przy parzystej liczbie okien, a p95 jest statystyką pozycyjną, bez interpolacji.
 
 | Próba | Punkty odniesienia | Maksymalny żal w próbie |
 |---|---|---|
@@ -83,7 +89,7 @@ Testy roczne nie odtwarzają operacyjnej ścieżki z opóźnieniami, pierwszymi 
 
 ## 6. Miesięczne odczyty TLN-PLN
 
-Strona pokazuje miesięczne kotwice, czyli wartości indeksu przypisane do miesięcy obserwacji. Miesiąc obserwacji, data ogłoszenia i miesiąc obowiązywania kursu są odrębnymi informacjami. Od stycznia 2027 r. kurs na cały miesiąc wyznacza ostatnia kotwica ogłoszona przed jego rozpoczęciem (TIP-0004). Historyczne symulacje do grudnia 2026 r. włącznie pozostają bez zmian. Aktualizator dopisuje kotwice na podstawie CPI GUS i interpolowanych rocznych przeciętnych wynagrodzeń, z przenoszeniem ostatniej wartości składnika płacowego poza zakresem interpolacji. Obliczenia z funduszem płac i wygładzonym zatrudnieniem są propozycją badaną osobno.
+Strona pokazuje miesięczne kotwice, czyli wartości indeksu przypisane do miesięcy obserwacji. Miesiąc obserwacji, data ogłoszenia i miesiąc obowiązywania kursu są odrębnymi informacjami. Od stycznia 2027 r. kurs na cały miesiąc wyznacza ostatnia kotwica ogłoszona przed jego rozpoczęciem (TIP-0004). Historyczne symulacje do grudnia 2026 r. włącznie pozostają bez zmian. Do marca 2025 r. retrospektywny indeks płac wywodzi się z 12-miesięcznej średniej kroczącej logarytmicznie interpolowanych płac. Od kwietnia 2025 r. aktualizator dopisuje nowe kotwice na podstawie interpolacji bez dodatkowego 12-miesięcznego wygładzenia. Zachowujemy dotychczasowe wartości historyczne. Aktualizator wykorzystuje CPI GUS i przenosi ostatnią wartość składnika płacowego poza zakresem interpolacji. Obliczenia z funduszem płac i wygładzonym zatrudnieniem są propozycją badaną osobno.
 
 Szereg dzienny jest demonstracją. Dotychczasowy wzór przedłuża ostatnią dynamikę i może powodować skoki między oknami. Zautomatyzowany miesięczny cykl publikacji nie aktualizuje tego szeregu. Projekt przyjmuje zasadę zachowania opublikowanej historii. Skuteczne powiązanie każdej kotwicy z jej wejściami, datą i wersją kodu pozostaje zadaniem wdrożeniowym. [Reguła publikacyjna](regula_publikacyjna.md) · [Specyfikacja](../../specyfikacja.html)
 

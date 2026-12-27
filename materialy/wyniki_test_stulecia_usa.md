@@ -9,11 +9,11 @@
 
 $$J=\max\left(0,\frac{R}{W}-1,\frac{C}{R}-1\right).$$
 
-Skrypt oblicza równoważną miarę logarytmiczną \\(j\\) i raportuje \\(100(e^j-1)\\). Wynik poniżej progu \\(j<0{,}02\\) odpowiada wartości poniżej około 2,02% w skali raportu. Kolumna p95 oznacza 95. percentyl. Miara \\(C/R-1\\) różni się od zwykłego ubytku siły nabywczej \\(1-R/C\\).
+Skrypt oblicza równoważną miarę logarytmiczną \\(j\\) i raportuje \\(100(e^j-1)\\). Wynik poniżej progu \\(j<0{,}02\\) odpowiada wartości poniżej około 2,02% w skali raportu. W tabelach mediana przy parzystej liczbie okien jest górną środkową obserwacją, a p95 to statystyka pozycyjna (bez interpolacji). Miara \\(C/R-1\\) różni się od zwykłego ubytku siły nabywczej \\(1-R/C\\).
 
 ## 1. Lata 1929–2025: PKB na osobę jako punkt odniesienia
 
-Punktem odniesienia jest nominalny PKB na osobę. Badane okna obejmują m.in. Wielki Kryzys, II wojnę światową, stagflację oraz rok 2022. Testowana jednostka wartości (JW) to średnia geometryczna indeksu cen i indeksu dochodu:
+Punktem odniesienia jest nominalny PKB na osobę. 417 badanych okien obejmuje m.in. Wielki Kryzys, II wojnę światową, stagflację oraz rok 2022. Testowana jednostka wartości (JW) to średnia geometryczna indeksu cen i indeksu dochodu:
 
 $$\mathrm{JW}(t)=\sqrt{C(t)\,D(t)}.$$
 
@@ -28,7 +28,7 @@ Tutaj \\(C(t)\\) oznacza indeks CPI, a \\(D(t)\\) indeks nominalnego PKB na osob
 
 ## 2. Lata 1939–2025: płace jako punkt odniesienia
 
-Punktem odniesienia jest płaca godzinowa pracowników produkcyjnych w przemyśle. Wariant z PKB na osobę w tej tabeli oceniamy względem płac.
+W 367 oknach punktem odniesienia jest płaca godzinowa pracowników produkcyjnych w przemyśle. Wariant z PKB na osobę w tej tabeli oceniamy względem płac.
 
 | Kandydat | Odsetek okien poniżej progu | Mediana | p95 | Najgorszy przypadek |
 |---|---|---|---|---|

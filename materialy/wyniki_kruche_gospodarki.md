@@ -10,7 +10,7 @@ Test obejmuje wszystkie dostępne lata startu dla horyzontów 3, 5, 10, 20 i 30 
 
 $$J=\max\left(0,\frac{R}{W}-1,\frac{C}{R}-1\right).$$
 
-Skrypt oblicza równoważną miarę logarytmiczną \\(j\\) i raportuje \\(100(e^j-1)\\). Wynik poniżej progu \\(j<0{,}02\\) odpowiada wartości poniżej około 2,02% w skali tabeli. Kolumna p95 oznacza 95. percentyl. Test dotyczy jednej płatności i uproszczonego indeksu, bez odwzorowania opóźnień publikacji i braków danych.
+Skrypt oblicza równoważną miarę logarytmiczną \\(j\\) i raportuje \\(100(e^j-1)\\). Wynik poniżej progu \\(j<0{,}02\\) odpowiada wartości poniżej około 2,02% w skali tabeli. Łącznie badano 112 okien. W tabeli mediana przy parzystej liczbie okien jest górną środkową obserwacją, a p95 to statystyka pozycyjna (bez interpolacji). Test dotyczy jednej płatności i uproszczonego indeksu, bez odwzorowania opóźnień publikacji i braków danych.
 
 | Sposób rozliczenia | Odsetek okien poniżej progu | Mediana | p95 | Najgorszy przypadek |
 |---|---|---|---|---|

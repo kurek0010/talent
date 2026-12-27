@@ -25,6 +25,9 @@ Zachowaj opublikowane pliki kotwic i zapisane raporty.
    wynosi 10,4% w latach 1989–1994. W próbie USA wynosi 19,7% w latach
    1929–1932 dla CPI i PKB na osobę oraz 6,1% w latach 1978–2008
    dla CPI i płac. Szerszy zestaw horyzontów jest osobnym testem.
+5. Polska–USA: użyj prototyp/src/regret_bilateral.py (2002–2024,
+   horyzonty 3, 5, 10, 20 lat). Maksimum TLN-2 wynosi 34,3%
+   w oknie 2003–2008. Porównaj wyniki z raportem eksperymentu.
 ```
 
 W kroku 3 obliczamy miarę odchylenia (żal, ang. *regret*) w skali logarytmicznej:

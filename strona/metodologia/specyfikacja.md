@@ -8,6 +8,8 @@ Niech \\(m\\) oznacza miesiąc obserwacji, a \\(I_c(m)\\) i \\(I_w(m)\\) odpowie
 
 $$A(m)=\sqrt{I_c(m)\cdot I_w(m)}.$$
 
+Do marca 2025 r. retrospektywny indeks płac wywodzi się z 12-miesięcznej średniej kroczącej logarytmicznie interpolowanych płac. Od kwietnia 2025 r. aktualizator dopisuje nowe kotwice na podstawie interpolacji bez dodatkowego 12-miesięcznego wygładzenia. Zachowujemy dotychczasowe wartości historyczne.
+
 Aktualizator `talent_update.py` wykonuje następujące operacje.
 
 **Ostatnia publikacja.** Ustala ostatni opublikowany miesiąc na podstawie rejestru `talent_published.json` i pobiera jego poziomy indeksów z pliku CSV kotwic. Od 25. dnia miesiąca oczekuje kotwicy za poprzedni miesiąc.
@@ -32,7 +34,7 @@ Po końcu interpolacji aktualizator przenosi ostatnią wartość indeksu płac.
 
 $$\left|\frac{A(m)}{A(m-1)}-1\right|>0{,}15.$$
 
-W zapisanych plikach poziomy indeksów i kotwice zaokrągla do trzech miejsc po przecinku, a miesięczny mnożnik kotwicy do pięciu miejsc po przecinku. Flaga jest wyznaczana przed zaokrągleniem. Pełne archiwum danych wejściowych i mechanizm postępowania w trybie awaryjnym pozostają do rozstrzygnięcia.
+W nowych wierszach aktualizator zaokrągla poziomy indeksów i kotwice do trzech miejsc po przecinku, a miesięczny mnożnik kotwicy do pięciu miejsc po przecinku. Starsze wiersze zachowują pierwotną precyzję. Flaga jest wyznaczana przed zaokrągleniem. Pełne archiwum danych wejściowych i mechanizm postępowania w trybie awaryjnym pozostają do rozstrzygnięcia.
 
 Kontrola zapisanych danych: kotwica za grudzień 2025 r. w pliku CSV opublikowanej serii wynosi **568,215**. Starszy wynik demonstracji, **552,7**, pochodził z odrębnej ścieżki obliczeń. Korekta dokumentacji z 15 listopada 2026 r. rozróżnia pochodzenie tych wartości.
 

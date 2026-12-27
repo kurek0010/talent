@@ -16,9 +16,11 @@ $$V_{\mathrm{USD}}(t)=\frac{V_{\mathrm{PLN}}(t)}{S(t)/S(0)}.$$
 
 \\(S(t)\\) oznacza liczbę PLN za 1 USD w roku \\(t\\), a \\(S(0)\\) kurs roku bazowego. Oba wyniki są bezwymiarowymi mnożnikami zmiany wartości w swojej walucie.
 
-Miara odchylenia („żal”, ang. *regret*) uwzględnia jednocześnie cztery punkty odniesienia: CPI i wynagrodzenia w Polsce, wyrażone w PLN, oraz CPI i wynagrodzenia w USA, wyrażone w USD. Wynik okna stanowi największe dodatnie odchylenie od któregokolwiek punktu odniesienia, zgodnie z kierunkiem porównania dla wierzyciela i dłużnika. Każda strona może pełnić obie role. Badano wszystkie dostępne lata startu dla horyzontów 3, 5, 10 i 20 lat. Wynik poniżej progu 0,02 w skali logarytmicznej odpowiada wartości poniżej około 2,02% w skali raportu. Kolumna p95 oznacza 95. percentyl.
+Miara odchylenia („żal”, ang. *regret*) uwzględnia jednocześnie cztery punkty odniesienia: CPI i wynagrodzenia w Polsce, wyrażone w PLN, oraz CPI i wynagrodzenia w USA, wyrażone w USD. Wynik okna stanowi największe dodatnie odchylenie od któregokolwiek punktu odniesienia, zgodnie z kierunkiem porównania dla wierzyciela i dłużnika. Każda strona może pełnić obie role. Badano wszystkie dostępne lata startu dla horyzontów 3, 5, 10 i 20 lat. Wynik poniżej progu 0,02 w skali logarytmicznej odpowiada wartości poniżej około 2,02% w skali raportu. Kolumna p95 oznacza 95. percentyl. Łącznie badano 54 okna.
 
 ## Wyniki
+
+Wariant 50/50 PLN+USD nominal dzieli zmianę kursu geometrycznie (mnożnik w PLN \\(\sqrt{S(t)/S(0)}\\)), a nie jako arytmetyczny koszyk dwóch walut.
 
 | Jednostka umowy | Odsetek okien poniżej progu | Mediana | p95 | Najgorszy przypadek |
 |---|---|---|---|---|
@@ -26,7 +28,7 @@ Miara odchylenia („żal”, ang. *regret*) uwzględnia jednocześnie cztery pu
 | TLN-US | 43% | 3,4% | 33,6% | 60,7% (wierzyciel PL, 2003→2008) |
 | TLN-PL | 13% | 13,4% | 48,9% | 77,2% (dłużnik US, 2003→2008) |
 | USD nominal | 0% | 19,1% | 77,0% | 84,6% |
-| 50/50 PLN+USD nominal | 0% | 23,4% | 70,1% | 85,0% |
+| 50/50 PLN+USD nominal (geometrycznie) | 0% | 23,4% | 70,1% | 85,0% |
 | PLN nominal | 0% | 30,6% | 77,9% | **93,0%** |
 
 Kontekst próby: mnożnik wynagrodzeń w Polsce wyniósł 3,84, a w USA 1,82; mnożnik CPI odpowiednio 2,01 i 1,74. Kurs zmienił się nieznacznie (mnożnik 0,98). Relacja mnożników płac realnych w Polsce i w USA wynosiła około 1,83 (w przybliżeniu dwukrotność). W próbie widoczna była znaczna konwergencja wynagrodzeń.
