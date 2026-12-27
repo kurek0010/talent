@@ -4,19 +4,22 @@
 
 Wszystkie pliki HTML w korzeniu generuje **builder**: `prototyp/src/build_strona.py`.
 
-**NIGDY nie edytuj bezpośrednio:** `index.html`, `talent_strona.html`, `whitepaper.html`, `wprowadzenie.html`, `faq.html`, `regula_publikacyjna.html`, `wyscig_kandydatow.html`, `wyniki_*.html`, `tip.html` — builder nadpisze te zmiany bez ostrzeżenia.
+**NIGDY nie edytuj bezpośrednio wygenerowanych HTML.** Ich kompletna lista: `python prototyp/src/build_strona.py --list-outputs`. Specyfikacja i instrukcja dla agenta również mają teraz źródła w Markdown.
 
-Zamiast tego edytuj źródła i uruchom builder:
+Zamiast tego edytuj źródła opisane w [strona/README.md](strona/README.md) i uruchom builder:
 
-| Chcesz zmienić | Edytuj | Potem |
-|---|---|---|
-| układ/treść strony głównej (w tym sekcję rynkową z kaflami i wykresem) | `prototyp/src/strona_szablon.html` | `cd prototyp && python src/build_strona.py` |
-| treść dokumentów (whitepaper itd.) | źródło `.md`: artykuły witryny w `strona/`, strony dowodowe w `materialy/`, TIP w `TIP/` — nazwa pliku md odpowiada nazwie html (markdown jest kanoniczny) | j.w. |
-| listę dokumentów konwertowanych na HTML lub podmiany linków wewnątrz nich | słowniki `DOCS` / `LINK_REWRITES` w `build_strona.py` | j.w. **+ dodaj plik też do `paths` w `.github/workflows/przebudowa_strony.yml`**, inaczej push nie przebuduje strony automatycznie |
-| wykresy/dane na stronie | skrypty w `prototyp/src/` (aktualizują `data/processed/`) | j.w. |
+| Chcesz zmienić | Edytuj |
+|---|---|
+| teksty strony głównej | `strona/glowna/*.md` |
+| „Jak działa Talent” (lead i pełny artykuł) | `strona/artykuly/jak-dziala-talent.md` — marker `<!-- czytaj-dalej -->` |
+| układ strony głównej / wspólny styl | `prototyp/src/strona_glowna.html` / `prototyp/src/strona_szablon.html` |
+| tekst / układ kalkulatora | `strona/kalkulatory/*.md` / `prototyp/src/kalkulator_szablon.html` |
+| artykuły, FAQ, metodologia | `strona/artykuly/`, `strona/pytania-i-odpowiedzi/`, `strona/metodologia/` |
+| opisy badań i TIP | `materialy/` (opublikowane źródła), `TIP/README.md` |
+| lista wyjść i linki wewnętrzne | słowniki `DOCS`, `HOME_SOURCES`, `CALCULATOR_SOURCES` w `build_strona.py`; nowe źródło poza `strona/` dodaj też do `paths` w `.github/workflows/przebudowa_strony.yml` |
+| wykresy/dane | skrypty w `prototyp/src/` (aktualizują `data/processed/`) |
 
-Ręcznie utrzymywane strony HTML (wolno edytować): `specyfikacja.html`, `dla_agenta.html`.
-Markery danych i kodu w szablonie (m.in. `__DATA__`, `__FX__`, `__CONTRACT_DATA__`, `__CONTRACT_SCRIPT__`) wypełnia builder. Logika kalkulatora waloryzacji jest w `prototyp/src/kalkulator_umowy.js` i trafia do wygenerowanego HTML.
+Po zmianach: `cd prototyp && python src/build_strona.py`. Builder wypełnia markery danych i kodu z szablonów, w tym `__CONTRACT_CORE__` (czysta matematyka `kalkulator_core.js`) i `__CONTRACT_SCRIPT__` (adapter UI `kalkulator_umowy.js`).
 
 ## Zasady merytoryczne projektu (obowiązują też agentów)
 
@@ -34,4 +37,4 @@ Utrzymanie strony i kodu: Claude Code (to repo). Treści, metodologia, decyzje: 
 
 Kotwica: cykl 25. dnia miesiąca wg `INSTRUKCJA_aktualizacji.md`. Aktualizator dopisuje kotwice po ostatnim miesiącu z `talent_published.json`. `talent_daily.py` zapisuje tylko w `prototyp/data/research/`. Próby prospektywne TIP-0003 zapisują oddzielne pliki w `prototyp/data/prospektywny-test/`.
 Od 2026-07-09 dzieje się automatycznie: GitHub Action `.github/workflows/publikacja_kotwicy.yml` (fetch_gus.py → talent_update.py → build_strona.py → commit) — ręczne uruchomienie/wyłączenie opisane w `INSTRUKCJA_aktualizacji.md` → „Automatyzacja".
-Osobny GitHub Action, `.github/workflows/przebudowa_strony.yml`, przebudowuje stronę automatycznie po każdym pushu do `main`, który zmienia plik z `DOCS`, szablon albo builder — patrz `INSTRUKCJA_aktualizacji.md` → „Automatyzacja".
+Osobny GitHub Action, `.github/workflows/przebudowa_strony.yml`, przebudowuje stronę automatycznie po każdym pushu do `main`, który zmienia źródło Markdown, szablon, skrypt kalkulatora albo builder — patrz `INSTRUKCJA_aktualizacji.md` → „Automatyzacja".

@@ -1,0 +1,141 @@
+<script>__CONTRACT_CORE__</script>
+<script>__CONTRACT_SCRIPT__</script>
+<script type="application/json" id="talent-effective-data">__EFFECTIVE_DATA__</script>
+<script type="application/json" id="talent-anchors">__DATA__</script>
+<script>
+const anchorData=document.getElementById('talent-anchors').textContent.trim();
+const A=anchorData.startsWith('{')?JSON.parse(anchorData):{};
+const per=Object.keys(A),val=Object.values(A);
+
+if(per.length){
+ const C=TalentCalc;
+ const registry=JSON.parse(document.getElementById('talent-effective-data').textContent);
+ const raw=Object.fromEntries(per.map(k=>[k,[Math.round(A[k]*1000),Math.round(A[k]*1000)]]));
+ const rates=C.withEffectiveRates(raw,registry);
+ const calcAmt=document.getElementById('calcAmt');
+ const calcFrom=document.getElementById('calcFrom'),calcNote=document.getElementById('calcNote');
+ const outEl=document.getElementById('calcOut'),unitEl=document.getElementById('calcUnit');
+ const firstMonth=per[0],lastMonth=per.at(-1);
+ const monthNames=new Intl.DateTimeFormat('pl-PL',{month:'long',timeZone:'UTC'});
+ const monthLabel=m=>m?`${monthNames.format(new Date(Date.UTC(2000,Number(m.slice(5))-1)))} ${m.slice(0,4)}`:'—';
+ const dateLabel=d=>d?d.split('-').reverse().join('.'):'—';
+ const rateText=a=>(a/100000).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:5})+' zł';
+ const latestPublication=m=>(registry.publications||[]).filter(p=>p.observationMonth===m&&p.publishedOn<=C.todayWarsaw().date).at(-1);
+ const sourceText=q=>`odczyt za ${monthLabel(q.observationMonth)}, ogłoszony ${dateLabel(q.publishedOn)}`;
+ function renderQuotes(){
+   const now=C.todayWarsaw(), cur=document.getElementById('effective-current'), next=document.getElementById('effective-next');
+   if(now.month<registry.firstMonth){
+     cur.textContent='Nowa reguła rozliczeniowa od 01.01.2027.';
+     const first=C.announcedRate(rates,registry.firstMonth);
+     next.textContent=first?.anchor?`Kurs na ${monthLabel(registry.firstMonth)} (od 01.01.2027): 1 TLN = ${rateText(first.anchor)} · ${sourceText(first)}.`:'Pierwszy kurs nie został jeszcze ogłoszony.';
+     return;
+   }
+   const current=C.reading(rates,now.month,{asOf:now.month});
+   cur.textContent=current.status==='known'?`Kurs na ${monthLabel(now.month)}: 1 TLN = ${rateText(current.anchor)} · ${sourceText(current)}.`:`Brak udokumentowanego kursu na ${monthLabel(now.month)}.`;
+   const nextMonth=C.addMonths(now.month,1),announced=C.announcedRate(rates,nextMonth);
+   next.textContent=announced?.anchor&&announced.publishedOn?.slice(0,7)===now.month?`Ogłoszony kurs na ${monthLabel(nextMonth)}: 1 TLN = ${rateText(announced.anchor)} · ${sourceText(announced)}.`:`Na ${monthLabel(nextMonth)} nie ma jeszcze nowej publikacji. Jeśli nie ukaże się do końca bieżącego miesiąca, utrzyma się ostatni kurs.`;
+ }
+ const picker=window.TalentMonthPicker('calcDate',firstMonth,C.latestMonth(rates,C.todayWarsaw().month)||lastMonth,calcRender);
+ function calcRender(){
+  renderQuotes();
+  outEl.textContent='—';unitEl.textContent='';
+  const selectedMonth=picker.get(),now=C.todayWarsaw(),todayText=dateLabel(now.date);
+  if(!selectedMonth){calcNote.textContent='Wybierz miesiąc przeliczenia.';return;}
+  if(selectedMonth>now.month){calcNote.textContent='Nie można wybrać przyszłego miesiąca do rozliczenia.';return;}
+  const quote=C.reading(rates,selectedMonth,{asOf:now.month,preview:selectedMonth<registry.firstMonth});
+  if(!quote.anchor){
+   calcNote.textContent=`Dziś: ${todayText}. Brak udokumentowanego odczytu lub kursu za ${monthLabel(selectedMonth)}.`;return;
+  }
+  const plnPerTalent=quote.anchor/100000;
+  if(selectedMonth>=registry.firstMonth&&quote.status==='known'){
+   calcNote.textContent=`Dziś: ${todayText}. Kurs na ${monthLabel(selectedMonth)}: 1 TLN = ${rateText(quote.anchor)} · ${sourceText(quote)}. Obowiązuje przez cały miesiąc.`;
+  }else{
+   const pub=latestPublication(quote.month);
+   calcNote.textContent=`Dziś: ${todayText}. ${quote.status==='preview'?`Brak historycznego odczytu za ${monthLabel(selectedMonth)}. Podgląd poglądowy. `:''}Historyczny odczyt za ${monthLabel(quote.month)} · 1 TLN = ${rateText(quote.anchor)}${pub?` · ogłoszony ${dateLabel(pub.publishedOn)}`:''}. Rekonstrukcja historyczna, nie kurs obowiązujący w tym czasie.`;
+  }
+  const amt=calcAmt.valueAsNumber;
+  if(!Number.isFinite(amt)||amt<0){calcNote.textContent+=' Wpisz poprawną nieujemną kwotę.';return;}
+  const fromTalent=calcFrom.value==='TLN';
+  const converted=fromTalent?amt*plnPerTalent:amt/plnPerTalent;
+  outEl.textContent=converted.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
+  unitEl.textContent=fromTalent?'TLN':'PLN';
+ }
+ calcAmt.addEventListener('input',calcRender);
+ calcFrom.addEventListener('change',calcRender);
+ calcRender();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+function themeAxisColors(){
+ const cs=getComputedStyle(document.documentElement);
+ return {ticks:{color:cs.getPropertyValue('--mut').trim()},grid:{color:cs.getPropertyValue('--grid').trim()}};
+}
+const axis=themeAxisColors();
+
+const SERIES={
+ idx:{name:'Ostatni odczyt indeksu TLN-PLN',values:val},
+ PLN:{name:'Ostatni odczyt · 1 TLN w PLN',values:val.map(anchor=>anchor/100)},
+};
+
+let curSeries='idx', curPeriod='1R';
+
+function sliceWindow(key,period){
+ const n=per.length;
+ let start=0;
+ if(period==='1R') start=Math.max(0,n-12);
+ else if(period==='5L') start=Math.max(0,n-60);
+ else if(period==='10L') start=Math.max(0,n-120);
+ return {labels:per.slice(start),values:SERIES[key].values.slice(start)};
+}
+
+const mChart=per.length&&typeof Chart==='function'?new Chart(document.getElementById('mchart'),{type:'line',
+ data:{labels:[],datasets:[{data:[],borderColor:'#d4a017',backgroundColor:'rgba(212,160,23,.12)',fill:true,pointRadius:0,borderWidth:2,tension:.25}]},
+ options:{maintainAspectRatio:false,plugins:{legend:{display:false}},interaction:{intersect:false,mode:'index'},
+ scales:{x:{...axis,ticks:{...axis.ticks,maxTicksLimit:10}},y:axis}}}):null;
+
+function renderMarket(){
+ if(!per.length) return;
+ const s=SERIES[curSeries];
+ const {labels,values}=sliceWindow(curSeries,curPeriod);
+ if(mChart){mChart.data.labels=labels;
+ mChart.data.datasets[0].data=values;
+ mChart.update();}
+
+ const lastV=values[values.length-1], firstV=values[0];
+ const chg=(lastV/firstV-1)*100;
+ document.getElementById('mname').textContent=s.name;
+ document.getElementById('mvalue').textContent=lastV.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const chgEl=document.getElementById('mchange');
+ chgEl.textContent=(chg>=0?'+':'')+chg.toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+'% w widocznym okresie';
+ chgEl.className='chg '+(chg>=0?'pos':'neg');
+
+ document.querySelectorAll('.tab[data-series]').forEach(el=>el.classList.toggle('active',el.dataset.series===curSeries));
+ document.querySelectorAll('.period').forEach(el=>el.classList.toggle('active',el.dataset.period===curPeriod));
+}
+
+document.querySelectorAll('.tab[data-series]').forEach(el=>{
+ el.addEventListener('click',()=>{curSeries=el.dataset.series;renderMarket();});
+});
+document.querySelectorAll('.period').forEach(el=>{
+ el.addEventListener('click',()=>{curPeriod=el.dataset.period;renderMarket();});
+});
+renderMarket();
+
+function setTheme(t){
+ document.documentElement.setAttribute('data-theme',t);
+ try{localStorage.setItem('tln-theme',t);}catch(e){}
+ document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.themeBtn===t));
+ if(!mChart) return;
+ const c=themeAxisColors();
+ mChart.options.scales.x.ticks.color=c.ticks.color;
+ mChart.options.scales.x.grid.color=c.grid.color;
+ mChart.options.scales.y.ticks.color=c.ticks.color;
+ mChart.options.scales.y.grid.color=c.grid.color;
+ mChart.update();
+}
+document.querySelectorAll('.theme-btn').forEach(b=>{
+ b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
+});
+setTheme(document.documentElement.getAttribute('data-theme')||'dark');
+</script>

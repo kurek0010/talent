@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+ try{
+  var t=localStorage.getItem('tln-theme');
+  if(t!=='dark'&&t!=='sepia'&&t!=='light') t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  document.documentElement.setAttribute('data-theme',t);
+ }catch(e){document.documentElement.setAttribute('data-theme','dark');}
+})();
+</script>
+<title>Jak działa Talent — Talent (TLN)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.css">
+<style>
+:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--border:#2a323c}
+:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--border:#ded0b0}
+:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#a8720b;--border:#e2ded4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.65 Georgia,serif;padding:24px;max-width:900px;margin:0 auto;transition:background-color .2s,color .2s}
+h1{font-size:1.6em;margin:0 0 14px}
+h2{font-size:1.2em;margin:28px 0 10px;color:var(--ac)}
+h3{font-size:1.05em;margin:18px 0 8px}
+p,li{margin:0 0 10px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--card);border-radius:6px;padding:1px 6px}
+pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);padding:14px 16px;overflow-x:auto;margin:0 0 14px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:normal}
+a{color:var(--ac)}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+em{color:var(--mut)}
+blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut);margin:0 0 12px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.top{font-size:.9em;margin:0}
+.theme-switch{display:flex;gap:6px;flex-shrink:0}
+.theme-btn{background:var(--border);color:var(--mut);border:1px solid transparent;border-radius:6px;padding:5px 11px;font:.8em/1.2 Georgia,serif;cursor:pointer;white-space:nowrap}
+.theme-btn:hover{color:var(--tx)}
+.theme-btn.active{border-color:var(--ac);color:var(--ac)}
+.gen{color:var(--mut);font-size:.78em;border-top:1px solid var(--border);margin-top:30px;padding-top:12px}
+</style>
+</head>
+<body>
+<div class="topbar">
+<p class="top"><a href="index.html">← strona główna Talenta</a></p>
+<div class="theme-switch" role="group" aria-label="Wybierz motyw strony">
+<button class="theme-btn" data-theme-btn="dark">Ciemny</button>
+<button class="theme-btn" data-theme-btn="sepia">Sepia</button>
+<button class="theme-btn" data-theme-btn="light">Jasny</button>
+</div>
+</div>
+<h1>Jak działa Talent</h1>
+<p>Gospodarkę można próbować zmieniać, można też mierzyć skutki tych zmian. Bank centralny podnosi lub obniża stopy procentowe, by wpływać na gospodarkę. Talent wychodzi z innego założenia: wykorzystuje informacje o tym, co się w niej już wydarzyło, aby stworzyć wspólną miarę rozliczeń. Jego wartość wynika ze zmian cen i wynagrodzeń, obliczanych według jawnej reguły na podstawie danych statystycznych zbieranych niezależnie od projektu.</p>
+<p>Kiedy zawieramy umowę, której skutki odczujemy dopiero za kilka lat, nie wiemy, czy gospodarka będzie się rozwijać, czy przejdzie przez kryzys. Talent pozwala obu stronom wcześniej uzgodnić, jak podzielą między siebie skutki tych zmian.</p>
+<h2>Cena to nie wszystko</h2>
+<p>Pieniądz pozwala nam określić, ile jesteśmy sobie winni. Nie mówi jednak, co ta należność będzie oznaczała za dziesięć lat. Dla człowieka, który udzielił pożyczki, istotne jest to, ile będzie mógł kupić za odzyskane pieniądze. Dla tego, kto ją zaciągnął, ważne jest również to, jak dużą część przyszłych zarobków będzie musiał przeznaczyć na spłatę. Podobny problem pojawia się, gdy kupujemy maszynę, która już pracuje, ale jej ostatnią ratę zapłacimy dopiero za kilka lat.</p>
+<p>Ceny i wynagrodzenia nie zawsze zmieniają się w tym samym tempie. Jeżeli ceny rosną szybciej od płac, spłata waloryzowana wyłącznie inflacją staje się coraz większym obciążeniem w stosunku do przeciętnego wynagrodzenia. Jeżeli płace rosną szybciej od cen, ta sama reguła zachowuje odniesienie do cen, ale nie daje wierzycielowi udziału we wzroście płac realnych.</p>
+<p>Talent uwzględnia obie te zmiany. Gdy ceny wyprzedzają płace, wierzyciel otrzymuje mniej, niż wynikałoby z samej inflacji. Gdy płace wyprzedzają ceny, otrzymuje więcej. To zasada wzajemności: uczestnictwo we wzroście płac realnych wiąże się z gotowością do dzielenia skutków ich spadku. Nie jest to ustępstwo negocjowane pod presją kryzysu, lecz konsekwencja reguły przyjętej na początku.</p>
+<h2>Wspólna miara w praktyce</h2>
+<p>Wyobraźmy sobie pożyczkę w wysokości 10 000 zł. Do chwili spłaty ceny wzrosły o 50%, a płace o 20%. Gdyby strony kierowały się wyłącznie zmianą cen, spłata wyniosłaby 15 000 zł. Gdyby oparły ją wyłącznie na zmianie wynagrodzeń, wyniosłaby 12 000 zł. Talent wyznaczyłby kwotę około 13 416 zł jako wynik średniej geometrycznej obu indeksów.</p>
+<p>Ta sama zasada obowiązuje w okresach, gdy płace rosną szybciej od cen, oraz wtedy, gdy gospodarka się kurczy. Wartość Talentu może zarówno rosnąć, jak i maleć. Strony nadal rozliczają się w złotych. Talent nie jest osobną walutą, lecz jednostką rozliczeniową, według której oblicza się należność.</p>
+<h2>Miara, której żadna ze stron nie ustala</h2>
+<p>Wartość Talentu zależy od tego, co się dzieje w gospodarce. Stopy procentowe, podatki oraz decyzje rządu, przedsiębiorców i pracowników wpływają na ceny i wynagrodzenia, a więc również pośrednio na Talent. Jednak ani pożyczkobiorca, ani pożyczkodawca nie powinien móc ustalić wartości miary tak, by rozliczenie było dla niego korzystniejsze.</p>
+<p>Na tym polega znaczenie publicznych danych statystycznych: gromadzi się je dla potrzeb opisu gospodarki, a nie po to, aby rozstrzygać konkretną umowę. Jawna metoda obliczeń pozwala każdemu, kto dysponuje tymi samymi danymi i wersją reguły, sprawdzić wynik. Tam, gdzie dane wymagają oszacowania, powinno to być widoczne. Talent wykorzystuje miesięczny CPI oraz roczne przeciętne wynagrodzenia przeliczane na wartości miesięczne. Po ostatnim dostępnym punkcie płacowym przenosi się jego wartość.</p>
+<p>Od stycznia 2027 r. wartość ogłoszona w danym miesiącu obowiązuje przez cały kolejny miesiąc. Pierwszą wartość na styczeń wyznaczył odczyt za listopad 2026 r., ogłoszony w grudniu. Jeżeli przed początkiem nowego miesiąca nie ogłoszono kolejnej wartości, nadal obowiązuje ostatnio ogłoszona wartość. Dzięki temu rozliczenia nie zmieniają się wstecz.</p>
+<p>Nie istnieje jedna miara, która odda indywidualną sytuację każdego człowieka. Talent proponuje świadomie wybrany sposób dzielenia skutków rozbieżności cen i płac, dobrowolny dla obu stron.</p>
+<p>Wartość tej koncepcji nie polega na obietnicy, że przyszłość będzie dla wszystkich sprawiedliwa. Polega na tym, że nie musimy znać przyszłości, aby wspólnie uzgodnić regułę, którą będziemy mogli uznać za uczciwą także wtedy, gdy czasy się zmienią.</p>
+<p><a href="przyklady_waloryzacji.html">Przykłady waloryzacji</a> · <a href="kalkulator.html">Kalkulator waloryzacji umowy</a> · <a href="faq.html">Najczęstsze pytania</a></p>
+<p class="gen">Strona wygenerowana automatycznie z pliku <code>strona/artykuly/jak-dziala-talent.md</code> w
+<a href="https://github.com/kurek0010/talent">repozytorium</a> —
+wersja markdown jest kanoniczna.</p>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.47/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
+<script>function setTheme(t){
+ document.documentElement.setAttribute('data-theme',t);
+ try{localStorage.setItem('tln-theme',t);}catch(e){}
+ document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.themeBtn===t));
+}
+document.querySelectorAll('.theme-btn').forEach(b=>{
+ b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
+});
+setTheme(document.documentElement.getAttribute('data-theme')||'dark');</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Talent to propozycja wspólnego standardu rozliczania umów dla osób prywatnych i przedsiębiorstw. W rozwijanej obecnie polskiej wersji opiera się na otwartej regule waloryzacji, która według uzgodnionej wcześniej zasady dzieli między strony wpływ zmian cen i przeciętnych wynagrodzeń. Przyjęcie reguły jest dobrowolne. Obecny zakres to polska gospodarka i rozliczenia w PLN.
 
-Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wyniku oraz ocenę skutków przyjętej zasady. Projekt pozostaje prototypem badawczym. Jego zastosowania i ograniczenia są przedmiotem weryfikacji.
+Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wyniku oraz ocenę skutków przyjętej zasady.
 
 ## 1. Problem i założenia
 
@@ -36,7 +36,7 @@ Z symetrii wynika, że Talent ma dać w każdym z tych okresów taki sam mnożni
 
 Jeśli ceny rosną o 20%, a płace o 10%, mnożnik Talenta wynosi \\(\sqrt{1{,}20 \times 1{,}10} \approx 1{,}1489\\). Płatność w wysokości 10 000 zł wzrosłaby do około 11 489 zł. Jeśli później ceny i płace wrócą dokładnie do poziomów wyjściowych, waloryzacja za cały okres da z powrotem 10 000 zł.
 
-Ten sam rachunek można powtórzyć na rzeczywistych danych. W przykładzie dla lat 2021–2022 z trzech komunikatów GUS i kwoty 10 000 zł otrzymujemy 11 323,04 zł. [Dane, daty i arkusz do samodzielnego przeliczenia](../materialy/walidacja_wag_talenta.md)
+Ten sam rachunek można powtórzyć na rzeczywistych danych. W przykładzie dla lat 2021–2022 z trzech komunikatów GUS i kwoty 10 000 zł otrzymujemy 11 323,04 zł. [Dane, daty i arkusz do samodzielnego przeliczenia](../../materialy/walidacja_wag_talenta.md)
 
 ### Literatura i przykłady zastosowań
 
@@ -73,20 +73,20 @@ Testy obejmują wszystkie dostępne roczne daty startu dla wybranych horyzontów
 | USA 1939–2025 | CPI i płaca godzinowa pracowników produkcyjnych w przemyśle | 6,1% w latach 1978–2008 |
 | USA 1929–2025 | CPI i nominalny PKB na osobę | 19,7% w latach 1929–1932 |
 
-W amerykańskiej próbie płacowej rozszerzenie obliczeń na wszystkie całkowite horyzonty od 3 do 30 lat daje 7,06% w latach 1978–1993. Wyniki zależą od punktów odniesienia, lat i horyzontów. [Raport polski](../materialy/wyniki_kruche_gospodarki.md) · [Raport USA](../materialy/wyniki_test_stulecia_usa.md)
+W amerykańskiej próbie płacowej rozszerzenie obliczeń na wszystkie całkowite horyzonty od 3 do 30 lat daje 7,06% w latach 1978–1993. Wyniki zależą od punktów odniesienia, lat i horyzontów. [Raport polski](../../materialy/wyniki_kruche_gospodarki.md) · [Raport USA](../../materialy/wyniki_test_stulecia_usa.md)
 
-Testy roczne nie odtwarzają operacyjnej ścieżki z opóźnieniami, pierwszymi odczytami i brakami danych. Interpolacja rocznych płac użyta do rekonstrukcji miesięcznej może korzystać z informacji dostępnej dopiero później. [Archiwalne porównanie kandydatów, w tym AUV](../materialy/wyscig_kandydatow.md) korzystało z CPI USA i dochodu na osobę na świecie. [Eksperyment dwustronny PL–US](../materialy/wyniki_talent_dwustronny.md) stanowi dalszy temat badawczy.
+Testy roczne nie odtwarzają operacyjnej ścieżki z opóźnieniami, pierwszymi odczytami i brakami danych. Interpolacja rocznych płac użyta do rekonstrukcji miesięcznej może korzystać z informacji dostępnej dopiero później. [Archiwalne porównanie kandydatów, w tym AUV](../../materialy/wyscig_kandydatow.md) korzystało z CPI USA i dochodu na osobę na świecie. [Eksperyment dwustronny PL–US](../../materialy/wyniki_talent_dwustronny.md) stanowi dalszy temat badawczy.
 
-## 6. Stan polskiego prototypu
+## 6. Miesięczne odczyty TLN-PLN
 
-Strona pokazuje miesięczne kotwice, czyli wartości indeksu przypisane do poszczególnych miesięcy. Aktywny aktualizator dopisuje je w oparciu o CPI GUS i interpolowane roczne przeciętne wynagrodzenia, z przenoszeniem ostatniej wartości składnika płacowego poza zakresem interpolacji. Obliczenia z funduszem płac i wygładzonym zatrudnieniem są propozycją badaną osobno.
+Strona pokazuje miesięczne kotwice, czyli wartości indeksu przypisane do miesięcy obserwacji. Miesiąc obserwacji, data ogłoszenia i miesiąc obowiązywania wartości są odrębnymi informacjami. Od stycznia 2027 r. obowiązuje reguła miesięcznego przesunięcia publikacji na okres obowiązywania. Historyczne symulacje do grudnia 2026 r. włącznie pozostają bez zmian. Aktywny aktualizator dopisuje je w oparciu o CPI GUS i interpolowane roczne przeciętne wynagrodzenia, z przenoszeniem ostatniej wartości składnika płacowego poza zakresem interpolacji. Obliczenia z funduszem płac i wygładzonym zatrudnieniem są propozycją badaną osobno.
 
-Szereg dzienny jest demonstracją. Dotychczasowy wzór przedłuża ostatnią dynamikę i może powodować skoki między oknami. Miesięczny workflow nie aktualizuje tego szeregu. Projekt przyjmuje zasadę zachowania opublikowanej historii. Skuteczne powiązanie każdej kotwicy z jej wejściami, datą i wersją kodu pozostaje zadaniem wdrożeniowym. [Reguła publikacyjna](regula_publikacyjna.md) · [Specyfikacja](../specyfikacja.html)
+Szereg dzienny jest demonstracją. Dotychczasowy wzór przedłuża ostatnią dynamikę i może powodować skoki między oknami. Miesięczny workflow nie aktualizuje tego szeregu. Projekt przyjmuje zasadę zachowania opublikowanej historii. Skuteczne powiązanie każdej kotwicy z jej wejściami, datą i wersją kodu pozostaje zadaniem wdrożeniowym. [Reguła publikacyjna](regula_publikacyjna.md) · [Specyfikacja](../../specyfikacja.html)
 
 ## 7. Hipoteza ekonomiczna i plan badań
 
 Podział skutków zmian cen i płac może ograniczyć nadmierne obciążenie jednego kontrahenta w kryzysie, co mogłoby pomóc utrzymać współpracę. Sprawdzenie tej hipotezy wymaga danych o przepływach i modelu niewypłacalności. Sam dowód minimizacji żalu nie rozstrzyga, czy strony będą mogły zapłacić w terminie.
 
-W polskich próbach porównaliśmy kwotę nominalną, CPI, płace oraz cztery sposoby łączenia cen i płac na tych samych fakturach i pożyczkach. Średnie geometryczna i arytmetyczna 50/50 dały zbliżone wyniki w oknach, w których budżet dłużnika oparto na dochodach GUS. Najmniejsza skrajna luka gotówkowa zależała od rodzaju umowy, zakresu badania i założeń o budżecie. [Wyniki i kod do ich odtworzenia](../materialy/walidacja_wag_talenta.md)
+W polskich próbach porównaliśmy kwotę nominalną, CPI, płace oraz cztery sposoby łączenia cen i płac na tych samych fakturach i pożyczkach. Średnie geometryczna i arytmetyczna 50/50 dały zbliżone wyniki w oknach, w których budżet dłużnika oparto na dochodach GUS. Najmniejsza skrajna luka gotówkowa zależała od rodzaju umowy, zakresu badania i założeń o budżecie. [Wyniki i kod do ich odtworzenia](../../materialy/walidacja_wag_talenta.md)
 
 Odtworzono kotwice z czerwca–września 2026 r. Trwają testy prospektywnej reguły opisanej w TIP-0003. Wersje dla innych gospodarek i rozliczenia wielostronne pozostają poza bieżącym zakresem.

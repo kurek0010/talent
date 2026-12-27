@@ -2,7 +2,7 @@
 
 Talent to propozycja wspólnego standardu rozliczania umów dla osób prywatnych i przedsiębiorstw. W rozwijanej obecnie polskiej wersji opiera się na otwartej regule waloryzacji, która według uzgodnionej wcześniej zasady dzieli między strony wpływ zmian cen i przeciętnych wynagrodzeń. Strony przyjmują tę regułę dobrowolnie. Obecny zakres projektu to polska gospodarka i rozliczenia w PLN.
 
-Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wyniku oraz ocenę skutków przyjętej zasady. Projekt pozostaje prototypem badawczym. Jego zastosowania i ograniczenia są przedmiotem weryfikacji.
+Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wyniku oraz ocenę skutków przyjętej zasady.
 
 ## Co strony uzgadniają
 
@@ -23,4 +23,4 @@ CPI opisuje koszyk konsumpcyjny, a koszty produkcji konkretnej firmy mogą się 
 
 Otwarte dane i kod ograniczają uznaniowość obliczeń. Ich odtworzenie sprawdza rachunek przy tych samych wejściach. Jakość statystyki publicznej i dobór wskaźników wymagają odrębnej oceny.
 
-[Metoda, dowód i wyniki historyczne](whitepaper.md) · [Stan publikacji](regula_publikacyjna.md) · [Najczęstsze pytania](faq.md)
+[Metoda, dowód i wyniki historyczne](../metodologia/whitepaper.md) · [Stan publikacji](../metodologia/regula_publikacyjna.md) · [Najczęstsze pytania](../pytania-i-odpowiedzi/faq.md)

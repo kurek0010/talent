@@ -1,0 +1,73 @@
+<main id="poczatek">
+<section class="split-hero" aria-label="Talent i jego wartość">
+<div class="hero" aria-labelledby="tytul">
+<p class="status">Projekt badawczy · Polska</p>
+__HOME_INTRO__
+</div>
+<div class="panel">
+<div class="effective-quotes" aria-label="Kurs rozliczeniowy TLN">
+<p id="effective-current" class="effective-current">Kurs rozliczeniowy — od stycznia 2027</p>
+<p id="effective-next" class="effective-next"></p>
+</div>
+<h3>Wykres odczytów Talenta</h3>
+<div class="panel-head">
+<span class="mname" id="mname">—</span>
+<span class="mvalue" id="mvalue">—</span>
+<span class="chg" id="mchange">—</span>
+</div>
+<div class="tabs">
+<button class="tab" data-series="idx">Indeks TLN-PLN</button>
+<button class="tab" data-series="PLN">w PLN</button>
+</div>
+<div class="periods">
+<button class="period active" data-period="1R">1 rok</button>
+<button class="period" data-period="5L">5 lat</button>
+<button class="period" data-period="10L">10 lat</button>
+<button class="period" data-period="Max">Całość</button>
+</div>
+<div class="chart-frame"><canvas id="mchart" role="img" aria-label="Historia wartości Talenta"></canvas></div>
+<div class="cap">__HOME_VALUE__</div>
+</div>
+</section>
+<section class="section" id="jak-dziala">
+__HOME_HOW__
+</section>
+
+<section class="section" id="dane">
+__HOME_CONVERTER__
+<div class="card calc">
+<div class="calc-in">
+<input id="calcAmt" type="number" min="0" step="any" value="1000" inputmode="decimal" aria-label="Kwota">
+<select id="calcFrom" aria-label="Jednostka">
+<option value="PLN" selected>PLN</option>
+<option value="TLN">TLN</option>
+</select>
+</div>
+<fieldset class="month-picker" id="calcDate" aria-describedby="calcHelp calcNote">
+<legend>Miesiąc przeliczenia</legend><div class="contract-date-parts">
+<select aria-label="Rok przeliczenia"><option value="">Rok</option></select>
+<select aria-label="Miesiąc przeliczenia"><option value="">Miesiąc</option></select>
+<button type="button" class="month-today" data-today>Dziś</button></div>
+</fieldset>
+<div class="contract-meta" id="calcHelp">__HOME_CONVERTER_HELP__</div>
+<div class="calc-out" aria-live="polite"><b id="calcOut">—</b><span class="calc-unit" id="calcUnit"></span></div>
+<div class="calc-note" id="calcNote" role="status"></div>
+</div>
+</section>
+<section class="section" id="waloryzacja">
+__HOME_CALCULATORS__
+</section>
+<section class="section" aria-label="Zastosowania, badania i metodologia">
+<div class="read-grid">
+<article class="read-card" id="zastosowania">
+__HOME_APPLICATIONS__
+</article>
+<article class="read-card" id="badania">
+__HOME_RESEARCH__
+</article>
+<article class="read-card" id="metoda">
+__HOME_METHOD__
+</article>
+</div>
+</section>
+</main>

@@ -37,7 +37,7 @@ Cykl miesięczny obejmuje pobranie wejść, dopisanie kotwicy, uzupełnienie prz
 
 ## Kalkulator waloryzacji
 
-[Demonstrator](../index.html#waloryzacja) mapuje każdą datę na jej miesiąc kalendarzowy. Korzysta z poziomu CPI z `talent_anchors.csv` i kotwicy TLN z `talent_anchors.json`. Builder przekazuje odczyty do 0,001 pkt. Kwotę obliczamy jako kwotę bazową razy iloraz odczytów końcowego i początkowego. Każdą należność zaokrąglamy do grosza, z połówkami w górę. Dla odczytów z tego samego miesiąca mnożnik wynosi 1. Brak któregoś odczytu wstrzymuje obliczenie. Odczyt za dany miesiąc mógł zostać ogłoszony po dacie podanej w formularzu.
+[Demonstrator](../kalkulator.html) operuje bezpośrednio na wybranych miesiącach, bez wybierania dnia. Korzysta z poziomu CPI z `talent_anchors.csv` i kotwicy TLN z `talent_anchors.json`. Builder przekazuje odczyty do 0,001 pkt. Kwotę obliczamy jako kwotę bazową razy iloraz odczytów końcowego i początkowego. Każdą należność zaokrąglamy do grosza, z połówkami w górę. Dla odczytów z tego samego miesiąca mnożnik wynosi 1. Brak któregoś odczytu wstrzymuje obliczenie. Odczyt za dany miesiąc może zostać ogłoszony później; w rzeczywistych spłatach wpłata z miesiąca bez odczytu pozostaje oczekująca.
 
 | Przykład | Kwota nominalna | CPI | Talent |
 |---|---:|---:|---:|

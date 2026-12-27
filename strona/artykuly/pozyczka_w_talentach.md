@@ -1,22 +1,22 @@
-### Jak działa pożyczka rozliczana w Talentach?
+# Jak działa pożyczka rozliczana w Talentach?
 
-Wyobraźmy sobie, że dwie osoby zawierają umowę pożyczki bez odsetek. Pieniądze wypłacają i spłacają w złotych, a saldo pożyczki zapisują w Talentach. Przy wypłacie przeliczają pożyczoną kwotę na Talenty. Potem każdą wpłatę przeliczają według wartości Talenta obowiązującej w dniu spłaty i odejmują wynik od salda.
+Wyobraźmy sobie, że dwie osoby zawierają umowę pożyczki bez odsetek. Pieniądze wypłacają i spłacają w złotych, a saldo pożyczki zapisują w Talentach. Przy wypłacie przeliczają pożyczoną kwotę na Talenty. Potem każdą wpłatę przeliczają według wartości Talentu obowiązującej w miesiącu spłaty i odejmują wynik od salda.
 
-**Przykład.** Jeśli w dniu wypłaty 1 Talent jest wart 5 zł, pożyczka w wysokości 5 000 zł daje saldo 1 000 Talentów. Jeżeli w dniu pierwszej spłaty Talent jest wart 6 zł, wpłata 600 zł zmniejsza saldo o 100 Talentów. Do spłaty pozostaje 900 Talentów.
+**Przykład.** Jeśli w miesiącu wypłaty wartość 1 Talentu wynosi 5 zł, pożyczka w wysokości 5 000 zł daje saldo 1 000 Talentów. Jeżeli w miesiącu pierwszej wpłaty wartość ta wynosi 6 zł, wpłata 600 zł zmniejsza saldo o 100 Talentów. Do spłaty pozostaje 900 Talentów.
 
-Strony mogą uzgodnić regularne raty, wpłaty w różnych terminach i kwotach albo spłatę jednorazową. W każdym przypadku rozliczenie działa tak samo. Do ustalenia pozostałego salda wystarczą historia wpłat i odczyty Talenta zastosowane przy każdej z nich.
+Strony mogą uzgodnić regularne raty, wpłaty w różnych terminach i kwotach albo spłatę jednorazową. W każdym przypadku rozliczenie działa tak samo. Do ustalenia pozostałego salda potrzebne są kwota i miesiąc wypłaty, historia wpłat oraz wartości Talentu obowiązujące w miesiącach tych wpłat. Od stycznia 2027 r. wartość ogłoszona w danym miesiącu obowiązuje przez cały kolejny miesiąc; bez nowego ogłoszenia zachowuje się dotychczasową wartość. Późniejsze publikacje nie zmieniają dokonanych rozliczeń.
 
-#### Dwie pożyczki po 50 000 zł na pięć lat
+#### Dwie pożyczki po 50 000 zł na pięć lat (symulacja historyczna)
 
 Obie pożyczki zaczynają się 15 października 2021 r. i kończą 15 października 2026 r. W obu wariantach zakładamy wypłatę 50 000 zł i brak opłat.
 
-**Talent.** W wariancie bez odsetek jest 20 nieregularnych wpłat od **3 075 do 3 425 zł**, w tym dwie w maju 2024 r. i prawie pięć miesięcy przerwy po drugiej majowej wpłacie. Każda wpłata pomniejsza saldo o wpłaconą kwotę podzieloną przez wartość 1 TLN. Używamy historycznych odczytów za miesiące wskazane w tabeli. Część opublikowano po przykładowych datach wpłat.
+**Talent.** W wariancie bez odsetek jest 20 nieregularnych wpłat od **3 075 do 3 425 zł**, w tym dwie w maju 2024 r. i prawie pięć miesięcy przerwy po drugiej majowej wpłacie. Każda wpłata pomniejsza saldo o wpłaconą kwotę podzieloną przez wartość 1 TLN. W tej retrospektywnej symulacji użyto historycznych odczytów za miesiące wskazane w tabeli. Część opublikowano po przykładowych datach wpłat. Tabela nie dowodzi, jakie wartości były wówczas znane i faktycznie obowiązywały.
 
 **Stałe 10% rocznie.** Przy 20 kwartalnych ratach naliczamy **2,5% od salda przed spłatą** i zaokrąglamy odsetki do grosza. W pierwszej racie odsetki wynoszą 1 250 zł od pełnych 50 000 zł. Pierwsze 19 rat wynosi po **3 207,36 zł**, a ostatnia wynosi **3 207,29 zł**.
 
 W listopadzie 2022 r. średnie oprocentowanie nowych złotowych kredytów mieszkaniowych wynosiło 9,32%. W naszym przykładzie przyjmujemy stałe 10% przez pięć lat. [Dane EBC](https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PL.B.A2C.A.R.A.2250.PLN.N)
 
-W tym przykładzie suma wpłat wynosi **64 571,78 zł w Talencie** i **64 147,13 zł przy stałym oprocentowaniu**. Różnica to **424,65 zł**. Wynik zależy od zmian wartości TLN w tym okresie oraz od terminów i wysokości wpłat.
+W tym przykładzie suma wpłat wynosi **64 571,78 zł w Talencie** i **64 147,13 zł przy stałym oprocentowaniu**. Różnica to **424,65 zł**. Wynik zależy od zmian wartości TLN w tym okresie oraz od terminów i wysokości wpłat. Są to przykłady poglądowe z różnymi harmonogramami, nie porównanie kosztów przy identycznym rozkładzie rat.
 
 <div class="loan-comparison" markdown="1">
 
@@ -85,6 +85,8 @@ W tym przykładzie suma wpłat wynosi **64 571,78 zł w Talencie** i **64 147,13
 
 Ostatnią wpłatę w Talencie obliczyliśmy według wartości 1 TLN za październik 2026 r. Kwotę zaokrągliliśmy do grosza i przyjęliśmy jako pełną spłatę. Wartości w Talentach wyświetlamy z dokładnością do dwóch miejsc po przecinku.
 
+[Porównaj pożyczki z własnym oprocentowaniem i liczbą rat](../../kalkulator.html#pozyczki-archiwalne) · [Rozlicz rzeczywiste spłaty](../../kalkulator.html#rozliczenie-pozyczki).
+
 Jeśli strony uznają indeks Talenta za odpowiedni dla swojej umowy, z góry wiedzą, jak zmiany cen i przeciętnych płac wpłyną na kwotę do spłaty w złotych.
 
-Dwie osoby mogą uzgodnić zasady spłaty pożyczki bez odwoływania się do bankowych wskaźników oprocentowania. W Talencie wzór jest znany od początku, a wynik opiera się na publicznych danych o cenach i płacach w całej gospodarce. Pojedynczy uczestnik ma ograniczony wpływ na te dane, a obie strony mogą samodzielnie sprawdzić, ile Talentów spłaciła każda wpłata. **Stąd siła tej metody: raz ustalona reguła, wspólne dane i wynik, który każdy może odtworzyć.**
+Dwie osoby mogą uzgodnić zasady spłaty pożyczki bez odwoływania się do bankowych wskaźników oprocentowania. W Talencie wzór jest znany od początku, a wynik opiera się na publicznych danych o cenach i płacach w całej gospodarce. Pojedynczy uczestnik ma ograniczony wpływ na te dane, a obie strony mogą samodzielnie sprawdzić, ile Talentów spłaciła każda wpłata. **Stąd siła tej metody: raz ustalona reguła, wspólne dane i wynik, który można odtworzyć na podstawie tych samych danych i wersji reguły.**

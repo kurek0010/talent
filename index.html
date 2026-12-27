@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="talent-anchor" content="2026-11">
+<meta name="talent-published-on" content="2026-12-25">
 <script>
 (function(){
  try{
@@ -12,9 +14,9 @@
  }catch(e){document.documentElement.setAttribute('data-theme','dark');}
 })();
 </script>
-<title>Talent (TLN) — propozycja standardu rozliczania umów</title>
+<title>Talent (TLN) – wspólna miara wartości umów</title>
 <meta name="description" content="Prototyp wspólnego standardu rozliczania umów w PLN oparty na zmianach cen i przeciętnych wynagrodzeń.">
-<meta property="og:title" content="Talent (TLN) — propozycja standardu rozliczania umów">
+<meta property="og:title" content="Talent (TLN) – wspólna miara wartości umów">
 <meta property="og:description" content="Indeks Talenta dla Polski, przelicznik oraz metoda waloryzacji opartej na cenach i wynagrodzeniach.">
 <meta property="og:type" content="website">
 <style>
@@ -130,9 +132,10 @@ a{color:var(--ac)}
 .scenario .example{width:100%;margin:auto 0 0}
 .scenario .example th,.scenario .example td{padding:8px 10px}
 .contract-form{margin:16px 0}
-.contract-amount{display:grid;max-width:16rem;gap:4px;font:bold .875rem/1.4 Arial,sans-serif}
+.contract-amount,.contract-loan-terms label{display:grid;max-width:16rem;gap:4px;font:bold .875rem/1.4 Arial,sans-serif}
 .contract-form input,.contract-form select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--tx);font:1rem Arial,sans-serif}
 .contract-date-fields:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}
+.contract-loan-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .contract-date-fields fieldset{min-width:0;border:0}
 .contract-date-fields legend{margin-bottom:4px;font:bold .875rem/1.4 Arial,sans-serif}
 .contract-date-parts{display:grid;grid-template-columns:minmax(5rem,1fr) minmax(7rem,1.4fr) minmax(4rem,.8fr);gap:6px;max-width:22rem}
@@ -149,30 +152,77 @@ a{color:var(--ac)}
 .contract-meta{color:var(--mut);font-size:.85rem}
 .contract-meta{margin-top:8px}
 .contract-invoice-amount{font-size:1.55rem;font-variant-numeric:tabular-nums;color:var(--ac)}
+.contract-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.contract-comparison .card{min-width:0;margin:0}
+.contract-comparison h3{margin:0 0 8px;font-size:1.12rem}
 .contract-result{width:100%;max-width:640px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .contract-result th,.contract-result td{padding:7px 6px;text-align:left;border-bottom:1px solid var(--border)}
-.contract-result td:nth-child(3),.contract-result td:nth-child(4),.contract-result thead th:nth-child(3),.contract-result thead th:nth-child(4),.contract-result tfoot td{text-align:right}
+.contract-result tbody td:nth-child(n+3),.contract-result thead th:nth-child(n+3),.contract-result tfoot td{text-align:right}
 .contract-result td{white-space:nowrap}
 .contract-result tfoot{background:var(--tint);font-weight:bold}
 #contract-status{margin:0}
 #contract-status:not(:empty){margin-bottom:12px}
 #template-notice{margin:12px 0;padding:10px 12px;border:1px solid var(--tint-border);background:var(--tint)}
-@media(max-width:740px){.contract-date-fields:not([hidden]){grid-template-columns:1fr}}
+@media(max-width:740px){.contract-date-fields:not([hidden]),.contract-comparison{grid-template-columns:1fr}}
 @media(max-width:450px){.contract-result{font-size:.875rem}.contract-result th,.contract-result td{padding:6px 4px}}
 @media(max-width:760px){.scenarios{grid-template-columns:1fr}}
 @media(max-width:780px){.split-hero{grid-template-columns:1fr;gap:16px}.split-hero .hero h1{margin-bottom:9px}.split-hero .hero p{font-size:1.05rem}.split-hero .actions{margin-top:12px}}
+
+/* Miesięczne formularze i czytelne statusy rozliczeń */
+[hidden]{display:none!important}
+.month-picker{min-width:0;border:0;margin:0 0 8px}
+.month-picker legend{margin-bottom:5px;font:bold .875rem/1.4 Arial,sans-serif}
+.contract-date-parts{grid-template-columns:minmax(5rem,1fr) minmax(7rem,1.4fr) auto;max-width:25rem;align-items:center}
+.month-picker select,.month-picker button{min-width:0;min-height:44px;padding:8px;border:1px solid var(--border-hover);border-radius:7px;background:var(--bg);color:var(--tx);font:.9rem Arial,sans-serif}
+.month-picker button{cursor:pointer}
+.month-picker select:focus-visible,.month-picker button:focus-visible,.calc input:focus-visible,.calc select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.contract-modes{padding-bottom:12px;border-bottom:1px solid var(--border)}
+.contract-modes [aria-selected="true"]{font-weight:bold;background:var(--tint);border-color:var(--ac);color:var(--tx)}
+.contract-modes button{min-height:44px;flex:1}
+.contract-fields{padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:16px}
+.contract-form button{min-height:44px;margin:6px 6px 6px 0}
+.contract-form .month-today,.contract-modes button{margin:0}
+.contract-form .contract-secondary{background:var(--bg)}
+.contract-form input,.contract-form select{min-height:44px}
+.contract-amount{max-width:21rem}
+.contract-comparison .card{border:1px solid var(--border);background:var(--bg)}
+.invoice-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}
+.contract-form h3{margin:12px 0 8px}
+.result-callout{border:1px solid var(--tint-border);background:var(--tint);border-radius:8px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+.result-callout:empty{display:none}
+.result-callout p{margin:4px 0 8px}
+.result-callout dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;max-width:40rem}
+.result-callout dd{margin:0;font-variant-numeric:tabular-nums;font-weight:bold;text-align:right}
+.result-warning{border-color:var(--ac);font-weight:bold}
+.payment-entry{padding:12px;background:var(--bg);border-radius:8px}
+.ledger-table{max-width:none;min-width:620px}
+.ledger-table td,.ledger-table th{vertical-align:middle}
+.ledger-table td:first-child{text-align:left}
+.ledger-table button{margin:0 3px 4px 0;padding:5px 8px}
+.contract-result td.status-cell{white-space:normal;min-width:105px}
+.hash-anchor{scroll-margin:20px;display:block;height:0}
+.calc .month-picker{margin:0 0 12px}
+.calc-note{font-size:.84rem;line-height:1.55}
+@media(max-width:740px){.contract-comparison,.invoice-comparison{grid-template-columns:1fr}.contract-modes button{flex:1 1 36%}}
+@media(max-width:440px){.contract-form{padding:12px}.contract-modes button{flex:1 1 100%;text-align:left}.contract-date-parts{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:4px}.month-picker select,.month-picker button{padding:7px 5px}.contract-loan-terms{grid-template-columns:1fr}.result-callout dl{grid-template-columns:1fr}.result-callout dd{text-align:left;margin-bottom:6px}.contract-form .contract-secondary{width:100%;margin-right:0}}
+.effective-quotes{padding:10px 12px;margin:0 0 15px;border:1px solid var(--tint-border);border-radius:8px;background:var(--tint);font:.9rem/1.5 Arial,sans-serif}
+.effective-quotes p{margin:0 0 5px}
+.effective-quotes p:last-child{margin:0}
+.effective-current{color:var(--tx);font-weight:bold}
+.effective-next{color:var(--tx);font-size:.86rem}
 </style>
 </head>
 <body>
 <header class="topbar">
-<a class="brand" href="#poczatek">Talent <span>TLN</span></a>
+<a class="brand" href="index.html#poczatek">Talent <span>TLN</span></a>
 <nav aria-label="Nawigacja główna">
-<a href="#jak-dziala">Jak działa</a>
-<a href="#dane">Przelicznik</a>
-<a href="#waloryzacja">Waloryzacja umowy</a>
-<a href="#zastosowania">Zastosowania</a>
-<a href="#badania">Badania</a>
-<a href="#metoda">Metodologia</a>
+<a href="index.html#jak-dziala">Jak działa Talent</a>
+<a href="index.html#dane">Przelicznik</a>
+<a href="kalkulator.html">Kalkulator waloryzacji umowy</a>
+<a href="index.html#zastosowania">Zastosowania</a>
+<a href="index.html#badania">Badania</a>
+<a href="index.html#metoda">Metodologia</a>
+<a href="faq.html">FAQ</a>
 </nav>
 <div class="theme-switch" role="group" aria-label="Motyw strony">
 <button class="theme-btn" data-theme-btn="dark">Ciemny</button>
@@ -181,18 +231,19 @@ a{color:var(--ac)}
 </div>
 </header>
 <main id="poczatek">
-<p id="template-notice" hidden>To szablon do edycji treści. Artykuły, dane i działające obliczenia są w <a href="../../index.html">wygenerowanym podglądzie strony</a>.</p>
 <section class="split-hero" aria-label="Talent i jego wartość">
 <div class="hero" aria-labelledby="tytul">
-<p class="status">Prototyp badawczy · Polska</p>
-<h1 id="tytul">Talent (TLN) — propozycja standardu rozliczania umów</h1>
-<p>Talent to propozycja standardu rozliczania umów dla osób prywatnych i przedsiębiorstw. W rozwijanej obecnie wersji dla Polski opiera się na otwartej regule waloryzacji, która dzieli między strony wpływ zmian cen i przeciętnych wynagrodzeń. Tę samą zasadę można zastosować w innych gospodarkach, dla których dostępne są regularne i porównywalne dane o cenach i płacach.</p>
-<p>Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wyniku oraz ocenę skutków przyjętej zasady.</p>
-<p>Wykres pokazuje, jak zmieniał się indeks Talenta. Przelicznik pozwala sprawdzić wartość wybranej kwoty w talentach i złotych.</p>
-<div class="actions"><a class="primary" href="#jak-dziala">Jak działa Talent</a><a href="#waloryzacja">Oblicz waloryzację</a></div>
+<p class="status">Projekt badawczy · Polska</p>
+<h1 id="tytul">Talent (TLN) – wspólna miara wartości umów</h1>
+<p>Talent to jednostka rozliczeniowa, która pozwala przeliczać kwotę zobowiązania wraz ze zmianami cen i przeciętnych wynagrodzeń. Strony dobrowolnie uzgadniają tę regułę, a płatność nadal odbywa się w złotych.</p>
+<p>Reguła, dane i obliczenia są publiczne.</p>
 </div>
 <div class="panel">
-<h3>Wykres Talenta</h3>
+<div class="effective-quotes" aria-label="Kurs rozliczeniowy TLN">
+<p id="effective-current" class="effective-current">Kurs rozliczeniowy — od stycznia 2027</p>
+<p id="effective-next" class="effective-next"></p>
+</div>
+<h3>Wykres odczytów Talenta</h3>
 <div class="panel-head">
 <span class="mname" id="mname">—</span>
 <span class="mvalue" id="mvalue">—</span>
@@ -209,418 +260,18 @@ a{color:var(--ac)}
 <button class="period" data-period="Max">Całość</button>
 </div>
 <div class="chart-frame"><canvas id="mchart" role="img" aria-label="Historia wartości Talenta"></canvas></div>
-<p class="cap">Ostatnia kotwica: za 2026-11, opublikowana 2026-12-25. Indeks przyjmuje wartość 100 w styczniu 1996 r. <a href="regula_publikacyjna.html">Zasady publikacji</a>.</p>
+<div class="cap"><p>Najnowszy odczyt: za 2026-11, ogłoszony 2026-12-25. Indeks przyjmuje wartość 100 w styczniu 1996 r. <a href="regula_publikacyjna.html">Zasady publikacji</a>.</p></div>
 </div>
 </section>
 <section class="section" id="jak-dziala">
 <h2>Jak działa Talent</h2>
-<p>Wzrost cen zmniejsza siłę nabywczą kwoty ustalonej w umowie. Zmiana wynagrodzeń wpływa z kolei na to, jaką część przeciętnej pensji trzeba przeznaczyć na zapłatę. Talent łączy oba wskaźniki za pomocą średniej geometrycznej. Każda ze stron umowy może liczyć, że jej interes będzie w ten sposób odpowiednio zabezpieczony, biorąc pod uwagę niezależne zmiany w gospodarce.</p>
-<p>Porównajmy trzy sposoby rozliczenia 10 000 zł w czterech scenariuszach zmian cen i płac.</p>
-<div class="scenarios">
-<article class="scenario">
-<h3>Ceny rosną szybciej niż płace</h3>
-<p>Ceny rosną o 20%, a przeciętne wynagrodzenia o 10%.</p>
-<table class="example" aria-label="Ceny rosną szybciej niż płace">
-<thead><tr><th scope="col">Sposób rozliczenia</th><th scope="col">Kwota do zapłaty</th></tr></thead>
-<tbody>
-<tr><td>Kwota stała</td><td>10 000,00 zł</td></tr>
-<tr><td>Waloryzacja cenami</td><td>12 000,00 zł</td></tr>
-<tr><td>Waloryzacja Talentem</td><td>11 489,13 zł</td></tr>
-</tbody>
-</table>
-</article>
-<article class="scenario">
-<h3>Płace rosną szybciej niż ceny</h3>
-<p>Ceny rosną o 10%, a przeciętne wynagrodzenia o 20%.</p>
-<table class="example" aria-label="Płace rosną szybciej niż ceny">
-<thead><tr><th scope="col">Sposób rozliczenia</th><th scope="col">Kwota do zapłaty</th></tr></thead>
-<tbody>
-<tr><td>Kwota stała</td><td>10 000,00 zł</td></tr>
-<tr><td>Waloryzacja cenami</td><td>11 000,00 zł</td></tr>
-<tr><td>Waloryzacja Talentem</td><td>11 489,13 zł</td></tr>
-</tbody>
-</table>
-</article>
-<article class="scenario">
-<h3>Ceny spadają, płace rosną</h3>
-<p>Ceny spadają o 4%, a przeciętne wynagrodzenia rosną o 6%.</p>
-<table class="example" aria-label="Ceny spadają, płace rosną">
-<thead><tr><th scope="col">Sposób rozliczenia</th><th scope="col">Kwota do zapłaty</th></tr></thead>
-<tbody>
-<tr><td>Kwota stała</td><td>10 000,00 zł</td></tr>
-<tr><td>Waloryzacja cenami</td><td>9 600,00 zł</td></tr>
-<tr><td>Waloryzacja Talentem</td><td>10 087,62 zł</td></tr>
-</tbody>
-</table>
-</article>
-<article class="scenario">
-<h3>Płace spadają, ceny rosną</h3>
-<p>Przeciętne wynagrodzenia spadają o 8%, a ceny rosną o 3%.</p>
-<table class="example" aria-label="Płace spadają, ceny rosną">
-<thead><tr><th scope="col">Sposób rozliczenia</th><th scope="col">Kwota do zapłaty</th></tr></thead>
-<tbody>
-<tr><td>Kwota stała</td><td>10 000,00 zł</td></tr>
-<tr><td>Waloryzacja cenami</td><td>10 300,00 zł</td></tr>
-<tr><td>Waloryzacja Talentem</td><td>9 734,47 zł</td></tr>
-</tbody>
-</table>
-</article>
-</div>
-<p class="scenario-note">W dwóch pierwszych przykładach zamiana tempa wzrostu cen i płac daje tę samą kwotę. W dwóch kolejnych jeden wskaźnik rośnie, a drugi spada. O tym, czy kwota wzrośnie, czy spadnie, decyduje ich iloczyn.</p>
-<div class="loan-example" id="pozyczka">
-<h3>Jak działa pożyczka rozliczana w Talentach?</h3>
-<p>Wyobraźmy sobie, że dwie osoby zawierają umowę pożyczki bez odsetek. Pieniądze wypłacają i spłacają w złotych, a saldo pożyczki zapisują w Talentach. Przy wypłacie przeliczają pożyczoną kwotę na Talenty. Potem każdą wpłatę przeliczają według wartości Talenta obowiązującej w dniu spłaty i odejmują wynik od salda.</p>
-<p><strong>Przykład.</strong> Jeśli w dniu wypłaty 1 Talent jest wart 5 zł, pożyczka w wysokości 5 000 zł daje saldo 1 000 Talentów. Jeżeli w dniu pierwszej spłaty Talent jest wart 6 zł, wpłata 600 zł zmniejsza saldo o 100 Talentów. Do spłaty pozostaje 900 Talentów.</p>
-<p>Strony mogą uzgodnić regularne raty, wpłaty w różnych terminach i kwotach albo spłatę jednorazową. W każdym przypadku rozliczenie działa tak samo. Do ustalenia pozostałego salda wystarczą historia wpłat i odczyty Talenta zastosowane przy każdej z nich.</p>
-<h4>Dwie pożyczki po 50 000 zł na pięć lat</h4>
-<p>Obie pożyczki zaczynają się 15 października 2021 r. i kończą 15 października 2026 r. W obu wariantach zakładamy wypłatę 50 000 zł i brak opłat.</p>
-<p><strong>Talent.</strong> W wariancie bez odsetek jest 20 nieregularnych wpłat od <strong>3 075 do 3 425 zł</strong>, w tym dwie w maju 2024 r. i prawie pięć miesięcy przerwy po drugiej majowej wpłacie. Każda wpłata pomniejsza saldo o wpłaconą kwotę podzieloną przez wartość 1 TLN. Używamy historycznych odczytów za miesiące wskazane w tabeli. Część opublikowano po przykładowych datach wpłat.</p>
-<p><strong>Stałe 10% rocznie.</strong> Przy 20 kwartalnych ratach naliczamy <strong>2,5% od salda przed spłatą</strong> i zaokrąglamy odsetki do grosza. W pierwszej racie odsetki wynoszą 1 250 zł od pełnych 50 000 zł. Pierwsze 19 rat wynosi po <strong>3 207,36 zł</strong>, a ostatnia wynosi <strong>3 207,29 zł</strong>.</p>
-<p>W listopadzie 2022 r. średnie oprocentowanie nowych złotowych kredytów mieszkaniowych wynosiło 9,32%. W naszym przykładzie przyjmujemy stałe 10% przez pięć lat. <a href="https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.PL.B.A2C.A.R.A.2250.PLN.N">Dane EBC</a></p>
-<p>W tym przykładzie suma wpłat wynosi <strong>64 571,78 zł w Talencie</strong> i <strong>64 147,13 zł przy stałym oprocentowaniu</strong>. Różnica to <strong>424,65 zł</strong>. Wynik zależy od zmian wartości TLN w tym okresie oraz od terminów i wysokości wpłat.</p>
-<div class="loan-comparison">
-<div class="loan-variant">
-<h5>Talent · 20 nieregularnych wpłat</h5>
-<table>
-<thead>
-<tr>
-<th>Data</th>
-<th style="text-align: right;">1 TLN (zł)</th>
-<th style="text-align: right;">Wpłata (zł)</th>
-<th style="text-align: right;">Spłacono (TLN)</th>
-<th style="text-align: right;">Saldo (TLN)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>15.10.2021 · wypłata</td>
-<td style="text-align: right;">3,93222</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">12 715,46</td>
-</tr>
-<tr>
-<td>21.01.2022</td>
-<td style="text-align: right;">4,05778</td>
-<td style="text-align: right;">3 400,00</td>
-<td style="text-align: right;">837,90</td>
-<td style="text-align: right;">11 877,57</td>
-</tr>
-<tr>
-<td>04.04.2022</td>
-<td style="text-align: right;">4,21579</td>
-<td style="text-align: right;">3 100,00</td>
-<td style="text-align: right;">735,33</td>
-<td style="text-align: right;">11 142,24</td>
-</tr>
-<tr>
-<td>08.07.2022</td>
-<td style="text-align: right;">4,35507</td>
-<td style="text-align: right;">3 075,00</td>
-<td style="text-align: right;">706,07</td>
-<td style="text-align: right;">10 436,16</td>
-</tr>
-<tr>
-<td>02.11.2022</td>
-<td style="text-align: right;">4,54880</td>
-<td style="text-align: right;">3 425,00</td>
-<td style="text-align: right;">752,95</td>
-<td style="text-align: right;">9 683,22</td>
-</tr>
-<tr>
-<td>10.02.2023</td>
-<td style="text-align: right;">4,70426</td>
-<td style="text-align: right;">3 200,00</td>
-<td style="text-align: right;">680,23</td>
-<td style="text-align: right;">9 002,98</td>
-</tr>
-<tr>
-<td>27.04.2023</td>
-<td style="text-align: right;">4,79489</td>
-<td style="text-align: right;">3 175,00</td>
-<td style="text-align: right;">662,16</td>
-<td style="text-align: right;">8 340,82</td>
-</tr>
-<tr>
-<td>03.08.2023</td>
-<td style="text-align: right;">4,88632</td>
-<td style="text-align: right;">3 175,00</td>
-<td style="text-align: right;">649,77</td>
-<td style="text-align: right;">7 691,05</td>
-</tr>
-<tr>
-<td>06.11.2023</td>
-<td style="text-align: right;">4,97757</td>
-<td style="text-align: right;">3 150,00</td>
-<td style="text-align: right;">632,84</td>
-<td style="text-align: right;">7 058,21</td>
-</tr>
-<tr>
-<td>24.01.2024</td>
-<td style="text-align: right;">5,04286</td>
-<td style="text-align: right;">3 425,00</td>
-<td style="text-align: right;">679,18</td>
-<td style="text-align: right;">6 379,03</td>
-</tr>
-<tr>
-<td>09.05.2024</td>
-<td style="text-align: right;">5,19707</td>
-<td style="text-align: right;">3 100,00</td>
-<td style="text-align: right;">596,49</td>
-<td style="text-align: right;">5 782,54</td>
-</tr>
-<tr>
-<td>29.05.2024</td>
-<td style="text-align: right;">5,19707</td>
-<td style="text-align: right;">3 400,00</td>
-<td style="text-align: right;">654,21</td>
-<td style="text-align: right;">5 128,32</td>
-</tr>
-<tr>
-<td>21.10.2024</td>
-<td style="text-align: right;">5,38279</td>
-<td style="text-align: right;">3 425,00</td>
-<td style="text-align: right;">636,29</td>
-<td style="text-align: right;">4 492,04</td>
-</tr>
-<tr>
-<td>07.01.2025</td>
-<td style="text-align: right;">5,47490</td>
-<td style="text-align: right;">3 325,00</td>
-<td style="text-align: right;">607,32</td>
-<td style="text-align: right;">3 884,72</td>
-</tr>
-<tr>
-<td>28.04.2025</td>
-<td style="text-align: right;">5,54568</td>
-<td style="text-align: right;">3 100,00</td>
-<td style="text-align: right;">558,99</td>
-<td style="text-align: right;">3 325,73</td>
-</tr>
-<tr>
-<td>09.07.2025</td>
-<td style="text-align: right;">5,61019</td>
-<td style="text-align: right;">3 375,00</td>
-<td style="text-align: right;">601,58</td>
-<td style="text-align: right;">2 724,14</td>
-</tr>
-<tr>
-<td>23.10.2025</td>
-<td style="text-align: right;">5,65269</td>
-<td style="text-align: right;">3 275,00</td>
-<td style="text-align: right;">579,37</td>
-<td style="text-align: right;">2 144,77</td>
-</tr>
-<tr>
-<td>02.02.2026</td>
-<td style="text-align: right;">5,73744</td>
-<td style="text-align: right;">3 075,00</td>
-<td style="text-align: right;">535,95</td>
-<td style="text-align: right;">1 608,82</td>
-</tr>
-<tr>
-<td>03.04.2026</td>
-<td style="text-align: right;">5,81344</td>
-<td style="text-align: right;">3 075,00</td>
-<td style="text-align: right;">528,95</td>
-<td style="text-align: right;">1 079,87</td>
-</tr>
-<tr>
-<td>28.07.2026</td>
-<td style="text-align: right;">5,83698</td>
-<td style="text-align: right;">3 100,00</td>
-<td style="text-align: right;">531,10</td>
-<td style="text-align: right;">548,78</td>
-</tr>
-<tr>
-<td>15.10.2026</td>
-<td style="text-align: right;">5,82530</td>
-<td style="text-align: right;">3 196,78</td>
-<td style="text-align: right;">548,78</td>
-<td style="text-align: right;">0,00</td>
-</tr>
-<tr>
-<td><strong>Razem</strong></td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;"><strong>64 571,78</strong></td>
-<td style="text-align: right;"><strong>12 715,46</strong></td>
-<td style="text-align: right;"><strong>0,00</strong></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="loan-variant">
-<h5>Stałe 10% · 20 kwartalnych rat</h5>
-<table>
-<thead>
-<tr>
-<th>Data</th>
-<th style="text-align: right;">Saldo przed (zł)</th>
-<th style="text-align: right;">Odsetki (zł)</th>
-<th style="text-align: right;">Rata (zł)</th>
-<th style="text-align: right;">Saldo po (zł)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>15.01.2022</td>
-<td style="text-align: right;">50 000,00</td>
-<td style="text-align: right;">1 250,00</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">48 042,64</td>
-</tr>
-<tr>
-<td>15.04.2022</td>
-<td style="text-align: right;">48 042,64</td>
-<td style="text-align: right;">1 201,07</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">46 036,35</td>
-</tr>
-<tr>
-<td>15.07.2022</td>
-<td style="text-align: right;">46 036,35</td>
-<td style="text-align: right;">1 150,91</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">43 979,90</td>
-</tr>
-<tr>
-<td>15.10.2022</td>
-<td style="text-align: right;">43 979,90</td>
-<td style="text-align: right;">1 099,50</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">41 872,04</td>
-</tr>
-<tr>
-<td>15.01.2023</td>
-<td style="text-align: right;">41 872,04</td>
-<td style="text-align: right;">1 046,80</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">39 711,48</td>
-</tr>
-<tr>
-<td>15.04.2023</td>
-<td style="text-align: right;">39 711,48</td>
-<td style="text-align: right;">992,79</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">37 496,91</td>
-</tr>
-<tr>
-<td>15.07.2023</td>
-<td style="text-align: right;">37 496,91</td>
-<td style="text-align: right;">937,42</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">35 226,97</td>
-</tr>
-<tr>
-<td>15.10.2023</td>
-<td style="text-align: right;">35 226,97</td>
-<td style="text-align: right;">880,67</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">32 900,28</td>
-</tr>
-<tr>
-<td>15.01.2024</td>
-<td style="text-align: right;">32 900,28</td>
-<td style="text-align: right;">822,51</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">30 515,43</td>
-</tr>
-<tr>
-<td>15.04.2024</td>
-<td style="text-align: right;">30 515,43</td>
-<td style="text-align: right;">762,89</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">28 070,96</td>
-</tr>
-<tr>
-<td>15.07.2024</td>
-<td style="text-align: right;">28 070,96</td>
-<td style="text-align: right;">701,77</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">25 565,37</td>
-</tr>
-<tr>
-<td>15.10.2024</td>
-<td style="text-align: right;">25 565,37</td>
-<td style="text-align: right;">639,13</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">22 997,14</td>
-</tr>
-<tr>
-<td>15.01.2025</td>
-<td style="text-align: right;">22 997,14</td>
-<td style="text-align: right;">574,93</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">20 364,71</td>
-</tr>
-<tr>
-<td>15.04.2025</td>
-<td style="text-align: right;">20 364,71</td>
-<td style="text-align: right;">509,12</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">17 666,47</td>
-</tr>
-<tr>
-<td>15.07.2025</td>
-<td style="text-align: right;">17 666,47</td>
-<td style="text-align: right;">441,66</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">14 900,77</td>
-</tr>
-<tr>
-<td>15.10.2025</td>
-<td style="text-align: right;">14 900,77</td>
-<td style="text-align: right;">372,52</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">12 065,93</td>
-</tr>
-<tr>
-<td>15.01.2026</td>
-<td style="text-align: right;">12 065,93</td>
-<td style="text-align: right;">301,65</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">9 160,22</td>
-</tr>
-<tr>
-<td>15.04.2026</td>
-<td style="text-align: right;">9 160,22</td>
-<td style="text-align: right;">229,01</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">6 181,87</td>
-</tr>
-<tr>
-<td>15.07.2026</td>
-<td style="text-align: right;">6 181,87</td>
-<td style="text-align: right;">154,55</td>
-<td style="text-align: right;">3 207,36</td>
-<td style="text-align: right;">3 129,06</td>
-</tr>
-<tr>
-<td>15.10.2026</td>
-<td style="text-align: right;">3 129,06</td>
-<td style="text-align: right;">78,23</td>
-<td style="text-align: right;">3 207,29</td>
-<td style="text-align: right;">0,00</td>
-</tr>
-<tr>
-<td><strong>Razem</strong></td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;"><strong>14 147,13</strong></td>
-<td style="text-align: right;"><strong>64 147,13</strong></td>
-<td style="text-align: right;"><strong>0,00</strong></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>Ostatnią wpłatę w Talencie obliczyliśmy według wartości 1 TLN za październik 2026 r. Kwotę zaokrągliliśmy do grosza i przyjęliśmy jako pełną spłatę. Wartości w Talentach wyświetlamy z dokładnością do dwóch miejsc po przecinku.</p>
-<p>Jeśli strony uznają indeks Talenta za odpowiedni dla swojej umowy, z góry wiedzą, jak zmiany cen i przeciętnych płac wpłyną na kwotę do spłaty w złotych.</p>
-<p>Dwie osoby mogą uzgodnić zasady spłaty pożyczki bez odwoływania się do bankowych wskaźników oprocentowania. W Talencie wzór jest znany od początku, a wynik opiera się na publicznych danych o cenach i płacach w całej gospodarce. Pojedynczy uczestnik ma ograniczony wpływ na te dane, a obie strony mogą samodzielnie sprawdzić, ile Talentów spłaciła każda wpłata. <strong>Stąd siła tej metody: raz ustalona reguła, wspólne dane i wynik, który każdy może odtworzyć.</strong></p>
-</div>
+<p>Gospodarkę można próbować zmieniać, można też mierzyć skutki tych zmian. Bank centralny podnosi lub obniża stopy procentowe, by wpływać na gospodarkę. Talent wychodzi z innego założenia: wykorzystuje informacje o tym, co się w niej już wydarzyło, aby stworzyć wspólną miarę rozliczeń. Jego wartość wynika ze zmian cen i wynagrodzeń, obliczanych według jawnej reguły na podstawie danych statystycznych zbieranych niezależnie od projektu.</p>
+<p>Kiedy zawieramy umowę, której skutki odczujemy dopiero za kilka lat, nie wiemy, czy gospodarka będzie się rozwijać, czy przejdzie przez kryzys. Talent pozwala obu stronom wcześniej uzgodnić, jak podzielą między siebie skutki tych zmian.</p>
+<p><a href="jak-dziala.html">Czytaj dalej</a></p>
 </section>
 
 <section class="section" id="dane">
-<h2>Przelicznik Talenta</h2>
+<h2>Przelicznik Talentu (TLN/PLN)</h2>
 <div class="card calc">
 <div class="calc-in">
 <input id="calcAmt" type="number" min="0" step="any" value="1000" inputmode="decimal" aria-label="Kwota">
@@ -629,69 +280,22 @@ a{color:var(--ac)}
 <option value="TLN">TLN</option>
 </select>
 </div>
-<label class="calc-date">Data przeliczenia <input id="calcDate" type="date" aria-describedby="calcHelp calcNote"></label>
-<p class="contract-meta" id="calcHelp">Wartość TLN pochodzi z miesiąca wybranej daty. Odczyt mógł zostać opublikowany później.</p>
+<fieldset class="month-picker" id="calcDate" aria-describedby="calcHelp calcNote">
+<legend>Miesiąc przeliczenia</legend><div class="contract-date-parts">
+<select aria-label="Rok przeliczenia"><option value="">Rok</option></select>
+<select aria-label="Miesiąc przeliczenia"><option value="">Miesiąc</option></select>
+<button type="button" class="month-today" data-today>Dziś</button></div>
+</fieldset>
+<div class="contract-meta" id="calcHelp"><p>Wybierz rok i miesiąc przeliczenia lub użyj przycisku „Dziś”. Od stycznia 2027 r. wartość Talentu ogłoszona w danym miesiącu obowiązuje przez cały następny miesiąc. Bez nowego ogłoszenia dotychczasowa wartość obowiązuje nadal. Wcześniejsze miesiące pokazują historyczne odczyty.</p></div>
 <div class="calc-out" aria-live="polite"><b id="calcOut">—</b><span class="calc-unit" id="calcUnit"></span></div>
 <div class="calc-note" id="calcNote" role="status"></div>
 </div>
 </section>
-<section class="section" id="waloryzacja" aria-labelledby="contract-heading">
-<h2 id="contract-heading">Kalkulator waloryzacji umowy</h2>
-<p id="contract-help">Wpisz kwotę, uzupełnij daty i kliknij „Oblicz”. Kalkulator korzysta z miesięcznych odczytów Talenta.</p>
-<p id="contract-source" hidden>Obliczenia uruchomisz w <a href="../../index.html#waloryzacja">wygenerowanym kalkulatorze</a>.</p>
-<div class="contract-form card" id="contract-form" role="group" aria-describedby="contract-help contract-series">
-<div class="contract-modes" role="group" aria-label="Rodzaj rozliczenia">
-<button type="button" data-contract-mode="invoice" aria-pressed="true" disabled>Faktura</button>
-<button type="button" data-contract-mode="loan" aria-pressed="false" disabled>Pożyczka</button>
-</div>
-<label class="contract-amount">Kwota początkowa w PLN <input name="amount" type="text" inputmode="decimal" autocomplete="off" required disabled></label>
-<div class="contract-date-fields" id="contract-invoice-dates">
-<fieldset id="contract-issued">
-<legend>Data wystawienia faktury</legend>
-<div class="contract-date-parts">
-<select aria-label="Rok wystawienia faktury" disabled><option value="">Rok</option></select>
-<select aria-label="Miesiąc wystawienia faktury" disabled><option value="">Miesiąc</option></select>
-<select aria-label="Dzień wystawienia faktury" disabled><option value="">Dzień</option></select>
-</div>
-</fieldset>
-<fieldset id="contract-paid">
-<legend>Data płatności faktury</legend>
-<div class="contract-date-parts">
-<select aria-label="Rok płatności faktury" disabled><option value="">Rok</option></select>
-<select aria-label="Miesiąc płatności faktury" disabled><option value="">Miesiąc</option></select>
-<select aria-label="Dzień płatności faktury" disabled><option value="">Dzień</option></select>
-</div>
-</fieldset>
-</div>
-<div class="contract-date-fields" id="contract-loan-dates" hidden>
-<fieldset id="contract-disbursed" aria-describedby="contract-loan-range">
-<legend>Data wypłaty pożyczki</legend>
-<div class="contract-date-parts">
-<select aria-label="Rok wypłaty pożyczki" disabled><option value="">Rok</option></select>
-<select aria-label="Miesiąc wypłaty pożyczki" disabled><option value="">Miesiąc</option></select>
-<select aria-label="Dzień wypłaty pożyczki" disabled><option value="">Dzień</option></select>
-</div>
-<button type="button" class="contract-calculate" id="contract-last-decade" disabled>Ostatnie 10 lat do dziś</button>
-</fieldset>
-<p class="contract-meta" id="contract-loan-range"></p>
-</div>
-<button type="button" class="contract-calculate" id="contract-calculate" disabled>Oblicz</button>
-</div>
-<p class="contract-meta" id="contract-series"><span id="contract-range"></span>Historyczna seria badawcza TLN-PLN, baza 01.1996 = 100. Odczyty miesięczne mogły ukazać się po wybranym dniu. <a href="regula_publikacyjna.html">Źródła i status serii</a>.</p>
-<p id="contract-status" role="status"></p>
-<noscript><p>Włącz JavaScript, aby obliczyć waloryzację.</p></noscript>
-<div id="contract-result" hidden>
-<p>Faktura do zapłaty po waloryzacji Talentem<br><strong class="contract-invoice-amount" id="contract-talent"></strong></p>
-<p class="contract-meta" id="contract-talent-readings"></p>
-</div>
-<div id="contract-loan-result" hidden>
-<p>Dziesięć rocznych terminów spłaty. Kalkulator wylicza raty do dzisiejszej daty na podstawie dostępnych odczytów Talenta, bez odsetek i opłat.</p>
-<table class="contract-result">
-<thead><tr><th scope="col">Rok spłaty</th><th scope="col">Termin</th><th scope="col">1 TLN (zł)</th><th scope="col">Rata (zł)</th></tr></thead>
-<tbody id="contract-loan-rows"></tbody>
-<tfoot id="contract-loan-total" hidden><tr><th scope="row" colspan="3" id="contract-loan-total-label">Łącznie do spłaty</th><td id="contract-loan-amount"></td></tr></tfoot>
-</table>
-</div>
+<section class="section" id="waloryzacja">
+<h2>Kalkulator waloryzacji umowy</h2>
+<p>Porównaj rozliczenie faktury, sprawdź historyczną spłatę pożyczki przy różnych zasadach waloryzacji albo oblicz pozostałe saldo własnej pożyczki na podstawie dokonanych wpłat. Terminy rozliczeń wybierasz w skali miesięcy.</p>
+<p><a href="kalkulator.html#faktura"><strong>Faktura</strong></a> · <a href="kalkulator.html#pozyczki-archiwalne"><strong>Pożyczki archiwalne</strong></a> · <a href="kalkulator.html#rozliczenie-pozyczki"><strong>Pożyczka – rozliczenie spłat</strong></a></p>
+<p><a href="pozyczka_w_talentach.html">Przykładowa spłata pożyczki</a>.</p>
 </section>
 <section class="section" aria-label="Zastosowania, badania i metodologia">
 <div class="read-grid">
@@ -707,7 +311,6 @@ a{color:var(--ac)}
 <h3>Wyniki badań</h3>
 <p>Jak różne sposoby waloryzacji wypadają na danych historycznych? Zobacz wyniki dla konkretnych okresów i założenia użyte w obliczeniach.</p>
 <ul>
-<li><a href="wyscig_kandydatow.html">Archiwalne porównanie metod, w tym AUV</a></li>
 <li><a href="wyniki_kruche_gospodarki.html">Polska w latach 1989–2024 i epizody kryzysowe</a></li>
 <li><a href="wyniki_test_stulecia_usa.html">Badanie porównawcze na danych z USA</a></li>
 <li><a href="wyniki_talent_dwustronny.html">Eksperyment PL–US</a></li>
@@ -728,268 +331,923 @@ a{color:var(--ac)}
 </div>
 </section>
 </main>
-<footer class="foot">Prototyp badawczy. Publikowane wartości mają charakter roboczy.</footer>
 
-<script type="application/json" id="contract-rates">{"1996-01":[100000,100000],"1996-02":[101461,101187],"1996-03":[102922,102378],"1996-04":[105195,103976],"1996-05":[106656,105177],"1996-06":[107792,106223],"1996-07":[107630,106634],"1996-08":[108117,107358],"1996-09":[110227,108883],"1996-10":[111851,110166],"1996-11":[113312,111369],"1996-12":[114773,112574],"1997-01":[118019,115139],"1997-02":[119318,116760],"1997-03":[120292,118229],"1997-04":[121429,119784],"1997-05":[122078,121105],"1997-06":[123864,122995],"1997-07":[123539,123841],"1997-08":[123701,124918],"1997-09":[125487,126808],"1997-10":[126786,128448],"1997-11":[128247,130166],"1997-12":[129545,131796],"1998-01":[133604,134821],"1998-02":[135877,136935],"1998-03":[136688,138306],"1998-04":[137662,139751],"1998-05":[138149,140940],"1998-06":[138636,142120],"1998-07":[138149,142787],"1998-08":[137338,143261],"1998-09":[138474,144729],"1998-10":[139286,146012],"1998-11":[139935,147192],"1998-12":[140422,148269],"1999-01":[142532,150185],"1999-02":[143344,151399],"1999-03":[144805,152938],"1999-04":[145942,154288],"1999-05":[146916,155533],"1999-06":[147240,156414],"1999-07":[146753,156842],"1999-08":[147565,157975],"1999-09":[149675,159816],"1999-10":[151299,161412],"1999-11":[152597,162850],"1999-12":[153896,164303],"2000-01":[156656,166550],"2000-02":[157955,168034],"2000-03":[159416,169621],"2000-04":[160065,170792],"2000-05":[161201,172237],"2000-06":[162338,173700],"2000-07":[163474,175178],"2000-08":[162987,175759],"2000-09":[164610,177451],"2000-10":[165909,178942],"2000-11":[166558,180058],"2000-12":[166883,180972],"2001-01":[168182,182387],"2001-02":[168344,183159],"2001-03":[169156,184256],"2001-04":[170455,185591],"2001-05":[172403,187252],"2001-06":[172240,187737],"2001-07":[171753,188013],"2001-08":[171266,188266],"2001-09":[171753,189031],"2001-10":[172403,189864],"2001-11":[172565,190408],"2001-12":[172890,191019],"2002-01":[174351,192236],"2002-02":[174513,192714],"2002-03":[174838,193260],"2002-04":[175649,194053],"2002-05":[175325,194196],"2002-06":[174675,194134],"2002-07":[173864,193957],"2002-08":[173214,193868],"2002-09":[173701,194412],"2002-10":[174188,194955],"2002-11":[174026,195134],"2002-12":[174188,195493],"2003-01":[174838,196125],"2003-02":[175000,196482],"2003-03":[175487,197021],"2003-04":[175812,197467],"2003-05":[175812,197730],"2003-06":[175649,197900],"2003-07":[175000,197793],"2003-08":[174351,197690],"2003-09":[175162,198421],"2003-10":[176136,199249],"2003-11":[176623,199808],"2003-12":[176948,200282],"2004-01":[177597,200945],"2004-02":[177760,201339],"2004-03":[178247,201923],"2004-04":[179708,203065],"2004-05":[181494,204394],"2004-06":[183117,205637],"2004-07":[182955,205882],"2004-08":[182143,205761],"2004-09":[182630,206372],"2004-10":[183766,207351],"2004-11":[184253,207964],"2004-12":[184416,208395],"2005-01":[184578,208826],"2005-02":[184416,209074],"2005-03":[184578,209506],"2005-04":[185390,210307],"2005-05":[185877,210925],"2005-06":[185552,211082],"2005-07":[185227,211239],"2005-08":[185065,211490],"2005-09":[185877,212298],"2005-10":[186688,213108],"2005-11":[186364,213271],"2005-12":[186039,213434],"2006-01":[186382,213982],"2006-02":[186382,214334],"2006-03":[186194,214580],"2006-04":[187321,215584],"2006-05":[188448,216590],"2006-06":[187885,216625],"2006-07":[188073,217094],"2006-08":[188636,217814],"2006-09":[188824,218352],"2006-10":[188636,218706],"2006-11":[188824,219312],"2006-12":[188636,219734],"2007-01":[189388,220738],"2007-02":[189952,221668],"2007-03":[190891,222854],"2007-04":[191830,224076],"2007-05":[192770,225335],"2007-06":[192770,226081],"2007-07":[192206,226530],"2007-08":[191455,226874],"2007-09":[192958,228561],"2007-10":[194085,230038],"2007-11":[195400,231636],"2007-12":[195964,232801],"2008-01":[197279,234423],"2008-02":[198031,235721],"2008-03":[198782,237031],"2008-04":[199534,238352],"2008-05":[201037,240134],"2008-06":[201413,241254],"2008-07":[201413,242158],"2008-08":[200661,242579],"2008-09":[201225,243765],"2008-10":[201976,245038],"2008-11":[202352,246055],"2008-12":[202164,246700],"2009-01":[203103,248004],"2009-02":[204982,249853],"2009-03":[206485,251445],"2009-04":[207988,253008],"2009-05":[209116,254314],"2009-06":[209492,255133],"2009-07":[209679,255808],"2009-08":[208928,255897],"2009-09":[208928,256433],"2009-10":[209116,257073],"2009-11":[209679,257933],"2009-12":[209679,258436],"2010-01":[210995,259737],"2010-02":[211370,260449],"2010-03":[211934,261266],"2010-04":[212874,262303],"2010-05":[213437,263098],"2010-06":[214001,263882],"2010-07":[213625,264074],"2010-08":[212686,263930],"2010-09":[214001,265197],"2010-10":[215128,266362],"2010-11":[215316,266960],"2010-12":[216255,268038],"2011-01":[218886,270178],"2011-02":[219262,270939],"2011-03":[221328,272758],"2011-04":[222456,274014],"2011-05":[223771,275400],"2011-06":[222831,275412],"2011-07":[222080,275552],"2011-08":[222080,276141],"2011-09":[222268,276831],"2011-10":[223771,278325],"2011-11":[225274,279803],"2011-12":[226213,280916],"2012-01":[227716,282364],"2012-02":[228656,283447],"2012-03":[229783,284631],"2012-04":[231098,285916],"2012-05":[231474,286603],"2012-06":[231850,287275],"2012-07":[230723,286998],"2012-08":[229971,286952],"2012-09":[230159,287493],"2012-10":[231098,288505],"2012-11":[231286,289049],"2012-12":[231474,289594],"2013-01":[231662,290141],"2013-02":[231662,290572],"2013-03":[232038,291240],"2013-04":[232977,292263],"2013-05":[232789,292580],"2013-06":[232789,293017],"2013-07":[233541,293928],"2013-08":[232789,293892],"2013-09":[232977,294450],"2013-10":[233353,295128],"2013-11":[232977,295331],"2013-12":[233165,295891],"2014-01":[233353,296453],"2014-02":[233541,297016],"2014-03":[233729,297580],"2014-04":[233729,298025],"2014-05":[233541,298351],"2014-06":[233541,298797],"2014-07":[233165,299004],"2014-08":[232226,298841],"2014-09":[232226,299277],"2014-10":[232226,299707],"2014-11":[231850,299889],"2014-12":[231098,299821],"2015-01":[230723,299990],"2015-02":[230535,300276],"2015-03":[230910,300923],"2015-04":[231850,301933],"2015-05":[231850,302326],"2015-06":[231850,302713],"2015-07":[231662,302972],"2015-08":[230723,302746],"2015-09":[229971,302649],"2015-10":[230159,303177],"2015-11":[229971,303465],"2015-12":[229595,303636],"2016-01":[228468,303315],"2016-02":[228280,303624],"2016-03":[228468,304191],"2016-04":[229219,305141],"2016-05":[229407,305724],"2016-06":[229783,306440],"2016-07":[229032,306412],"2016-08":[228656,306653],"2016-09":[228656,307164],"2016-10":[229783,308451],"2016-11":[229971,309128],"2016-12":[231662,310835],"2017-01":[232601,312057],"2017-02":[233353,313174],"2017-03":[233165,313680],"2017-04":[233917,314837],"2017-05":[233917,315510],"2017-06":[233541,315948],"2017-07":[233165,316404],"2017-08":[232977,317007],"2017-09":[233917,318398],"2017-10":[235044,319940],"2017-11":[236171,321505],"2017-12":[236735,322709],"2018-01":[237486,324064],"2018-02":[236923,324542],"2018-03":[236735,325298],"2018-04":[237862,326979],"2018-05":[238426,328296],"2018-06":[238614,329378],"2018-07":[238050,329961],"2018-08":[238050,330935],"2018-09":[238614,332304],"2018-10":[239553,333939],"2018-11":[239553,334923],"2018-12":[239553,335909],"2019-01":[238989,336500],"2019-02":[239929,338152],"2019-03":[240680,339675],"2019-04":[243311,342528],"2019-05":[243874,343930],"2019-06":[244626,345469],"2019-07":[244626,346480],"2019-08":[244626,347468],"2019-09":[244626,348433],"2019-10":[245190,349778],"2019-11":[245378,350833],"2019-12":[247256,353076],"2020-01":[249511,355564],"2020-02":[251202,357629],"2020-03":[251766,358870],"2020-04":[251578,359552],"2020-05":[251014,359940],"2020-06":[252517,361786],"2020-07":[251954,362127],"2020-08":[251766,362793],"2020-09":[252329,364057],"2020-10":[252517,365107],"2020-11":[252705,366214],"2020-12":[252893,367379],"2021-01":[256087,370785],"2021-02":[257402,372889],"2021-03":[260033,376007],"2021-04":[262099,378779],"2021-05":[262851,380663],"2021-06":[263039,382200],"2021-07":[264166,384481],"2021-08":[264918,386529],"2021-09":[266796,389442],"2021-10":[269803,393222],"2021-11":[272433,396771],"2021-12":[274875,400228],"2022-01":[280136,405778],"2022-02":[279385,407009],"2022-03":[288591,415504],"2022-04":[294415,421579],"2022-05":[299488,427156],"2022-06":[303998,432376],"2022-07":[305501,435507],"2022-08":[307943,439336],"2022-09":[312828,444934],"2022-10":[318465,451092],"2022-11":[320719,454880],"2022-12":[321095,457363],"2023-01":[329174,465346],"2023-02":[333120,470426],"2023-03":[336877,475405],"2023-04":[339320,479489],"2023-05":[339320,481874],"2023-06":[339320,484280],"2023-07":[338569,486169],"2023-08":[338569,488632],"2023-09":[337253,490177],"2023-10":[338193,493395],"2023-11":[340635,497757],"2023-12":[341011,500655],"2024-01":[342326,504286],"2024-02":[343265,507687],"2024-03":[344017,510993],"2024-04":[347775,516582],"2024-05":[348151,519707],"2024-06":[348526,522876],"2024-07":[353411,529476],"2024-08":[353787,532462],"2024-09":[354163,535206],"2024-10":[355290,538279],"2024-11":[356981,541541],"2024-12":[356981,543279],"2025-01":[360551,547490],"2025-02":[361678,549602],"2025-03":[362430,551182],"2025-04":[363880,554568],"2025-05":[363152,555968],"2025-06":[363515,558209],"2025-07":[364606,561019],"2025-08":[364606,562338],"2025-09":[364606,563661],"2025-10":[364970,565269],"2025-11":[365335,566881],"2025-12":[365335,568215],"2026-01":[367892,571541],"2026-02":[368996,573744],"2026-03":[373055,578248],"2026-04":[375293,581344],"2026-05":[374167,581836],"2026-06":[373044,582329],"2026-07":[373044,583698],"2026-08":[373044,583698],"2026-09":[373044,583698],"2026-10":[371552,582530],"2026-11":[370809,581947]}</script>
-<script id="contract-script">
-if (document.getElementById('contract-rates').textContent.trim().startsWith('{')) {
-// Osobna sekcja strony, działająca również bez wykresu i jego biblioteki.
-(() => {
-  const LOAN_YEARS = 10;
+<footer class="foot"><p>Talent (TLN) · <a href="https://github.com/kurek0010/talent">Kod i dane</a></p></footer>
+<script>// Czysta matematyka kalkulatorów. Kwoty: BigInt groszy; kotwice: 1/1000 pkt
+// indeksu (PLN/TLN = kotwica / 100000). Ułamki TLN: { n, d } z d > 0.
+// Odczyty opisują miesiąc odniesienia, nie datę faktycznej publikacji.
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.TalentCalc = api;
+})(globalThis, function () {
+  'use strict';
+
+  const DAY_MS = 86400000;
+  const MAX_INSTALLMENTS = 1200;
 
   function parseAmount(value) {
-    const parts = value.trim().match(/^(\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.](\d{1,2}))?$/);
+    const parts = String(value).trim().match(/^(\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.](\d{1,2}))?$/);
     if (!parts) throw new Error('Wpisz kwotę w PLN, np. 10 000,00.');
-    const units = BigInt(parts[1].replace(/\D/g, ''));
-    const amount = units * 100n + BigInt((parts[2] || '').padEnd(2, '0'));
-    if (amount === 0n) throw new Error('Kwota początkowa musi być większa od zera.');
+    const amount = BigInt(parts[1].replace(/\D/g, '')) * 100n + BigInt((parts[2] || '').padEnd(2, '0'));
+    requireAmount(amount);
     return amount;
   }
 
-  function isDate(value) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-    const parsed = new Date(value);
-    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
-  }
-
-  // Dokładna arytmetyka w groszach, jeden raz na każdą płatność.
-  function indexedAmount(amount, from, to) {
-    const numerator = amount * BigInt(to);
-    const denominator = BigInt(from);
-    return (2n * numerator + denominator) / (2n * denominator);
-  }
-
-  function validateDates(start, end) {
-    if (!isDate(start) || !isDate(end)) throw new Error('Podaj obie pełne daty.');
-    if (start > end) throw new Error('Data rozliczenia nie może poprzedzać daty początkowej.');
-  }
-
-  function calculate(rates, amount, start, end) {
-    validateDates(start, end);
-
-    const startMonth = start.slice(0, 7);
-    const endMonth = end.slice(0, 7);
-    const from = rates[startMonth];
-    const to = rates[endMonth];
-    if (!from || !to) {
-      const missing = [...new Set([startMonth, endMonth].filter(month => !rates[month]))];
-      throw new Error(`Brak odczytu miesięcznego za ${missing.join(' i ')}.`);
+  function requireAmount(amount, allowZero = false) {
+    if (typeof amount !== 'bigint' || amount < 0n || (!allowZero && amount === 0n)) {
+      throw new Error(allowZero ? 'Kwota nie może być ujemna.' : 'Kwota musi być większa od zera.');
     }
+  }
 
+  function parseRate(value) {
+    const parts = String(value).trim().match(/^(\d+)(?:[,.](\d{1,2}))?$/);
+    if (!parts) throw new Error('Wpisz nominalne oprocentowanie roczne w procentach, np. 10 lub 7,25.');
+    return BigInt(parts[1]) * 100n + BigInt((parts[2] || '').padEnd(2, '0'));
+  }
+
+  function monthIndex(month) {
+    if (typeof month !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || month.startsWith('0000-')) {
+      throw new Error('Wybierz prawidłowy rok i miesiąc.');
+    }
+    const [year, part] = month.split('-').map(Number);
+    return year * 12 + part - 1;
+  }
+
+  function monthFromIndex(index) {
+    if (!Number.isSafeInteger(index) || index < 12 || index >= 120000) {
+      throw new Error('Miesiąc poza obsługiwanym zakresem.');
+    }
+    return String(Math.floor(index / 12)).padStart(4, '0') + '-' + String(index % 12 + 1).padStart(2, '0');
+  }
+
+  function addMonths(month, count) {
+    if (!Number.isSafeInteger(count)) throw new Error('Nieprawidłowa liczba miesięcy.');
+    return monthFromIndex(monthIndex(month) + count);
+  }
+
+  function monthDistance(start, end) {
+    const count = monthIndex(end) - monthIndex(start);
+    if (count < 0) throw new Error('Miesiąc rozliczenia nie może poprzedzać miesiąca początkowego.');
+    return count;
+  }
+
+  function todayWarsaw(date = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).formatToParts(date);
+    const iso = ['year', 'month', 'day'].map(type => parts.find(part => part.type === type).value).join('-');
+    return { date: iso, month: iso.slice(0, 7) };
+  }
+
+  function cutoffMonth(asOf) {
+    const month = asOf === undefined ? todayWarsaw().month : asOf;
+    monthIndex(month);
+    return month;
+  }
+
+  function validPair(pair) {
+    return Array.isArray(pair) && Number.isSafeInteger(pair[0]) && pair[0] > 0 &&
+      Number.isSafeInteger(pair[1]) && pair[1] > 0;
+  }
+
+  // Od I 2027 odróżniamy miesiąc obserwacji od miesiąca obowiązywania.
+  // W zamrożonym rejestrze nie ma jeszcze przyszłych miesięcy; informacje
+  // o zapowiedzi wynikają osobno z jawnej historii faktycznych publikacji.
+  const EFFECTIVE_BOOK = Symbol('talent-effective-book');
+
+  function validISODate(date) {
+    if (typeof date !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(date) || date.startsWith('0000-')) return false;
+    const parsed = new Date(date + 'T00:00:00Z');
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
+  }
+
+  function publication(value) {
+    if (!value || !validPair([value.price, value.anchor]) || !validISODate(value.publishedOn)) {
+      throw new Error('Nieprawidłowy wpis rejestru publikacji TLN.');
+    }
+    monthIndex(value.observationMonth);
+    return Object.freeze({
+      anchor: value.anchor, price: value.price, observationMonth: value.observationMonth, publishedOn: value.publishedOn,
+    });
+  }
+
+  // Adapter zwraca dotychczasową mapę kluczy YYYY-MM, lecz obcina
+  // odczyty badawcze od granicy nowej reguły. Obiekty wejściowe nie
+  // są modyfikowane. Wszystkie kalkulatory korzystają z jednego resolvera.
+  function withEffectiveRates(historicRates, effectiveData) {
+    if (!effectiveData || !Array.isArray(effectiveData.publications) || !effectiveData.values ||
+        typeof effectiveData.values !== 'object' || Array.isArray(effectiveData.values)) {
+      throw new Error('Brak prawidłowego rejestru wartości obowiązujących TLN.');
+    }
+    const firstMonth = effectiveData.firstMonth;
+    monthIndex(firstMonth);
+    const publications = effectiveData.publications.map(publication).sort((a, b) =>
+      a.publishedOn.localeCompare(b.publishedOn) || a.observationMonth.localeCompare(b.observationMonth));
+    // Dwa różne odczyty z identycznym znacznikiem publikacji nie mają
+    // deterministycznego tie-breaku i powinny zostać wyjaśnione u źródła.
+    for (let i = 1; i < publications.length; i++) {
+      const prev = publications[i - 1], next = publications[i];
+      if (prev.publishedOn === next.publishedOn && prev.observationMonth === next.observationMonth &&
+          (prev.anchor !== next.anchor || prev.price !== next.price)) {
+        throw new Error('Sprzeczne publikacje dla tego samego odczytu TLN.');
+      }
+    }
+    const values = Object.create(null);
+    for (const [month, entry] of Object.entries(effectiveData.values)) {
+      monthIndex(month);
+      const frozen = publication(entry);
+      if (month < firstMonth || frozen.publishedOn >= month + '-01') {
+        throw new Error('Nieprawidłowa data zamrożonej wartości TLN.');
+      }
+      values[month] = frozen;
+    }
+    const book = Object.fromEntries(Object.entries(historicRates)
+      .filter(([month, pair]) => month < firstMonth && validPair(pair))
+      .map(([month, pair]) => [month, Object.freeze([pair[0], pair[1]])]));
+    Object.defineProperty(book, EFFECTIVE_BOOK, {
+      value: Object.freeze({ firstMonth, publications: Object.freeze(publications), values: Object.freeze(values) }),
+    });
+    return Object.freeze(book);
+  }
+
+  function effectivePublication(book, month, { frozen = true, asOfDate } = {}) {
+    const boundary = month + '-01';
+    if (frozen && book.values[month]) return book.values[month];
+    // Najnowsza faktyczna publikacja SPRZED początku miesiąca. Przy
+    // tym samym dniu publikacji wygrywa nowszy miesiąc obserwacji.
+    for (let i = book.publications.length - 1; i >= 0; i--) {
+      const item = book.publications[i];
+      if (item.publishedOn < boundary && (asOfDate === undefined || item.publishedOn <= asOfDate)) return item;
+    }
+    return null;
+  }
+
+  function emptyQuote(month, book) {
+    const empty = { requestedMonth: month, month: null, anchor: null, price: null };
+    return book ? { ...empty, basis: month < book.firstMonth ? 'historical' : 'effective',
+      observationMonth: null, publishedOn: null } : empty;
+  }
+
+  function effectiveQuote(month, item, status, book) {
+    return item
+      ? { requestedMonth: month, month, ...item, basis: 'effective', status }
+      : { ...emptyQuote(month, book), status: 'missing' };
+  }
+
+  function historicalQuote(quote, book) {
+    if (!book) return quote;
+    const published = book.publications.find(item => item.observationMonth === quote.month &&
+      item.anchor === quote.anchor && item.price === quote.price);
+    return { ...quote, basis: 'historical', observationMonth: quote.month, publishedOn: published?.publishedOn ?? null };
+  }
+
+  function latestMonth(rates, through) {
+    const book = rates[EFFECTIVE_BOOK];
+    const cutoff = book && through === undefined ? todayWarsaw().month : through;
+    if (cutoff !== undefined) monthIndex(cutoff);
+    if (book && cutoff >= book.firstMonth && effectivePublication(book, cutoff)) return cutoff;
+    const historic = Object.keys(rates).filter(month => /^\d{4}-(0[1-9]|1[0-2])$/.test(month) &&
+      !month.startsWith('0000-') && (cutoff === undefined || month <= cutoff) && validPair(rates[month]));
+    const frozen = book ? Object.keys(book.values).filter(month => month <= cutoff) : [];
+    return [...historic, ...frozen].sort().at(-1) || null;
+  }
+
+  // Historyczna symulacja nie staje się ostatecznym rozliczeniem tylko
+  // dlatego, że znamy dzisiaj odczyt. Po zmianie reguły każdy miesiąc
+  // ma znany od początku kurs; jeśli nie ma żadnej publikacji uprawnionej
+  // do użycia, nie wstawiamy starszej surowej kotwicy jako zastępczej.
+  function reading(rates, month, { asOf, preview = false } = {}) {
+    monthIndex(month);
+    const cutoff = cutoffMonth(asOf);
+    const book = rates[EFFECTIVE_BOOK];
+    const empty = emptyQuote(month, book);
+    if (month > cutoff) return { ...empty, status: 'future' };
+    if (book && month >= book.firstMonth) {
+      return effectiveQuote(month, effectivePublication(book, month), 'known', book);
+    }
+    if (validPair(rates[month])) {
+      return historicalQuote({ requestedMonth: month, month, price: rates[month][0], anchor: rates[month][1], status: 'known' }, book);
+    }
+    const previous = preview ? latestMonth(rates, month) : null;
+    return previous
+      ? historicalQuote({ requestedMonth: month, month: previous, price: rates[previous][0],
+        anchor: rates[previous][1], status: 'preview' }, book)
+      : { ...empty, status: 'missing' };
+  }
+
+  // Zapowiedziany następny miesiąc można wyświetlić jeszcze przed jego
+  // początkiem, ale nigdy zaksięgować w reading/ledger/invoice. Do dnia
+  // dzisiejszego włącznie; kolejna publikacja przed granicą zmieni zapowiedź.
+  function announcedRate(rates, month, { asOfDate = todayWarsaw().date } = {}) {
+    monthIndex(month);
+    if (!validISODate(asOfDate)) throw new Error('Nieprawidłowa data zapowiedzi TLN.');
+    const asOf = asOfDate.slice(0, 7);
+    if (month <= asOf) return reading(rates, month, { asOf });
+    const book = rates[EFFECTIVE_BOOK];
+    if (!book || month < book.firstMonth || month !== addMonths(asOf, 1)) {
+      return { ...emptyQuote(month, book), status: 'future' };
+    }
+    return effectiveQuote(month, effectivePublication(book, month, { frozen: false, asOfDate }), 'announced', book);
+  }
+
+  function roundRatio(n, d) {
+    if (d <= 0n) throw new Error('Nieprawidłowy mianownik.');
+    if (n < 0n) return -roundRatio(-n, d);
+    return (2n * n + d) / (2n * d);
+  }
+
+  function gcd(a, b) {
+    a = a < 0n ? -a : a;
+    b = b < 0n ? -b : b;
+    while (b) [a, b] = [b, a % b];
+    return a;
+  }
+
+  function ratio(n, d = 1n) {
+    if (!d) throw new Error('Dzielenie przez zero.');
+    if (d < 0n) [n, d] = [-n, -d];
+    const factor = gcd(n, d);
+    return { n: n / factor, d: d / factor };
+  }
+
+  const subtract = (a, b) => ratio(a.n * b.d - b.n * a.d, a.d * b.d);
+  const tlnFor = (cents, anchor) => ratio(cents * 1000n, BigInt(anchor));
+  const centsFor = (tln, anchor) => roundRatio(tln.n * BigInt(anchor), tln.d * 1000n);
+  const settlementCents = (tln, anchor) => {
+    const cents = centsFor(tln, anchor);
+    return cents === 0n && tln.n > 0n ? 1n : cents;
+  };
+
+  function formatTLN(value, precision = 2) {
+    if (value == null) return '—';
+    if (!Number.isInteger(precision) || precision < 0 || precision > 12) throw new Error('Nieprawidłowa precyzja.');
+    const scale = 10n ** BigInt(precision);
+    const rounded = roundRatio(value.n * scale, value.d);
+    const negative = rounded < 0n;
+    const abs = negative ? -rounded : rounded;
+    const intPart = (abs / scale).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    return (negative ? '−' : '') + intPart + (precision ? ',' + (abs % scale).toString().padStart(precision, '0') : '');
+  }
+
+  function indexedAmount(amount, from, to) {
+    return roundRatio(amount * BigInt(to), BigInt(from));
+  }
+
+  function calculateInvoice(rates, amount, start, end, { asOf, preview = false } = {}) {
+    requireAmount(amount);
+    monthDistance(start, end);
+    const from = reading(rates, start, { asOf, preview });
+    const to = reading(rates, end, { asOf, preview });
+    const status = from.status === 'future' || to.status === 'future' ? 'future'
+      : !from.anchor || !to.anchor ? 'missing'
+      : from.status === 'preview' || to.status === 'preview' ? 'preview' : 'known';
     return {
       nominal: amount,
-      cpi: indexedAmount(amount, from[0], to[0]),
-      talent: indexedAmount(amount, from[1], to[1]),
-      from,
-      to,
-      startMonth,
-      endMonth,
+      cpi: from.price && to.price ? indexedAmount(amount, from.price, to.price) : null,
+      talent: from.anchor && to.anchor ? indexedAmount(amount, from.anchor, to.anchor) : null,
+      from, to, startMonth: start, endMonth: end, status,
     };
   }
 
-  function daysInMonth(year, month) {
-    return new Date(Date.UTC(year, month, 0)).getUTCDate();
+  // Konwencja benchmarku obligacji: ACT/365 pomiędzy OSTATNIMI dniami
+  // wybranych miesięcy; nie dotyczy kotwicy TLN ani CPI.
+  function monthEndMillis(month) {
+    const index = monthIndex(month);
+    const date = new Date(0);
+    date.setUTCFullYear(Math.floor(index / 12), index % 12 + 1, 0);
+    return date.getTime();
   }
 
-  function anniversary(date, offset) {
-    const [yearText, month, day] = date.split('-');
-    const year = Number(yearText) + offset;
-    const lastDay = daysInMonth(year, Number(month));
-    return `${year}-${month}-${String(Math.min(Number(day), lastDay)).padStart(2, '0')}`;
+  function bondValue(market, amount, start, end) {
+    requireAmount(amount);
+    monthDistance(start, end);
+    let cursor = monthEndMillis(start);
+    const finish = monthEndMillis(end);
+    const days = (finish - cursor) / DAY_MS;
+    let weightedRate = 0n;
+    while (cursor < finish) {
+      const current = new Date(cursor);
+      const month = String(current.getUTCFullYear()).padStart(4, '0') + '-' +
+        String(current.getUTCMonth() + 1).padStart(2, '0');
+      if (!Number.isSafeInteger(market[month])) return { missing: month };
+      current.setUTCDate(1);
+      current.setUTCMonth(current.getUTCMonth() + 1);
+      const next = Math.min(finish, current.getTime());
+      weightedRate += (BigInt(market[month]) + 100n) * BigInt((next - cursor) / DAY_MS);
+      cursor = next;
+    }
+    const interest = roundRatio(amount * weightedRate, 365n * 10000n);
+    return { days, interest, total: amount + interest, annualRate: days ? Number(weightedRate) / days / 100 : null };
   }
 
-  function annualLoanScheduleThrough(rates, amount, start, through) {
-    validateDates(start, through);
-    const opening = rates[start.slice(0, 7)];
-    const count = BigInt(LOAN_YEARS);
-    const principal = amount / count;
-    const remainder = Number(amount % count);
-    return Array.from({length: LOAN_YEARS}, (_, i) => {
-      const date = anniversary(start, i + 1);
-      const nominal = principal + (i < remainder ? 1n : 0n);
-      if (date > through) return {date, nominal, status: 'future'};
-      const closing = rates[date.slice(0, 7)];
-      if (!opening || !closing) return {date, nominal, status: 'missing'};
-      return {date, nominal, status: 'known', talent: indexedAmount(nominal, opening[1], closing[1]), anchor: closing[1]};
+  function scheduleMonths(start, end, count) {
+    const months = monthDistance(start, end);
+    if (!Number.isSafeInteger(count) || count < 1 || count > months || count > MAX_INSTALLMENTS) {
+      throw new Error('Liczba rat musi wynosić od 1 do liczby miesięcy spłaty (maks. ' + MAX_INSTALLMENTS + ').');
+    }
+    return Array.from({ length: count }, (_, i) => addMonths(start, Math.ceil((i + 1) * months / count)));
+  }
+
+  // Równa nominalna rata przy oprocentowaniu okresowym q * odstęp_miesięcy/12.
+  // q podany w bps (10% = 1000). Odsetki od salda; ostatnia rata wyrównuje grosze.
+  function fixedLoanSchedule(amount, annualRate, start, months) {
+    requireAmount(amount);
+    if (typeof annualRate !== 'bigint' || annualRate < 0n) throw new Error('Nieprawidłowe oprocentowanie.');
+    if (!Array.isArray(months) || months.length < 1 || months.length > MAX_INSTALLMENTS) throw new Error('Brak harmonogramu rat.');
+    let last = start;
+    const gaps = months.map(month => {
+      const delta = monthDistance(last, month);
+      if (!delta) throw new Error('Terminy rat muszą być ściśle rosnące.');
+      last = month;
+      return BigInt(delta);
+    });
+
+    const denominator = 120000n;
+    let growth = 1n;
+    let weight = 0n;
+    let scale = 1n;
+    for (const gap of gaps) {
+      const factor = denominator + annualRate * gap;
+      growth *= factor;
+      scale *= denominator;
+      weight = weight * factor + scale;
+    }
+    const equalPayment = roundRatio(amount * growth, weight);
+    let balance = amount;
+    return months.map((month, i) => {
+      const interest = roundRatio(balance * annualRate * gaps[i], denominator);
+      const due = balance + interest;
+      const installment = i === months.length - 1 || equalPayment > due ? due : equalPayment;
+      balance = due - installment;
+      return { month, interest, installment, balance };
     });
   }
 
+  // Rozwiąż P=Σ p_i/(1+r)^(d_i/12) w skali log(1+r).
+  // Nie konwertujemy olbrzymich wartości BigInt na Number przed logarytmem.
+  function logBigInt(value) {
+    const s = value.toString();
+    const prefix = s.slice(0, 15);
+    return Math.log(Number(prefix)) + (s.length - prefix.length) * Math.LN10;
+  }
+
+  function effectiveAnnualRate(amount, start, flows) {
+    requireAmount(amount);
+    monthIndex(start);
+    if (!Array.isArray(flows) || !flows.length) return null;
+    const positive = [];
+    let sum = 0n;
+    const logPrincipal = logBigInt(amount);
+    for (const row of flows) {
+      const delta = monthDistance(start, row.month);
+      if (!delta || typeof row.installment !== 'bigint' || row.installment < 0n) return null;
+      sum += row.installment;
+      if (row.installment) positive.push({ fraction: logBigInt(row.installment) - logPrincipal, t: delta / 12 });
+    }
+    if (!positive.length) return null;
+    if (sum === amount) return 0;
+    const present = x => {
+      const terms = positive.map(row => row.fraction - x * row.t);
+      const max = Math.max(...terms);
+      return max + Math.log(terms.reduce((total, term) => total + Math.exp(term - max), 0));
+    };
+    let lo = -1;
+    let hi = 1;
+    while (present(lo) < 0 && lo > -2048) lo *= 2;
+    while (present(hi) > 0 && hi < 2048) hi *= 2;
+    if (present(lo) < 0 || present(hi) > 0) return null;
+    for (let i = 0; i < 100; i++) {
+      const mid = (lo + hi) / 2;
+      if (present(mid) > 0) lo = mid;
+      else hi = mid;
+    }
+    const rate = Math.expm1((lo + hi) / 2);
+    return Number.isFinite(rate) && rate > -1 ? rate : null;
+  }
+
+  function applyPayment(balance, amount, anchor) {
+    requireAmount(amount, true);
+    const beforePLN = centsFor(balance, anchor);
+    const fullRepaymentPLN = settlementCents(balance, anchor);
+    const paymentTLN = tlnFor(amount, anchor);
+    let appliedTLN = paymentTLN;
+    let afterTLN = subtract(balance, paymentTLN);
+    let overpaidPLN = 0n;
+    // Jeśli groszowa kwota pełnej spłaty pokryta, wyrównaj resztę
+    // mniejszą niż pół grosza; nie utrzymujemy fantomowego długu ułamka grosza.
+    if (amount > 0n && amount >= fullRepaymentPLN) {
+      overpaidPLN = amount - fullRepaymentPLN;
+      appliedTLN = balance;
+      afterTLN = ratio(0n);
+    }
+    return {
+      beforePLN, fullRepaymentPLN, paymentTLN, appliedTLN, afterTLN,
+      afterPLN: centsFor(afterTLN, anchor), overpaidPLN,
+    };
+  }
+
+  function archivalLoan(rates, amount, start, end, count, annualRate, { asOf } = {}) {
+    requireAmount(amount);
+    const months = scheduleMonths(start, end, count);
+    const opening = reading(rates, start, { asOf });
+    const share = opening.anchor ? ratio(amount * 1000n, BigInt(opening.anchor) * BigInt(count)) : null;
+    let running = opening.anchor ? tlnFor(amount, opening.anchor) : null;
+    const rows = months.map((month, i) => {
+      const quote = reading(rates, month, { asOf });
+      const base = { month, anchor: quote.anchor, reading: quote, installment: null, plannedTLN: share };
+      if (quote.status !== 'known') {
+        running = null;
+        return { ...base, status: quote.status };
+      }
+      if (!share || (i === count - 1 && !running)) {
+        return { ...base, status: 'blocked' };
+      }
+
+      // Dla wcześniejszych rat z nieznanym saldem nadal znamy ich
+      // planowaną równą część TLN. Ostatecznej raty nie wyznaczamy z luką.
+      let installment = centsFor(share, quote.anchor);
+      if (running) {
+        const due = settlementCents(running, quote.anchor);
+        installment = i === count - 1 || installment > due ? due : installment;
+        if (i !== count - 1) running = applyPayment(running, installment, quote.anchor).afterTLN;
+        else running = ratio(0n);
+      }
+      return { ...base, installment, status: 'known' };
+    });
+
+    const fixedRows = fixedLoanSchedule(amount, annualRate, start, months);
+    let talentKnownTotal = 0n;
+    let comparableFixedTotal = 0n;
+    let knownCount = 0;
+    for (const [i, row] of rows.entries()) {
+      if (row.status !== 'known') continue;
+      talentKnownTotal += row.installment;
+      comparableFixedTotal += fixedRows[i].installment;
+      knownCount++;
+    }
+    const complete = knownCount === count;
+    const fixedTotal = fixedRows.reduce((total, row) => total + row.installment, 0n);
+    return {
+      months, opening, rows, fixedRows, complete, knownCount, talentKnownTotal, comparableFixedTotal,
+      talentTotal: complete ? talentKnownTotal : null,
+      fixedTotal,
+      difference: complete ? talentKnownTotal - fixedTotal : null,
+      talentIRR: complete ? effectiveAnnualRate(amount, start, rows) : null,
+      fixedIRR: effectiveAnnualRate(amount, start, fixedRows),
+    };
+  }
+
+  function validatePayments(amount, start, payments, valuationMonth, asOf) {
+    requireAmount(amount);
+    monthDistance(start, valuationMonth);
+    const cutoff = cutoffMonth(asOf);
+    if (start > cutoff) throw new Error('Miesiąc wypłaty pożyczki nie może być przyszły.');
+    if (!Array.isArray(payments)) throw new Error('Nieprawidłowy rejestr wpłat.');
+    return payments.map((payment, inputIndex) => {
+      requireAmount(payment.amount);
+      monthDistance(start, payment.month);
+      monthDistance(payment.month, valuationMonth);
+      if (payment.month > cutoff) throw new Error('Nie można zapisać przyszłej wpłaty.');
+      return { month: payment.month, amount: payment.amount, inputIndex };
+    }).sort((a, b) => a.month.localeCompare(b.month) || a.inputIndex - b.inputIndex);
+  }
+
+  function computeLedger(rates, amount, start, payments, valuationMonth, { asOf, preview }) {
+    const substitutions = [];
+    function getReading(month) {
+      const quote = reading(rates, month, { asOf, preview });
+      if (quote.status === 'preview' && !substitutions.some(item => item.requestedMonth === month)) substitutions.push(quote);
+      return quote;
+    }
+    const opening = getReading(start);
+    const initialTLN = opening.anchor ? tlnFor(amount, opening.anchor) : null;
+    let balance = initialTLN;
+    let knownBalanceTLN = opening.status === 'known' ? balance : null;
+    let knownBalanceMonth = knownBalanceTLN ? start : null;
+    let knownBalancePLN = knownBalanceTLN ? amount : null;
+    let knownPaymentsCount = 0;
+    let paymentsTotal = 0n;
+    let pendingCount = 0;
+    let approximate = opening.status === 'preview';
+    const rows = payments.map(payment => {
+      paymentsTotal += payment.amount;
+      const quote = getReading(payment.month);
+      const base = { ...payment, anchor: quote.anchor, reading: quote, paymentTLN: null,
+        appliedTLN: null, balanceTLN: null, balancePLN: null, overpaidPLN: null, beforePLN: null };
+      if (!quote.anchor) {
+        pendingCount++;
+        balance = null;
+        return { ...base, status: quote.status };
+      }
+      if (!balance) {
+        pendingCount++;
+        return { ...base, paymentTLN: tlnFor(payment.amount, quote.anchor), status: 'blocked' };
+      }
+      approximate ||= quote.status === 'preview';
+      const applied = applyPayment(balance, payment.amount, quote.anchor);
+      balance = applied.afterTLN;
+      if (!approximate) {
+        knownBalanceTLN = balance;
+        knownBalanceMonth = payment.month;
+        knownBalancePLN = applied.afterPLN;
+        knownPaymentsCount++;
+      }
+      return {
+        ...base, status: approximate ? 'preview' : 'known', paymentTLN: applied.paymentTLN,
+        appliedTLN: applied.appliedTLN, beforePLN: applied.beforePLN,
+        balanceTLN: balance, balancePLN: applied.afterPLN, overpaidPLN: applied.overpaidPLN,
+      };
+    });
+    const valuationReading = getReading(valuationMonth);
+    const balancePLN = balance && valuationReading.anchor ? centsFor(balance, valuationReading.anchor) : null;
+    const complete = Boolean(initialTLN && pendingCount === 0 && balancePLN !== null);
+    return {
+      opening, initialTLN, rows, knownBalanceTLN, knownBalanceMonth, knownBalancePLN,
+      knownPaymentsCount, paymentsTotal, pendingCount, balanceTLN: balance, balancePLN,
+      valuationReading, complete, approximate: substitutions.length > 0, substitutions,
+    };
+  }
+
+  // Strict zawsze używa kotwicy ZA miesiąc. Oczekująca wpłata blokuje
+  // dalsze saldo. Preview opcjonalnie daje osobny, niewiążący scenariusz.
+  function ledger(rates, amount, start, payments, valuationMonth, { asOf, preview = false } = {}) {
+    const ordered = validatePayments(amount, start, payments, valuationMonth, asOf);
+    const strict = computeLedger(rates, amount, start, ordered, valuationMonth, { asOf, preview: false });
+    let estimate = null;
+    if (preview && !strict.complete && strict.valuationReading.status !== 'future') {
+      const candidate = computeLedger(rates, amount, start, ordered, valuationMonth, { asOf, preview: true });
+      if (candidate.approximate) estimate = candidate;
+    }
+    return { ...strict, preview: estimate };
+  }
+
+  // Pola przed/po są poglądowe, gdy status=preview. Nie modyfikuje payments.
+  function previewPayment(rates, amount, start, payments, next, { asOf, preview = true } = {}) {
+    requireAmount(next.amount, true);
+    const knownLedger = ledger(rates, amount, start, payments, next.month, { asOf, preview });
+    const estimateLedger = knownLedger.preview;
+    const selected = knownLedger.complete ? knownLedger : estimateLedger && estimateLedger.complete ? estimateLedger : null;
+    const empty = {
+      beforeTLN: null, beforePLN: null, fullRepaymentPLN: null, paymentTLN: null, appliedTLN: null, afterTLN: null,
+      afterPLN: null, overpaidPLN: null, paymentsTotal: knownLedger.paymentsTotal,
+      reading: knownLedger.valuationReading, knownLedger, estimate: null,
+    };
+    if (!selected) return { ...empty, status: knownLedger.valuationReading.status === 'future' ? 'future' : 'missing' };
+    const quote = selected.valuationReading;
+    const applied = applyPayment(selected.balanceTLN, next.amount, quote.anchor);
+    const result = {
+      ...applied, beforeTLN: selected.balanceTLN, reading: quote, paymentsTotal: knownLedger.paymentsTotal,
+      substitutions: selected.substitutions,
+    };
+    return {
+      ...result, status: selected.approximate ? 'preview' : 'known', knownLedger,
+      estimate: selected.approximate ? result : null,
+    };
+  }
+
+  return {
+    parseAmount, parseRate, monthIndex, monthFromIndex, addMonths, monthDistance, todayWarsaw,
+    withEffectiveRates, latestMonth, reading, announcedRate, formatTLN, roundRatio, calculateInvoice, bondValue, scheduleMonths,
+    fixedLoanSchedule, effectiveAnnualRate, archivalLoan, ledger, previewPayment, MAX_INSTALLMENTS,
+  };
+});</script>
+<script>// Adapter DOM; wspólny wybór miesiąca działa również na stronie głównej.
+(() => {
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {parseAmount, calculate, annualLoanScheduleThrough};
+    module.exports = require('./kalkulator_core.js');
     return;
   }
-
-  const calculator = document.getElementById('contract-form');
-  const rates = JSON.parse(document.getElementById('contract-rates').textContent);
-  const amountField = calculator.querySelector('[name="amount"]');
-  const calculateButton = document.getElementById('contract-calculate');
-  const lastDecadeButton = document.getElementById('contract-last-decade');
-  const modeButtons = calculator.querySelectorAll('[data-contract-mode]');
-  const status = document.getElementById('contract-status');
-  const invoiceDates = document.getElementById('contract-invoice-dates');
-  const loanDates = document.getElementById('contract-loan-dates');
-  const invoiceResult = document.getElementById('contract-result');
-  const loanResult = document.getElementById('contract-loan-result');
-  const loanTotal = document.getElementById('contract-loan-total');
-  let mode = 'invoice';
-  const currency = new Intl.NumberFormat('pl-PL', {
-    style: 'currency', currency: 'PLN', useGrouping: 'always',
-  });
-  const index = new Intl.NumberFormat('pl-PL', {minimumFractionDigits: 3, maximumFractionDigits: 3});
-  const plnRate = new Intl.NumberFormat('pl-PL', {minimumFractionDigits: 2, maximumFractionDigits: 5});
-  const dateFormat = new Intl.DateTimeFormat('pl-PL', {dateStyle: 'short', timeZone: 'UTC'});
-  const monthFormat = new Intl.DateTimeFormat('pl-PL', {month: 'long', timeZone: 'UTC'});
-  const todayParts = new Intl.DateTimeFormat('en', {
-    timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit',
-  }).formatToParts(new Date());
-  const today = ['year', 'month', 'day'].map(type => todayParts.find(part => part.type === type).value).join('-');
-
-  const months = Object.keys(rates).sort();
-  const [firstYear, firstMonth] = months[0].split('-').map(Number);
-  const [todayYear, todayMonth] = today.split('-').map(Number);
-  const loanMonths = Array.from({length: (todayYear - firstYear) * 12 + todayMonth - firstMonth + 1}, (_, i) =>
-    new Date(Date.UTC(firstYear, firstMonth - 1 + i, 1)).toISOString().slice(0, 7));
-  document.getElementById('contract-range').textContent =
-    `Dostępne odczyty od ${months[0]} do ${months.at(-1)}. `;
-  document.getElementById('contract-loan-range').textContent =
-    `Stan na ${dateFormat.format(new Date(today))}. Ostatni dostępny odczyt Talenta jest za ${months.at(-1)}.`;
-
-  function setOptions(select, placeholder, values, label = value => value) {
-    const previous = select.value;
-    select.replaceChildren(new Option(placeholder, ''), ...values.map(value => new Option(label(value), value)));
-    select.value = values.includes(previous) ? previous : '';
-    select.disabled = values.length === 0;
-  }
-
-  function datePicker(id, periods, lastDay = '') {
-    const [year, month, day] = document.getElementById(id).querySelectorAll('select');
-    const years = [...new Set(periods.map(period => period.slice(0, 4)))].reverse();
-    setOptions(year, 'Rok', years);
-
-    function updateDays() {
-      let count = year.value && month.value ? daysInMonth(Number(year.value), Number(month.value)) : 0;
-      if (`${year.value}-${month.value}` === lastDay.slice(0, 7)) count = Number(lastDay.slice(8));
-      const days = Array.from({length: count}, (_, i) => String(i + 1).padStart(2, '0'));
-      setOptions(day, 'Dzień', days);
+  const C = window.TalentCalc;
+  if (!C) return;
+  const $ = id => document.getElementById(id);
+  const monthNames = new Intl.DateTimeFormat('pl-PL', {month:'long', timeZone:'UTC'});
+  const monthLabel = m => m ? `${monthNames.format(new Date(Date.UTC(2000, Number(m.slice(5))-1)))} ${m.slice(0,4)}` : '—';
+  const dateLabel = d => d.split('-').reverse().join('.');
+  function monthPicker(id, first, initial, changed=()=>{}) {
+    const fieldset=$(id), [year, month]=fieldset.querySelectorAll('select');
+    const todayButton=fieldset.querySelector('[data-today]');
+    function options(el, title, values, label=v=>v) {
+      el.replaceChildren(new Option(title,''),...values.map(v=>new Option(label(v),v)));
+      el.disabled=values.length===0;
     }
-
-    function updateMonths() {
-      const available = periods.filter(period => period.slice(0, 4) === year.value).map(period => period.slice(5));
-      setOptions(month, 'Miesiąc', available, value => monthFormat.format(new Date(Date.UTC(2000, Number(value) - 1))));
-      updateDays();
+    function years(selectedYear) {
+      const now=C.todayWarsaw().month;
+      const list=Array.from({length:Math.max(0,Number(now.slice(0,4))-Number(first.slice(0,4))+1)},(_,i)=>String(Number(now.slice(0,4))-i));
+      options(year,'Rok',list);
+      if(list.includes(selectedYear)) year.value=selectedYear;
     }
-
-    updateMonths();
-    year.addEventListener('change', () => { updateMonths(); resetResult(); });
-    month.addEventListener('change', () => { updateDays(); resetResult(); });
-    day.addEventListener('change', resetResult);
-    return {
-      read: () => year.value && month.value && day.value ? `${year.value}-${month.value}-${day.value}` : '',
-      set(date) {
-        const [yearValue, monthValue, dayValue] = date.split('-');
-        year.value = yearValue;
-        updateMonths();
-        month.value = monthValue;
-        updateDays();
-        day.value = dayValue;
-        resetResult();
-      },
+    function selectMonths(selectedMonth) {
+      const now=C.todayWarsaw().month;
+      const list=Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')).filter(v=>`${year.value}-${v}`>=first && `${year.value}-${v}`<=now);
+      options(month,'Miesiąc',year.value?list:[],v=>monthNames.format(new Date(Date.UTC(2000,Number(v)-1))));
+      if(list.includes(selectedMonth)) month.value=selectedMonth;
+    }
+    const picker={
+      get:()=>year.value&&month.value?`${year.value}-${month.value}`:'',
+      set:(period,notify=true)=>{
+        years(period?.slice(0,4)); selectMonths(period?.slice(5));
+        if(notify) changed();
+      }
     };
+    year.addEventListener('change',()=>{selectMonths(month.value);changed();});
+    month.addEventListener('change',changed);
+    todayButton.addEventListener('click',()=>picker.set(C.todayWarsaw().month));
+    picker.set(initial,false);
+    return picker;
+  }
+  window.TalentMonthPicker=monthPicker;
+
+  const form=$('contract-form');
+  if(!form) return;
+  const rawRates=JSON.parse($('contract-rates').textContent);
+  const registry=JSON.parse($('talent-effective-data').textContent);
+  const rates=C.withEffectiveRates(rawRates,registry);
+  const market=JSON.parse($('contract-market-3m').textContent);
+  const first=Object.keys(rates).sort()[0];
+  const asOf=()=>C.todayWarsaw().month;
+  const last=()=>C.latestMonth(rates,asOf());
+  if(!first||!last()) { $('contract-status').textContent='Brak danych do kalkulatora.';return; }
+  const previous=(month,offset)=>{ const p=C.addMonths(month,-offset);return p<first?first:p; };
+  const cur=new Intl.NumberFormat('pl-PL',{style:'currency',currency:'PLN',useGrouping:'always'});
+  const rateFormat=new Intl.NumberFormat('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:5});
+  const percent=new Intl.NumberFormat('pl-PL',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
+  const status=$('contract-status');
+  const buttons=[...form.querySelectorAll('[data-contract-mode]')];
+  let mode='invoice', payments=[], editing=null;
+  function currency(cents) {
+    if(cents===null||cents===undefined) return '—';
+    if(cents<0n) return '−'+currency(-cents);
+    const fraction=String(cents%100n).padStart(2,'0');
+    return cur.formatToParts(cents/100n).map(p=>p.type==='fraction'?fraction:p.value).join('');
+  }
+  function amountText(cents) { return String(cents/100n)+','+String(cents%100n).padStart(2,'0'); }
+  function talent(v) { return v==null?'—':C.formatTLN(v,4)+' TLN'; }
+  const rateText=a=>a==null?'—':rateFormat.format(a/100000)+' zł/TLN';
+  const effective=m=>C.announcedRate(rates,m);
+  const knownPublication=m=>(registry.publications||[]).filter(p=>p.observationMonth===m&&p.publishedOn<=C.todayWarsaw().date).at(-1);
+  function rateInfo(r){
+    if(!r?.month||r?.anchor==null)return '—';
+    const p=r.month>=registry.firstMonth?(r.observationMonth&&r.publishedOn?r:effective(r.month)):knownPublication(r.month);
+    return r.month>=registry.firstMonth?
+      `kurs na ${monthLabel(r.month)} · ${rateText(r.anchor)}${p?` (odczyt za ${monthLabel(p.observationMonth)}, ogłoszony ${dateLabel(p.publishedOn)})`:''}`:
+      `historyczny odczyt za ${monthLabel(r.month)} · ${rateText(r.anchor)}${p?` (ogłoszony ${dateLabel(p.publishedOn)})`:''}`;
+  }
+  function periodInfo(a,b=a){
+    if(b<registry.firstMonth)return 'Symulacja historyczna według odczytów za wybrane miesiące (nie według dat ich ogłoszenia).';
+    if(a<registry.firstMonth)return 'Okres mieszany: do grudnia 2026 rekonstrukcja historyczna, od stycznia 2027 kurs obowiązujący przez cały miesiąc.';
+    return 'Kursy obowiązujące w wybranych miesiącach od stycznia 2027; wartości nie zmieniają się w trakcie miesiąca.';
   }
 
-  const issueDate = datePicker('contract-issued', months);
-  const paymentDate = datePicker('contract-paid', months);
-  const loanDate = datePicker('contract-disbursed', loanMonths, today);
-  const body = document.getElementById('contract-loan-rows');
-  const loanRows = Array.from({length: LOAN_YEARS}, (_, i) => {
-    const row = body.insertRow();
-    const heading = document.createElement('th');
-    heading.scope = 'row';
-    heading.textContent = String(i + 1);
-    row.appendChild(heading);
-    return [row.insertCell(), row.insertCell(), row.insertCell()];
-  });
-
-  function formatPLN(cents) {
-    const fraction = String(cents % 100n).padStart(2, '0');
-    return currency.formatToParts(cents / 100n).map(
-      part => part.type === 'fraction' ? fraction : part.value
-    ).join('');
+  const irr=(v)=>v==null?'— (brak pełnego harmonogramu)':percent.format(v);
+  function output(id,text) { $(id).textContent=text; }
+  function todayInfo() { return `Dziś: ${dateLabel(C.todayWarsaw().date)}.`; }
+  function previewInfo(substitutions=[]) {
+    const unique=[...new Map(substitutions.map(s=>[s.requestedMonth,s])).values()];
+    return 'Podgląd poglądowy — według ostatniego opublikowanego odczytu za wcześniejszy miesiąc. '+unique.map(s=>`Za ${monthLabel(s.requestedMonth)} użyto w podglądzie ${rateInfo(s)}`).join('; ')+'.';
   }
-
-  function resetResult() {
-    status.textContent = '';
-    invoiceResult.hidden = true;
-    loanTotal.hidden = true;
-    for (const cells of loanRows) {
-      for (const cell of cells) cell.textContent = '—';
-    }
-    const hasDates = mode === 'invoice' ? issueDate.read() && paymentDate.read() : loanDate.read();
-    calculateButton.disabled = !amountField.value.trim() || !hasDates;
-  }
-
-  calculateButton.addEventListener('click', () => {
-    if (calculateButton.disabled) return;
-    try {
-      const amount = parseAmount(amountField.value);
-      if (mode === 'invoice') {
-        const row = calculate(rates, amount, issueDate.read(), paymentDate.read());
-        document.getElementById('contract-talent').textContent = formatPLN(row.talent);
-        document.getElementById('contract-talent-readings').textContent =
-          `Talent: ${index.format(row.from[1] / 1000)} pkt (${row.startMonth}) → ${index.format(row.to[1] / 1000)} pkt (${row.endMonth}).`;
-        invoiceResult.hidden = false;
-      } else {
-        const schedule = annualLoanScheduleThrough(rates, amount, loanDate.read(), today);
-        for (const [i, payment] of schedule.entries()) {
-          const [date, anchor, installment] = loanRows[i];
-          date.textContent = dateFormat.format(new Date(payment.date));
-          if (payment.status === 'known') {
-            anchor.textContent = plnRate.format(payment.anchor / 100_000);
-            installment.textContent = formatPLN(payment.talent);
-          } else {
-            anchor.textContent = '—';
-            installment.textContent = payment.status === 'future' ? 'Rata przyszła' : 'Brak odczytu';
-          }
-        }
-        const known = schedule.filter(payment => payment.status === 'known');
-        if (known.length) {
-          const total = known.reduce((sum, payment) => sum + payment.talent, 0n);
-          document.getElementById('contract-loan-total-label').textContent = known.length === LOAN_YEARS
-            ? 'Łącznie do spłaty' : `Suma wyliczonych rat (${known.length} z ${LOAN_YEARS})`;
-          document.getElementById('contract-loan-amount').textContent = formatPLN(total);
-          loanTotal.hidden = false;
-        }
+  function awaiting(month) { return month<registry.firstMonth?`Brak historycznego odczytu za ${monthLabel(month)}.`:`Brak udokumentowanego kursu rozliczeniowego na ${monthLabel(month)}.`; }
+  function fail(e) { status.textContent=e.message; }
+  function clearStatus() { status.textContent=''; }
+  function rows(bodyId, records, values, numbered=true) {
+    const body=$(bodyId); body.replaceChildren();
+    records.forEach((row,i)=>{
+      const tr=body.insertRow();
+      if(numbered) { const th=document.createElement('th');th.scope='row';th.textContent=String(i+1);tr.append(th); }
+      for(const value of values(row,i)) {
+        const td=tr.insertCell();
+        if(value instanceof Node) td.append(value); else td.textContent=value;
+        if(typeof value==='string' && value.length>22) td.classList.add('status-cell');
       }
-      status.textContent = 'Obliczono waloryzację Talentem.';
-    } catch (error) {
-      status.textContent = error.message;
-    }
-  });
-  amountField.addEventListener('input', resetResult);
-  const decadeStart = anniversary(today, -LOAN_YEARS);
-  lastDecadeButton.disabled = !loanMonths.includes(decadeStart.slice(0, 7));
-  lastDecadeButton.addEventListener('click', () => loanDate.set(decadeStart));
-
-  for (const button of modeButtons) {
-    button.addEventListener('click', () => {
-      mode = button.dataset.contractMode;
-      for (const option of modeButtons) {
-        option.setAttribute('aria-pressed', String(option === button));
-      }
-      invoiceDates.hidden = mode !== 'invoice';
-      loanDates.hidden = loanResult.hidden = mode !== 'loan';
-      resetResult();
     });
-    button.disabled = false;
   }
-  amountField.disabled = false;
-  resetResult();
-})();
-} else {
- document.getElementById('template-notice').hidden=false;
- document.getElementById('contract-source').hidden=false;
-}
-</script>
+  function readAmount(id) { return C.parseAmount($(id).value); }
+  function validMonth(picker) { const p=picker.get();if(!p)throw new Error('Wybierz rok i miesiąc.');return p; }
+  function hideInvoice(){ $('contract-result').hidden=true;clearStatus(); }
+  function hideArchive(){ $('contract-loan-result').hidden=true;clearStatus(); }
+  const issue=monthPicker('contract-issued',first,previous(last(),12),hideInvoice);
+  const paid=monthPicker('contract-paid',first,asOf(),hideInvoice);
+  const disbursed=monthPicker('contract-disbursed',first,previous(last(),120),hideArchive);
+  const archiveEnd=monthPicker('contract-archive-end',first,last(),hideArchive);
+  const start=monthPicker('ledger-start',first,last(),refreshLedger);
+  const valuation=monthPicker('ledger-valuation',first,asOf(),refreshLedger);
+  const paymentMonth=monthPicker('ledger-payment-month',first,asOf(),refreshPreview);
+  output('contract-range',`Odczyty historyczne od ${monthLabel(first)}; od stycznia 2027 stosujemy miesięczny kurs rozliczeniowy.`);
+  const lastPublished=(registry.publications||[]).map(p=>p.publishedOn).filter(d=>d<=C.todayWarsaw().date).sort().at(-1);
+  output('contract-publication-status',`Stan publikacji: ${lastPublished?dateLabel(lastPublished):'brak potwierdzonej daty'} · przed rozliczeniem odśwież stronę.`);
+
+  function showInvoice() {
+    clearStatus();$('contract-result').hidden=true;
+    try {
+      const amount=readAmount('contract-invoice-amount'), a=validMonth(issue),b=validMonth(paid);
+      const row=C.calculateInvoice(rates,amount,a,b,{asOf:asOf(),preview:true});
+      const preview=row.status==='preview';
+      output('contract-invoice-meta',`${todayInfo()} Symulacja za ${monthLabel(a)} → ${monthLabel(b)}. ${periodInfo(a,b)} ${preview?[row.from,row.to].filter(r=>r?.status==='preview').map(r=>awaiting(r.requestedMonth)).join(' ')+' '+previewInfo([row.from,row.to].filter(r=>r?.status==='preview')):row.status!=='known'?'Brak pełnych odczytów.':''}`);
+      output('contract-nominal',currency(row.nominal));output('contract-cpi',currency(row.cpi));output('contract-talent',currency(row.talent));
+      output('contract-talent-readings',row.talent==null?'Brak odczytu potrzebnego do przeliczenia.':`Podstawa rozliczenia: ${rateInfo(row.from)} → ${rateInfo(row.to)}.`);
+      const bond=C.bondValue(market,amount,a,b);
+      output('contract-bond',currency(bond.total));
+      output('contract-bond-details',bond.missing?`Brak stopy 3M za ${monthLabel(bond.missing)}.`:`${bond.days} dni. ${bond.annualRate==null?'':`Średnie roczne oprocentowanie ${Number(bond.annualRate).toLocaleString('pl-PL',{maximumFractionDigits:2})}%. `}Odsetki: ${currency(bond.interest)}.`);
+      $('contract-result').hidden=false;
+    } catch(e){ fail(e); }
+  }
+  $('contract-calculate').addEventListener('click',showInvoice);
+  for(const id of ['contract-issued','contract-paid']) $(id).querySelector('[data-today]').addEventListener('click',showInvoice);
+  $('invoice-latest').addEventListener('click',()=>{
+    if(!issue.get()||issue.get()>last()) { status.textContent='Miesiąc wystawienia musi mieć dostępny odczyt nie późniejszy niż ostatnia kotwica.';return; }
+    paid.set(last());showInvoice();
+  });
+  $('contract-invoice-amount').addEventListener('input',hideInvoice);
+
+  function showArchive() {
+    clearStatus();$('contract-loan-result').hidden=true;
+    try {
+      const amount=readAmount('contract-archive-amount'),a=validMonth(disbursed),b=validMonth(archiveEnd);
+      const count=Number($('contract-loan-count').value);
+      if(!Number.isSafeInteger(count)||count<=0)throw new Error('Podaj dodatnią całkowitą liczbę rat.');
+      const annualRate=C.parseRate($('contract-loan-rate').value);
+      const result=C.archivalLoan(rates,amount,a,b,count,annualRate,{asOf:asOf()});
+      output('contract-archive-meta',`${todayInfo()} Okres: ${monthLabel(a)} – ${monthLabel(b)}; ${count} rat. ${periodInfo(a,b)} ${result.complete?(b<registry.firstMonth?'Pełna symulacja historyczna.':'Pełna symulacja.'):'Symulacja niepełna. '+(b===asOf()&&C.reading(rates,b,{asOf:asOf()}).status!=='known'?awaiting(b):'Nie wszystkie odczyty są dostępne.')}`);
+      output('contract-loan-amount',currency(result.complete?result.talentTotal:result.talentKnownTotal));
+      output('contract-loan-total-label',result.complete?'Łączna suma rat':`Suma znanych rat (${result.knownCount} z ${count})`);
+      output('contract-fixed-amount',currency(result.fixedTotal));
+      output('contract-fixed-interest',`Koszt odsetek: ${currency(result.fixedTotal-amount)}`);
+      output('contract-talent-irr','IRR: '+irr(result.complete?result.talentIRR:null));
+      output('contract-fixed-irr','IRR: '+irr(result.complete?result.fixedIRR:null));
+      output('contract-fixed-comparable',result.complete?`Różnica sum TLN − stała: ${currency(result.difference)}. Zmiana kwoty nominalnej przy TLN: ${currency(result.talentTotal-amount)}.`:'Nie porównujemy niepełnej sumy TLN z pełną sumą stałą; IRR niepełnej symulacji nie jest wyliczane.');
+      rows('contract-loan-rows', result.rows, row=>[monthLabel(row.month),row.status==='known'&&row.month>=registry.firstMonth?rateInfo(C.reading(rates,row.month,{asOf:asOf()})):rateText(row.anchor),row.status==='known'?currency(row.installment):row.status==='future'?'Rata przyszła':row.status==='blocked'?'Brak odczytu wypłaty':'Brak odczytu']);
+      rows('contract-fixed-rows', result.fixedRows, row=>[monthLabel(row.month),currency(row.interest),currency(row.installment),currency(row.balance)]);
+      $('contract-loan-result').hidden=false;
+    }catch(e){fail(e);}
+  }
+  $('contract-archive-calculate').addEventListener('click',showArchive);
+  for(const id of ['contract-disbursed','contract-archive-end']) $(id).querySelector('[data-today]').addEventListener('click',showArchive);
+  $('archive-latest').addEventListener('click',()=>{archiveEnd.set(last());showArchive();});
+  for(const id of ['contract-archive-amount','contract-loan-rate','contract-loan-count']) $(id).addEventListener('input',hideArchive);
+
+  function appendText(parent,text,warning=false) {
+    const p=document.createElement('p');p.textContent=text;if(warning)p.classList.add('result-warning');parent.append(p);
+  }
+  function detailList(parent,values) {
+    const list=document.createElement('dl');
+    for(const [label,value] of values){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;list.append(dt,dd);}
+    parent.append(list);
+  }
+  function renderLedger(result,period) {
+    const wrap=$('ledger-summary');wrap.replaceChildren();
+    const historical=start.get()<registry.firstMonth;
+    appendText(wrap,`${todayInfo()} Wybrany miesiąc wyceny: ${monthLabel(period)}. ${periodInfo(start.get(),period)}`);
+    detailList(wrap,[['Kapitał TLN',talent(result.initialTLN)],['Suma faktycznie wpisanych wpłat',currency(result.paymentsTotal)]]);
+    if(result.complete){
+      detailList(wrap,[[historical?'Saldo według symulacji':'Pozostałe saldo',talent(result.balanceTLN)],['Wycena PLN',currency(result.balancePLN)],['Podstawa rozliczenia',rateInfo(result.valuationReading)],['Łączna kwota przy spłacie reszty według tego odczytu',currency(result.paymentsTotal+result.balancePLN)]]);
+    } else {
+      appendText(wrap,`${result.pendingCount?'Nierozliczone wpłaty: '+result.pendingCount+'. ':''}${result.balanceTLN!=null?'Brakuje ostatecznej wyceny PLN.':'Saldo ostateczne nie jest dostępne.'}`,true);
+      if(result.opening?.status==='missing') appendText(wrap,'Brak odczytu za miesiąc wypłaty: kapitał TLN i zweryfikowane saldo nie są jeszcze znane.',true);
+      if(result.valuationReading?.status==='missing') appendText(wrap,awaiting(period));
+      if(result.knownBalanceTLN!=null&&result.initialTLN!=null) detailList(wrap,[[(historical?'Saldo według dostępnych danych historycznych':'Ostatnie zweryfikowane saldo')+' (liczba wpłat: '+result.knownPaymentsCount+')',talent(result.knownBalanceTLN)],['Wycena według '+monthLabel(result.knownBalanceMonth),currency(result.knownBalancePLN)]]);
+      if(result.preview&&result.preview.balancePLN!=null) {
+        appendText(wrap,previewInfo(result.preview.substitutions),true);
+        detailList(wrap,[['Poglądowe saldo TLN',talent(result.preview.balanceTLN)],['Poglądowa wycena PLN',currency(result.preview.balancePLN)],['Poglądowa łączna kwota przy spłacie reszty według tego odczytu',currency(result.paymentsTotal+result.preview.balancePLN)]]);
+      }
+    }
+    const rowControls=(index)=>{
+      const span=document.createElement('span');
+      for(const [label,action] of [['Edytuj',()=>editPayment(index)],['Usuń',()=>removePayment(index)]]){
+        const button=document.createElement('button');button.type='button';button.textContent=label;
+        button.setAttribute('aria-label',`${label} wpłatę ${currency(payments[index].amount)} za ${monthLabel(payments[index].month)}`);button.addEventListener('click',action);span.append(button);
+      }
+      return span;
+    };
+    rows('ledger-rows',result.rows,row=>{
+      const state=row.status==='known'?rateInfo(row.reading):row.status==='blocked'?'Nierozliczona — wcześniejsza wpłata':row.month<registry.firstMonth?'Brak historycznego odczytu':'Brak udokumentowanego kursu';
+      const tl=row.status==='known'?talent(row.appliedTLN??row.paymentTLN):'—';
+      const extra=row.overpaidPLN>0n?` · nadwyżka: ${currency(row.overpaidPLN)}`:'';
+      return [monthLabel(row.month),currency(row.amount),state+extra,tl,row.status==='known'?talent(row.balanceTLN):'—',rowControls(row.inputIndex)];
+    },false);
+    $('ledger-empty').hidden=payments.length>0;
+  }
+  function refreshLedger() {
+    if(mode!=='ledger')return;
+    clearStatus();
+    const wrap=$('ledger-summary');wrap.replaceChildren();
+    try{
+      const amount=readAmount('ledger-principal'),m0=validMonth(start),period=validMonth(valuation);
+      const result=C.ledger(rates,amount,m0,payments,period,{asOf:asOf(),preview:true});
+      renderLedger(result,period);
+    }catch(e) {
+      if($('ledger-principal').value.trim()) appendText(wrap,e.message,true);
+      // Historia wejściowa pozostaje widoczna nawet przy błędzie wyceny.
+      rows('ledger-rows',payments,(p,i)=>{
+        const buttons=document.createElement('span');
+        for(const [label,fn] of [['Edytuj',()=>editPayment(i)],['Usuń',()=>removePayment(i)]]) {
+          const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.addEventListener('click',fn);buttons.append(btn);
+        }
+        return [monthLabel(p.month),currency(p.amount),'Nie rozliczono','—','—',buttons];
+      },false);
+      $('ledger-empty').hidden=payments.length>0;
+    }
+    refreshPreview();
+  }
+  function precedingPayments(month) {
+    return payments.filter((payment,i)=>i!==editing&&(payment.month<month||(payment.month===month&&(editing===null||i<editing))));
+  }
+  function paymentPreview(amount,month,value) {
+    return C.previewPayment(rates,amount,validMonth(start),precedingPayments(month),{month,amount:value},{asOf:asOf(),preview:true});
+  }
+  function refreshPreview(){
+    if(mode!=='ledger')return;
+    const node=$('ledger-preview');node.replaceChildren();
+    $('ledger-save').disabled=true;$('ledger-full').disabled=true;
+    try{
+      const amount=readAmount('ledger-principal'),month=validMonth(paymentMonth);
+      const raw=$('ledger-payment-amount').value.trim(),v=raw?C.parseAmount(raw):0n;
+      const result=paymentPreview(amount,month,v);
+      appendText(node,`${todayInfo()} Miesiąc wpłaty: ${monthLabel(month)}. ${periodInfo(start.get(),month)} ${result.status==='known'?'Podstawa rozliczenia: '+rateInfo(result.reading)+'.':result.reading?.status==='known'?'Podstawa rozliczenia: '+rateInfo(result.reading)+'. Brak pełnego wcześniejszego rozliczenia.':awaiting(month)}`);
+      appendText(node,'Podgląd przed zapisem; późniejsze wpłaty przeliczą się po zapisie.');
+      if(result.status==='preview') appendText(node,previewInfo(result.estimate?.substitutions),true);
+      if(result.status!=='known'&&result.status!=='preview')appendText(node,'Brak udokumentowanej wyceny. Wpłatę można zapisać jako nierozliczoną, bez nadawania jej pozornego kursu.',true);
+      if(result.beforeTLN!=null&&result.beforePLN!=null)detailList(node,[['Saldo przed wpłatą',talent(result.beforeTLN)+' · '+currency(result.beforePLN)],['Wpłata odpowiada',talent(result.paymentTLN)],['Saldo po wpłacie',talent(result.afterTLN)+' · '+currency(result.afterPLN)],['Nadwyżka',currency(result.overpaidPLN)]]);
+      if(result.status==='preview'&&result.knownLedger?.knownBalanceTLN!=null&&result.knownLedger?.initialTLN!=null)detailList(node,[[start.get()<registry.firstMonth?'Saldo według dostępnych danych historycznych':'Ostatnie zweryfikowane saldo',talent(result.knownLedger.knownBalanceTLN)],['Wycena za '+monthLabel(result.knownLedger.knownBalanceMonth),currency(result.knownLedger.knownBalancePLN)]]);
+      const paidTotal=payments.reduce((sum,p)=>sum+p.amount,0n);
+      detailList(node,[['Suma już wpisanych wpłat',currency(paidTotal)]]);
+      if(editing===null&&payments.every(p=>p.month<=month)&&result.afterPLN!=null&&v>0n)detailList(node,[[ (result.status==='preview'?'Poglądowa łączna kwota':'Łączna kwota')+' przy tej wpłacie i spłacie reszty według tego odczytu',currency(paidTotal+v+result.afterPLN) ]]);
+      const full=result.fullRepaymentPLN??result.beforePLN;
+      $('ledger-full').disabled=full==null||full<=0n;
+      $('ledger-save').disabled=v<=0n||month<start.get()||month>asOf();
+    }catch(e){if($('ledger-principal').value.trim()||$('ledger-payment-amount').value.trim())appendText(node,e.message,true);}
+  }
+  function clearPayment(){
+    editing=null;$('ledger-payment-amount').value='';paymentMonth.set(asOf(),false);
+    output('ledger-save','Zapisz wpłatę');$('ledger-cancel').hidden=true;
+  }
+  function editPayment(index){
+    const row=payments[index];if(!row)return;
+    editing=index;paymentMonth.set(row.month,false);$('ledger-payment-amount').value=amountText(row.amount);
+    output('ledger-save','Zapisz zmiany');$('ledger-cancel').hidden=false;refreshPreview();$('ledger-payment-amount').focus();
+  }
+  function removePayment(index){
+    payments.splice(index,1);
+    if(editing===index)clearPayment();else if(editing!=null&&editing>index)editing--;
+    refreshLedger();status.textContent='Usunięto wpłatę.';
+  }
+  $('ledger-save').addEventListener('click',()=>{
+    try{
+      const principal=readAmount('ledger-principal'),month=validMonth(paymentMonth),amount=readAmount('ledger-payment-amount');
+      const candidate={month,amount};
+      const next=payments.slice();if(editing==null)next.push(candidate);else next[editing]=candidate;
+      const latest=next.reduce((max,p)=>p.month>max?p.month:max,start.get());
+      const useVal=valuation.get()>latest?valuation.get():latest;
+      const checked=C.ledger(rates,principal,validMonth(start),next,useVal,{asOf:asOf()}); // pełna walidacja przed zapisem
+      payments=next;
+      if(valuation.get()<latest)valuation.set(latest,false);
+      clearPayment();refreshLedger();status.textContent=checked.pendingCount?'Zapisano wpłatę. W historii są nierozliczone wpłaty; właściwą podstawą jest odczyt lub kurs obowiązujący dla miesiąca każdej wpłaty.':'Zapisano wpłatę.';
+    }catch(e){fail(e);}
+  });
+  $('ledger-cancel').addEventListener('click',()=>{clearPayment();refreshPreview();});
+  $('ledger-full').addEventListener('click',()=>{
+    try{
+      const principal=readAmount('ledger-principal'),month=validMonth(paymentMonth);
+      const result=paymentPreview(principal,month,0n);
+      const full=result.fullRepaymentPLN??result.beforePLN;
+      if(full==null||full<=0n)throw new Error('Brak dodatniego salda do spłaty.');
+      $('ledger-payment-amount').value=amountText(full);refreshPreview();
+      status.textContent=result.status==='preview'?'Wpisana kwota spłaty całości jest tylko poglądowa — brak udokumentowanej podstawy dla miesiąca wpłaty.':'Wpisana kwota odpowiada saldu przy wybranym odczycie, z wyrównaniem groszowym.';
+    }catch(e){fail(e);}
+  });
+  $('ledger-latest').addEventListener('click',()=>{
+    if(payments.some(p=>p.month>last())||start.get()>last()){
+      status.textContent='Nie można wycenić historii przed ostatnią wpłatą. Podgląd według ostatniego odczytu jest oznaczony oddzielnie przy saldzie.';return;
+    }
+    valuation.set(last());refreshLedger();
+  });
+  $('contract-ledger-calculate').addEventListener('click',refreshLedger);
+  $('ledger-principal').addEventListener('input',refreshLedger);
+  $('ledger-payment-amount').addEventListener('input',refreshPreview);
+
+  const hashModes={'#faktura':'invoice','#pozyczka':'archive','#pozyczki-archiwalne':'archive','#rozliczenie-pozyczki':'ledger'};
+  const modeHashes={invoice:'#faktura',archive:'#pozyczki-archiwalne',ledger:'#rozliczenie-pozyczki'};
+  function setMode(next,updateHash=false) {
+    mode=next;clearStatus();
+    for(const b of buttons){
+      const on=b.dataset.contractMode===mode;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;
+      $(b.getAttribute('aria-controls')).hidden=!on;
+    }
+    if(updateHash)history.replaceState(null,'',modeHashes[mode]);
+    if(mode==='ledger')refreshLedger();
+  }
+  for(const b of buttons) {
+    b.addEventListener('click',()=>setMode(b.dataset.contractMode,true));
+    b.addEventListener('keydown',e=>{
+      const index=buttons.indexOf(b);
+      const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:e.key==='ArrowRight'?(index+1)%buttons.length:e.key==='ArrowLeft'?(index+buttons.length-1)%buttons.length:null;
+      if(next!=null){e.preventDefault();buttons[next].focus();setMode(buttons[next].dataset.contractMode,true);}
+    });
+  }
+  $('contract-calculate').disabled=false;$('contract-archive-calculate').disabled=false;
+  setMode(hashModes[location.hash]||'invoice');
+  window.addEventListener('hashchange',()=>setMode(hashModes[location.hash]||'invoice'));
+})();</script>
+<script type="application/json" id="talent-effective-data">{"firstMonth":"2027-01","publications":[{"observationMonth":"2026-09","publishedOn":"2026-10-25","anchor":583698,"price":373044,"evidence":"https://github.com/kurek0010/talent/commit/f11da704cb8ffa8215e92e2f60ef1292728dd24f"},{"observationMonth":"2026-10","publishedOn":"2026-12-11","anchor":582530,"price":371552,"evidence":"https://github.com/kurek0010/talent/commit/01a924fae6758de7b531c6d21b0fffef16ebb3cf"},{"observationMonth":"2026-11","publishedOn":"2026-12-25","anchor":581947,"price":370809,"evidence":"https://github.com/kurek0010/talent/commit/df654e81ea707bebe6a613218964e56f886b8b7d"}],"values":{},"announced":{"month":"2027-01","observationMonth":"2026-11","publishedOn":"2026-12-25","anchor":581947,"price":370809,"evidence":"https://github.com/kurek0010/talent/commit/df654e81ea707bebe6a613218964e56f886b8b7d"}}</script>
 <script type="application/json" id="talent-anchors">{"1996-01":100.0,"1996-02":101.187,"1996-03":102.378,"1996-04":103.976,"1996-05":105.177,"1996-06":106.223,"1996-07":106.634,"1996-08":107.358,"1996-09":108.883,"1996-10":110.166,"1996-11":111.369,"1996-12":112.574,"1997-01":115.139,"1997-02":116.76,"1997-03":118.229,"1997-04":119.784,"1997-05":121.105,"1997-06":122.995,"1997-07":123.841,"1997-08":124.918,"1997-09":126.808,"1997-10":128.448,"1997-11":130.166,"1997-12":131.796,"1998-01":134.821,"1998-02":136.935,"1998-03":138.306,"1998-04":139.751,"1998-05":140.94,"1998-06":142.12,"1998-07":142.787,"1998-08":143.261,"1998-09":144.729,"1998-10":146.012,"1998-11":147.192,"1998-12":148.269,"1999-01":150.185,"1999-02":151.399,"1999-03":152.938,"1999-04":154.288,"1999-05":155.533,"1999-06":156.414,"1999-07":156.842,"1999-08":157.975,"1999-09":159.816,"1999-10":161.412,"1999-11":162.85,"1999-12":164.303,"2000-01":166.55,"2000-02":168.034,"2000-03":169.621,"2000-04":170.792,"2000-05":172.237,"2000-06":173.7,"2000-07":175.178,"2000-08":175.759,"2000-09":177.451,"2000-10":178.942,"2000-11":180.058,"2000-12":180.972,"2001-01":182.387,"2001-02":183.159,"2001-03":184.256,"2001-04":185.591,"2001-05":187.252,"2001-06":187.737,"2001-07":188.013,"2001-08":188.266,"2001-09":189.031,"2001-10":189.864,"2001-11":190.408,"2001-12":191.019,"2002-01":192.236,"2002-02":192.714,"2002-03":193.26,"2002-04":194.053,"2002-05":194.196,"2002-06":194.134,"2002-07":193.957,"2002-08":193.868,"2002-09":194.412,"2002-10":194.955,"2002-11":195.134,"2002-12":195.493,"2003-01":196.125,"2003-02":196.482,"2003-03":197.021,"2003-04":197.467,"2003-05":197.73,"2003-06":197.9,"2003-07":197.793,"2003-08":197.69,"2003-09":198.421,"2003-10":199.249,"2003-11":199.808,"2003-12":200.282,"2004-01":200.945,"2004-02":201.339,"2004-03":201.923,"2004-04":203.065,"2004-05":204.394,"2004-06":205.637,"2004-07":205.882,"2004-08":205.761,"2004-09":206.372,"2004-10":207.351,"2004-11":207.964,"2004-12":208.395,"2005-01":208.826,"2005-02":209.074,"2005-03":209.506,"2005-04":210.307,"2005-05":210.925,"2005-06":211.082,"2005-07":211.239,"2005-08":211.49,"2005-09":212.298,"2005-10":213.108,"2005-11":213.271,"2005-12":213.434,"2006-01":213.982,"2006-02":214.334,"2006-03":214.58,"2006-04":215.584,"2006-05":216.59,"2006-06":216.625,"2006-07":217.094,"2006-08":217.814,"2006-09":218.352,"2006-10":218.706,"2006-11":219.312,"2006-12":219.734,"2007-01":220.738,"2007-02":221.668,"2007-03":222.854,"2007-04":224.076,"2007-05":225.335,"2007-06":226.081,"2007-07":226.53,"2007-08":226.874,"2007-09":228.561,"2007-10":230.038,"2007-11":231.636,"2007-12":232.801,"2008-01":234.423,"2008-02":235.721,"2008-03":237.031,"2008-04":238.352,"2008-05":240.134,"2008-06":241.254,"2008-07":242.158,"2008-08":242.579,"2008-09":243.765,"2008-10":245.038,"2008-11":246.055,"2008-12":246.7,"2009-01":248.004,"2009-02":249.853,"2009-03":251.445,"2009-04":253.008,"2009-05":254.314,"2009-06":255.133,"2009-07":255.808,"2009-08":255.897,"2009-09":256.433,"2009-10":257.073,"2009-11":257.933,"2009-12":258.436,"2010-01":259.737,"2010-02":260.449,"2010-03":261.266,"2010-04":262.303,"2010-05":263.098,"2010-06":263.882,"2010-07":264.074,"2010-08":263.93,"2010-09":265.197,"2010-10":266.362,"2010-11":266.96,"2010-12":268.038,"2011-01":270.178,"2011-02":270.939,"2011-03":272.758,"2011-04":274.014,"2011-05":275.4,"2011-06":275.412,"2011-07":275.552,"2011-08":276.141,"2011-09":276.831,"2011-10":278.325,"2011-11":279.803,"2011-12":280.916,"2012-01":282.364,"2012-02":283.447,"2012-03":284.631,"2012-04":285.916,"2012-05":286.603,"2012-06":287.275,"2012-07":286.998,"2012-08":286.952,"2012-09":287.493,"2012-10":288.505,"2012-11":289.049,"2012-12":289.594,"2013-01":290.141,"2013-02":290.572,"2013-03":291.24,"2013-04":292.263,"2013-05":292.58,"2013-06":293.017,"2013-07":293.928,"2013-08":293.892,"2013-09":294.45,"2013-10":295.128,"2013-11":295.331,"2013-12":295.891,"2014-01":296.453,"2014-02":297.016,"2014-03":297.58,"2014-04":298.025,"2014-05":298.351,"2014-06":298.797,"2014-07":299.004,"2014-08":298.841,"2014-09":299.277,"2014-10":299.707,"2014-11":299.889,"2014-12":299.821,"2015-01":299.99,"2015-02":300.276,"2015-03":300.923,"2015-04":301.933,"2015-05":302.326,"2015-06":302.713,"2015-07":302.972,"2015-08":302.746,"2015-09":302.649,"2015-10":303.177,"2015-11":303.465,"2015-12":303.636,"2016-01":303.315,"2016-02":303.624,"2016-03":304.191,"2016-04":305.141,"2016-05":305.724,"2016-06":306.44,"2016-07":306.412,"2016-08":306.653,"2016-09":307.164,"2016-10":308.451,"2016-11":309.128,"2016-12":310.835,"2017-01":312.057,"2017-02":313.174,"2017-03":313.68,"2017-04":314.837,"2017-05":315.51,"2017-06":315.948,"2017-07":316.404,"2017-08":317.007,"2017-09":318.398,"2017-10":319.94,"2017-11":321.505,"2017-12":322.709,"2018-01":324.064,"2018-02":324.542,"2018-03":325.298,"2018-04":326.979,"2018-05":328.296,"2018-06":329.378,"2018-07":329.961,"2018-08":330.935,"2018-09":332.304,"2018-10":333.939,"2018-11":334.923,"2018-12":335.909,"2019-01":336.5,"2019-02":338.152,"2019-03":339.675,"2019-04":342.528,"2019-05":343.93,"2019-06":345.469,"2019-07":346.48,"2019-08":347.468,"2019-09":348.433,"2019-10":349.778,"2019-11":350.833,"2019-12":353.076,"2020-01":355.564,"2020-02":357.629,"2020-03":358.87,"2020-04":359.552,"2020-05":359.94,"2020-06":361.786,"2020-07":362.127,"2020-08":362.793,"2020-09":364.057,"2020-10":365.107,"2020-11":366.214,"2020-12":367.379,"2021-01":370.785,"2021-02":372.889,"2021-03":376.007,"2021-04":378.779,"2021-05":380.663,"2021-06":382.2,"2021-07":384.481,"2021-08":386.529,"2021-09":389.442,"2021-10":393.222,"2021-11":396.771,"2021-12":400.228,"2022-01":405.778,"2022-02":407.009,"2022-03":415.504,"2022-04":421.579,"2022-05":427.156,"2022-06":432.376,"2022-07":435.507,"2022-08":439.336,"2022-09":444.934,"2022-10":451.092,"2022-11":454.88,"2022-12":457.363,"2023-01":465.346,"2023-02":470.426,"2023-03":475.405,"2023-04":479.489,"2023-05":481.874,"2023-06":484.28,"2023-07":486.169,"2023-08":488.632,"2023-09":490.177,"2023-10":493.395,"2023-11":497.757,"2023-12":500.655,"2024-01":504.286,"2024-02":507.687,"2024-03":510.993,"2024-04":516.582,"2024-05":519.707,"2024-06":522.876,"2024-07":529.476,"2024-08":532.462,"2024-09":535.206,"2024-10":538.279,"2024-11":541.541,"2024-12":543.279,"2025-01":547.49,"2025-02":549.602,"2025-03":551.182,"2025-04":554.568,"2025-05":555.968,"2025-06":558.209,"2025-07":561.019,"2025-08":562.338,"2025-09":563.661,"2025-10":565.269,"2025-11":566.881,"2025-12":568.215,"2026-01":571.541,"2026-02":573.744,"2026-03":578.248,"2026-04":581.344,"2026-05":581.836,"2026-06":582.329,"2026-07":583.698,"2026-08":583.698,"2026-09":583.698,"2026-10":582.53,"2026-11":581.947}</script>
 <script>
 const anchorData=document.getElementById('talent-anchors').textContent.trim();
@@ -997,36 +1255,58 @@ const A=anchorData.startsWith('{')?JSON.parse(anchorData):{};
 const per=Object.keys(A),val=Object.values(A);
 
 if(per.length){
- const calcAmt=document.getElementById('calcAmt'), calcDate=document.getElementById('calcDate');
- const calcFrom=document.getElementById('calcFrom'), calcNote=document.getElementById('calcNote');
- const outEl=document.getElementById('calcOut'), unitEl=document.getElementById('calcUnit');
- const firstMonth=per[0], lastMonth=per.at(-1);
- calcDate.min=`${firstMonth}-01`;
- const [year,month]=lastMonth.split('-').map(Number);
- calcDate.max=new Date(Date.UTC(year,month,0)).toISOString().slice(0,10);
- calcDate.value=calcDate.max;
-
+ const C=TalentCalc;
+ const registry=JSON.parse(document.getElementById('talent-effective-data').textContent);
+ const raw=Object.fromEntries(per.map(k=>[k,[Math.round(A[k]*1000),Math.round(A[k]*1000)]]));
+ const rates=C.withEffectiveRates(raw,registry);
+ const calcAmt=document.getElementById('calcAmt');
+ const calcFrom=document.getElementById('calcFrom'),calcNote=document.getElementById('calcNote');
+ const outEl=document.getElementById('calcOut'),unitEl=document.getElementById('calcUnit');
+ const firstMonth=per[0],lastMonth=per.at(-1);
+ const monthNames=new Intl.DateTimeFormat('pl-PL',{month:'long',timeZone:'UTC'});
+ const monthLabel=m=>m?`${monthNames.format(new Date(Date.UTC(2000,Number(m.slice(5))-1)))} ${m.slice(0,4)}`:'—';
+ const dateLabel=d=>d?d.split('-').reverse().join('.'):'—';
+ const rateText=a=>(a/100000).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:5})+' zł';
+ const latestPublication=m=>(registry.publications||[]).filter(p=>p.observationMonth===m&&p.publishedOn<=C.todayWarsaw().date).at(-1);
+ const sourceText=q=>`odczyt za ${monthLabel(q.observationMonth)}, ogłoszony ${dateLabel(q.publishedOn)}`;
+ function renderQuotes(){
+   const now=C.todayWarsaw(), cur=document.getElementById('effective-current'), next=document.getElementById('effective-next');
+   if(now.month<registry.firstMonth){
+     cur.textContent='Nowa reguła rozliczeniowa od 01.01.2027.';
+     const first=C.announcedRate(rates,registry.firstMonth);
+     next.textContent=first?.anchor?`Kurs na ${monthLabel(registry.firstMonth)} (od 01.01.2027): 1 TLN = ${rateText(first.anchor)} · ${sourceText(first)}.`:'Pierwszy kurs nie został jeszcze ogłoszony.';
+     return;
+   }
+   const current=C.reading(rates,now.month,{asOf:now.month});
+   cur.textContent=current.status==='known'?`Kurs na ${monthLabel(now.month)}: 1 TLN = ${rateText(current.anchor)} · ${sourceText(current)}.`:`Brak udokumentowanego kursu na ${monthLabel(now.month)}.`;
+   const nextMonth=C.addMonths(now.month,1),announced=C.announcedRate(rates,nextMonth);
+   next.textContent=announced?.anchor&&announced.publishedOn?.slice(0,7)===now.month?`Ogłoszony kurs na ${monthLabel(nextMonth)}: 1 TLN = ${rateText(announced.anchor)} · ${sourceText(announced)}.`:`Na ${monthLabel(nextMonth)} nie ma jeszcze nowej publikacji. Jeśli nie ukaże się do końca bieżącego miesiąca, utrzyma się ostatni kurs.`;
+ }
+ const picker=window.TalentMonthPicker('calcDate',firstMonth,C.latestMonth(rates,C.todayWarsaw().month)||lastMonth,calcRender);
  function calcRender(){
-  outEl.textContent='—';
-  unitEl.textContent='';
-  if(!calcDate.value){calcNote.textContent='Wybierz datę przeliczenia.';return;}
-  const selectedMonth=calcDate.value.slice(0,7);
-  const anchor=A[selectedMonth];
-  if(!Number.isFinite(anchor)||anchor<=0){
-   calcNote.textContent=`Brak odczytu za ${selectedMonth}. Dostępny okres to ${firstMonth}–${lastMonth}.`;
-   return;
+  renderQuotes();
+  outEl.textContent='—';unitEl.textContent='';
+  const selectedMonth=picker.get(),now=C.todayWarsaw(),todayText=dateLabel(now.date);
+  if(!selectedMonth){calcNote.textContent='Wybierz miesiąc przeliczenia.';return;}
+  if(selectedMonth>now.month){calcNote.textContent='Nie można wybrać przyszłego miesiąca do rozliczenia.';return;}
+  const quote=C.reading(rates,selectedMonth,{asOf:now.month,preview:selectedMonth<registry.firstMonth});
+  if(!quote.anchor){
+   calcNote.textContent=`Dziś: ${todayText}. Brak udokumentowanego odczytu lub kursu za ${monthLabel(selectedMonth)}.`;return;
   }
-  const plnPerTalent=anchor/100;
-  const plnRate=plnPerTalent.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:5});
-  calcNote.textContent=`1 TLN = ${plnRate} zł · odczyt za ${selectedMonth}`;
+  const plnPerTalent=quote.anchor/100000;
+  if(selectedMonth>=registry.firstMonth&&quote.status==='known'){
+   calcNote.textContent=`Dziś: ${todayText}. Kurs na ${monthLabel(selectedMonth)}: 1 TLN = ${rateText(quote.anchor)} · ${sourceText(quote)}. Obowiązuje przez cały miesiąc.`;
+  }else{
+   const pub=latestPublication(quote.month);
+   calcNote.textContent=`Dziś: ${todayText}. ${quote.status==='preview'?`Brak historycznego odczytu za ${monthLabel(selectedMonth)}. Podgląd poglądowy. `:''}Historyczny odczyt za ${monthLabel(quote.month)} · 1 TLN = ${rateText(quote.anchor)}${pub?` · ogłoszony ${dateLabel(pub.publishedOn)}`:''}. Rekonstrukcja historyczna, nie kurs obowiązujący w tym czasie.`;
+  }
   const amt=calcAmt.valueAsNumber;
-  if(!Number.isFinite(amt)||amt<0) return;
+  if(!Number.isFinite(amt)||amt<0){calcNote.textContent+=' Wpisz poprawną nieujemną kwotę.';return;}
   const fromTalent=calcFrom.value==='TLN';
   const converted=fromTalent?amt*plnPerTalent:amt/plnPerTalent;
   outEl.textContent=converted.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
-  unitEl.textContent=fromTalent?'PLN':'TLN';
+  unitEl.textContent=fromTalent?'TLN':'PLN';
  }
- calcDate.addEventListener('input',calcRender);
  calcAmt.addEventListener('input',calcRender);
  calcFrom.addEventListener('change',calcRender);
  calcRender();
@@ -1041,8 +1321,8 @@ function themeAxisColors(){
 const axis=themeAxisColors();
 
 const SERIES={
- idx:{name:'Indeks TLN-PLN',values:val},
- PLN:{name:'1 TLN w PLN',values:val.map(anchor=>anchor/100)},
+ idx:{name:'Ostatni odczyt indeksu TLN-PLN',values:val},
+ PLN:{name:'Ostatni odczyt · 1 TLN w PLN',values:val.map(anchor=>anchor/100)},
 };
 
 let curSeries='idx', curPeriod='1R';
@@ -1062,12 +1342,12 @@ const mChart=per.length&&typeof Chart==='function'?new Chart(document.getElement
  scales:{x:{...axis,ticks:{...axis.ticks,maxTicksLimit:10}},y:axis}}}):null;
 
 function renderMarket(){
- if(!mChart) return;
+ if(!per.length) return;
  const s=SERIES[curSeries];
  const {labels,values}=sliceWindow(curSeries,curPeriod);
- mChart.data.labels=labels;
+ if(mChart){mChart.data.labels=labels;
  mChart.data.datasets[0].data=values;
- mChart.update();
+ mChart.update();}
 
  const lastV=values[values.length-1], firstV=values[0];
  const chg=(lastV/firstV-1)*100;
@@ -1106,5 +1386,6 @@ document.querySelectorAll('.theme-btn').forEach(b=>{
 });
 setTheme(document.documentElement.getAttribute('data-theme')||'dark');
 </script>
+
 </body>
 </html>

@@ -1,177 +1,381 @@
+// Independent integration/regression tests against the generated site's data and
+// embedded scripts. Mathematical edge cases are additionally in test_kalkulator_core.cjs.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
-const {parseAmount, calculate, annualLoanScheduleThrough} = require('../src/kalkulator_umowy.js');
-
-const html = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8');
-const data = /<script type="application\/json" id="contract-rates">([^<]+)<\/script>/.exec(html);
-const rates = JSON.parse(data[1]);
-
-function amounts(input) {
-  const {nominal, cpi, talent} = calculate(
-    rates, parseAmount(input.amount), input.start, input.end
-  );
-  return {nominal, cpi, talent};
+const ROOT = path.join(__dirname, '../..');
+const html = fs.readFileSync(path.join(ROOT, 'kalkulator.html'), 'utf8');
+function script(id, source=html) {
+  const match = new RegExp(`<script\\b[^>]*\\bid=["']${id}["'][^>]*>([\\s\\S]*?)<\\/script>`).exec(source);
+  assert.ok(match, `missing embedded script ${id}`);
+  return match[1];
+}
+const rates = Object.fromEntries(Object.entries(JSON.parse(script('contract-rates'))).filter(([month])=>month<='2026-11')); // historical fixture, stable after later publications
+const market = JSON.parse(script('contract-market-3m'));
+const context = vm.createContext({});
+vm.runInContext(script('contract-core'), context);
+const calc = context.TalentCalc;
+assert.ok(calc, 'Generated page must expose embedded arithmetic core');
+const asOf = '2026-12';
+function amounts(amount, start, end) {
+  const {nominal,cpi,talent} = calc.calculateInvoice(rates, calc.parseAmount(amount), start, end, {asOf});
+  return {nominal,cpi,talent};
+}
+function approx(actual, expected, tolerance=1e-8) {
+  assert.ok(Math.abs(actual-expected) < tolerance, `expected ${expected}, got ${actual}`);
 }
 
-test('faktura roczna jest waloryzowana według miesięcznych odczytów', () => {
-  assert.deepEqual(amounts({amount: '100000', start: '2021-12-31', end: '2022-12-31'}),
-    {nominal: 10000000n, cpi: 11681492n, talent: 11427561n});
+test('regresja: wbudowane skrypty są zgodne ze źródłowym core i adapterem', () => {
+  for (const [id,file] of [['contract-core','kalkulator_core.js'],['contract-script','kalkulator_umowy.js']]) {
+    assert.equal(script(id).trim(), fs.readFileSync(path.join(ROOT,'prototyp/src',file),'utf8').trim());
+  }
+  assert.ok(calc.calculateInvoice);
+  assert.ok(calc.ledger);
+  for (const id of ['contract-invoice-panel','contract-archive-panel','contract-ledger-panel']) {
+    assert.ok(html.includes(`id="${id}"`));
+  }
+  for (const id of ['contract-issued','contract-paid','contract-disbursed','contract-archive-end','ledger-start','ledger-valuation','ledger-payment-month']) {
+    const field = new RegExp(`<fieldset[^>]*id="${id}"[\\s\\S]*?<\\/fieldset>`).exec(html)?.[0];
+    assert.ok(field, id);
+    assert.equal((field.match(/<select\b/g)||[]).length,2, id);
+    assert.match(field,/data-today/,id);
+  }
 });
 
-test('pożyczka rozlicza dziesięć rocznych rat według odczytów za miesiące spłat', () => {
-  const rows = annualLoanScheduleThrough(rates, 5000000n, '2016-10-31', '2026-10-31');
-  assert.equal(rows.length, 10);
-  assert.equal(rows[0].date, '2017-10-31');
-  assert.equal(rows.at(-1).date, '2026-10-31');
-  assert.equal(rows.reduce((sum, row) => sum + row.nominal, 0n), 5000000n);
-  const start = BigInt(rates['2016-10'][1]);
-  const end = BigInt(rates['2026-10'][1]);
-  assert.equal(rows.at(-1).talent, (2n * 500000n * end + start) / (2n * start));
-  const missing = annualLoanScheduleThrough({...rates, '2022-10': undefined}, 5000000n, '2016-10-31', '2026-10-31');
-  assert.equal(missing[5].status, 'missing');
+test('faktura: dane historyczne, ten sam miesiąc i najnowsza potwierdzona kotwica', () => {
+  assert.deepEqual(amounts('100000','2021-12','2022-12'),{nominal:10000000n,cpi:11681492n,talent:11427561n});
+  assert.deepEqual(amounts('1 234,56','2022-02','2022-02'),{nominal:123456n,cpi:123456n,talent:123456n});
+  assert.equal(amounts('10000','2026-10','2026-11').talent,998999n);
+  assert.equal(amounts('100000','2021-12','2023-12').talent,12509245n);
+  assert.equal(calc.bondValue(market,10000000n,'2021-12','2023-12').total,11454789n);
 });
 
-test('harmonogram zachowuje grosze kapitału i obsługuje datę 29 lutego', () => {
-  const rows = annualLoanScheduleThrough(rates, 12341n, '2016-02-29', '2026-02-28');
-  assert.equal(rows[0].date, '2017-02-28');
-  assert.equal(rows[3].date, '2020-02-29');
-  assert.equal(rows[0].nominal, 1235n);
-  assert.equal(rows.at(-1).nominal, 1234n);
-  assert.equal(rows.reduce((sum, row) => sum + row.nominal, 0n), 12341n);
+test('wariant obligacji: ACT/365 od końca miesiąca, rok przestępny, brak stopy', () => {
+  const example = {'2024-01':400,'2024-02':600};
+  // 31 I → 29 II: 1 dzień stycznia (5%) + 28 dni lutego (7%).
+  const model=calc.bondValue(example,3650000n,'2024-01','2024-02');
+  assert.equal(model.days,29);
+  assert.equal(model.interest,20100n);
+  assert.equal(model.total,3670100n);
+  approx(model.annualRate,201/29);
+  assert.equal(calc.bondValue(example,3650000n,'2024-02','2024-03').missing,'2024-03');
+  assert.equal(calc.bondValue({},3650000n,'2024-02','2024-02').total,3650000n);
 });
 
-test('harmonogram na wybraną datę rozróżnia przyszłe raty od brakujących odczytów', () => {
-  const readings = {'2017-12': [100, 100], '2018-12': [100, 120], '2027-12': [100, 150]};
-  const rows = annualLoanScheduleThrough(readings, 5000000n, '2017-12-11', '2019-12-11');
-  assert.equal(rows.length, 10);
-  assert.deepEqual(rows[0], {date: '2018-12-11', nominal: 500000n, status: 'known', talent: 600000n, anchor: 120});
-  assert.equal(rows[1].status, 'missing');
-  assert.equal(rows.at(-1).status, 'future');
+test('10 rat rocznych i 40 kwartalnych zachowują daty i stare porównanie stałe', () => {
+  let a = calc.archivalLoan(rates,5000000n,'2016-10','2026-10',10,1000n,{asOf});
+  assert.equal(a.complete,true);
+  assert.equal(a.months.length,10);
+  assert.equal(a.months[0],'2017-10');
+  assert.equal(a.months.at(-1),'2026-10');
+  assert.equal(a.fixedRows.at(-1).balance,0n);
+  for (const row of a.rows.slice(0,-1)) {
+    assert.equal(row.installment,(2n*500000n*BigInt(rates[row.month][1])+BigInt(rates['2016-10'][1]))/(2n*BigInt(rates['2016-10'][1])));
+  }
+  a=calc.archivalLoan(rates,5000000n,'2016-10','2026-10',40,1000n,{asOf});
+  assert.equal(a.months.length,40);
+  assert.equal(a.months[0],'2017-01');
+  assert.equal(a.fixedRows[0].interest,125000n);
+  assert.equal(a.fixedRows[0].installment,199181n);
+  assert.equal(a.fixedRows[0].balance,4925819n);
+  assert.equal(a.fixedRows[1].interest,123145n);
+  assert.ok(a.fixedRows.slice(0,-1).every(row=>row.installment===a.fixedRows[0].installment));
+  assert.equal(a.fixedRows.at(-1).balance,0n);
+  assert.equal(a.fixedTotal,7967250n);
 });
 
-test('kalkulator czeka na kliknięcie i pokazuje dziesięć wierszy już po wyborze pożyczki', () => {
-  const elements = new Map();
-  function makeElement() {
-    return {
-      value: '', hidden: true, events: {},
-      addEventListener(event, handler) { this.events[event] = handler; },
-      setAttribute(name, value) { this[name] = value; },
-      replaceChildren(...options) { this.options = options; },
-    };
+test('niestandardowe terminy i grosze: siedem rat przez 120 miesięcy', () => {
+  const result=calc.archivalLoan(rates,12341n,'2016-02','2026-02',7,0n,{asOf});
+  assert.equal(Array.from(result.months).join(','),'2017-08,2019-01,2020-06,2021-11,2023-04,2024-09,2026-02');
+  assert.equal(result.fixedTotal,12341n);
+  assert.equal(result.fixedRows.at(-1).balance,0n);
+  assert.ok(result.fixedRows.every(row=>row.interest===0n));
+  assert.equal(result.fixedIRR,0);
+  assert.throws(()=>calc.scheduleMonths('2024-02','2025-02',13));
+});
+
+test('luka pośrodku i brak końcowej kotwicy nie tworzą IRR TLN ani końcowej sumy', () => {
+  const gap = {...rates}; delete gap['2022-10'];
+  const a=calc.archivalLoan(gap,5000000n,'2016-10','2026-10',10,1000n,{asOf});
+  assert.equal(a.rows[5].status,'missing');
+  assert.equal(a.complete,false);
+  assert.equal(a.talentIRR,null);
+  assert.equal(a.talentTotal,null);
+  assert.equal(a.difference,null);
+  assert.equal(a.talentKnownTotal,a.rows.reduce((sum,r)=>sum+(r.installment??0n),0n));
+  const b=calc.archivalLoan(rates,1000000n,'2016-12','2026-12',10,1000n,{asOf});
+  assert.equal(b.knownCount,9);
+  assert.equal(b.rows.at(-1).status,'missing');
+  assert.equal(b.talentIRR,null);
+  const future=calc.archivalLoan(rates,1000000n,'2026-10','2027-01',3,1000n,{asOf});
+  assert.equal(future.rows.at(-1).status,'future');
+  assert.equal(future.complete,false);
+});
+
+test('dokładny niezależny benchmark nieregularnej pożyczki i rocznej IRR',()=>{
+  const r=calc.fixedLoanSchedule(1000000n,1200n,'2026-01',['2026-04','2026-06']);
+  assert.equal(r[0].installment,520099n);assert.equal(r[0].interest,30000n);assert.equal(r[0].balance,509901n);
+  assert.equal(r[1].installment,520099n);assert.equal(r[1].interest,10198n);assert.equal(r[1].balance,0n);
+  approx(calc.effectiveAnnualRate(1000000n,'2026-01',r),0.1256708983196636);
+  for (const [amount,rate] of [[11000n,.1],[10000n,0],[9000n,-.1]]) {
+    approx(calc.effectiveAnnualRate(10000n,'2025-11',[{month:'2026-11',installment:amount}]),rate);
   }
-  function element(id) {
-    if (!elements.has(id)) elements.set(id, makeElement());
-    return elements.get(id);
+});
+
+test('precyzja i odrzucanie niepoprawnych kwot; brak/start i przyszłe odczyty',()=>{
+  assert.equal(calc.parseAmount('1\u202f042,50'),104250n);
+  assert.equal(calc.parseAmount('1042.5'),104250n);
+  assert.equal(calc.parseAmount('9 007 199 254 740 993,01'),900719925474099301n);
+  assert.equal(calc.parseRate('7,25'),725n);
+  for(const s of ['0','-1','12 34,00','100.001','1e3','']) assert.throws(()=>calc.parseAmount(s));
+  assert.throws(()=>calc.parseRate('-5'));
+  assert.throws(()=>calc.calculateInvoice(rates,10000n,'2022-02','2022-01',{asOf}));
+  assert.throws(()=>calc.calculateInvoice(rates,10000n,'2022-02','2022-02-29',{asOf}));
+  assert.equal(calc.calculateInvoice(rates,10000n,'1995-12','2026-11',{asOf}).status,'missing');
+  assert.equal(calc.calculateInvoice(rates,10000n,'2026-11','2027-01',{asOf}).status,'future');
+  const missingStart=calc.ledger(rates,10000n,'2026-12',[],'2026-12',{asOf,preview:true});
+  assert.equal(missingStart.initialTLN,null);
+  assert.equal(missingStart.complete,false);
+  assert.equal(missingStart.balancePLN,null);
+  const rounding=calc.calculateInvoice({'2024-01':[8,8],'2024-02':[10,6]},2n,'2024-01','2024-02',{asOf});
+  assert.equal(rounding.cpi,3n);assert.equal(rounding.talent,2n);
+});
+
+test('obowiązujące kursy: styczniowy kurs znany, publikacje późniejsze bez zmiany historii',()=>{
+  const register=JSON.parse(script('talent-effective-data'));
+  const actual=calc.withEffectiveRates(rates,register);
+  const first=calc.reading(actual,'2027-01',{asOf:'2027-01'});
+  assert.equal(first.status,'known');assert.equal(first.basis,'effective');
+  assert.equal(first.anchor,581947);assert.equal(first.price,370809);
+  assert.equal(first.observationMonth,'2026-11');assert.equal(first.publishedOn,'2026-12-25');
+  assert.equal(calc.announcedRate(actual,'2027-01',{asOfDate:'2026-12-24'}).anchor,582530);
+  const before=calc.announcedRate(actual,'2027-01',{asOfDate:'2026-12-25'});
+  assert.equal(before.anchor,581947);assert.equal(before.status,'announced');
+  assert.equal(calc.reading(actual,'2027-01',{asOf:'2026-12',preview:true}).status,'future');
+  assert.equal(calc.calculateInvoice(actual,1000000n,'2026-10','2026-11',{asOf:'2027-01'}).talent,998999n);
+  const nov=register.publications.find(r=>r.observationMonth==='2026-11');
+  const dec={...nov,anchor:600000,price:380000,observationMonth:'2026-12',publishedOn:'2027-01-25'};
+  const jan={...nov,anchor:620000,price:390000,observationMonth:'2027-01',publishedOn:'2027-02-01'};
+  const synthetic={firstMonth:'2027-01',publications:[nov,dec,jan],values:{'2027-01':register.values['2027-01']??{anchor:581947,price:370809,observationMonth:'2026-11',publishedOn:'2026-12-25'}}};
+  const book=calc.withEffectiveRates(rates,synthetic);
+  for(const date of ['2027-01','2027-02','2027-03']) {
+    assert.equal(calc.reading(book,'2027-01',{asOf:date}).anchor,581947);
   }
-  const calculator = element('contract-form');
-  const amount = element('amount');
-  const buttons = ['invoice', 'loan'].map(mode => ({...element(mode), dataset: {contractMode: mode}}));
-  calculator.querySelector = () => amount;
-  calculator.querySelectorAll = () => buttons;
-  const pickers = {};
-  for (const id of ['contract-issued', 'contract-paid', 'contract-disbursed']) {
-    pickers[id] = Array.from({length: 3}, makeElement);
-    element(id).querySelectorAll = () => pickers[id];
-  }
-  const rows = [];
-  element('contract-loan-rows').insertRow = () => {
-    const row = [];
-    rows.push(row);
-    return {appendChild(cell) { row.push(cell); }, insertCell() {
-      const cell = makeElement();
-      row.push(cell);
-      return cell;
-    }};
-  };
-  const ratesAsOfTestDate = Object.fromEntries(Object.entries(rates).filter(([month]) => month <= '2026-10'));
-  element('contract-rates').textContent = JSON.stringify(ratesAsOfTestDate);
-  const script = /<script id="contract-script">([\s\S]*?)<\/script>/.exec(html)[1];
-  class TestDate extends Date {
-    constructor(...args) { super(...(args.length ? args : ['2026-12-11T12:00:00Z'])); }
-  }
-  vm.runInNewContext(script, {
-    Date: TestDate,
-    document: {getElementById: element, createElement: makeElement},
-    Option: function(text, value) { this.text = text; this.value = value; },
+  assert.equal(calc.reading(book,'2027-02',{asOf:'2027-02'}).anchor,600000);
+  assert.equal(calc.reading(book,'2027-03',{asOf:'2027-03'}).anchor,620000);
+  const invoice=calc.calculateInvoice(book,1000000n,'2027-01','2027-02',{asOf:'2027-02'});
+  assert.equal(invoice.talent,1031022n);assert.equal(invoice.cpi,1024786n);
+  const bridge=calc.calculateInvoice(book,1000000n,'2026-11','2027-01',{asOf:'2027-01'});
+  assert.equal(bridge.talent,1000000n);assert.equal(bridge.from.basis,'historical');assert.equal(bridge.to.basis,'effective');
+  const ledger=calc.ledger(book,1000000n,'2027-01',[{month:'2027-01',amount:100000n}],'2027-02',{asOf:'2027-02'});
+  assert.equal(ledger.complete,true);assert.equal(ledger.pendingCount,0);assert.equal(ledger.balancePLN,927920n);
+  const onLastDay=calc.withEffectiveRates(rates,{firstMonth:'2027-01',publications:[nov,{...dec,publishedOn:'2027-01-31'}],values:synthetic.values});
+  assert.equal(calc.reading(onLastDay,'2027-02',{asOf:'2027-02'}).anchor,600000);
+  // Delayed publication ON the first day misses this month's cutoff.
+  const late=calc.withEffectiveRates(rates,{firstMonth:'2027-01',publications:[nov,{...dec,publishedOn:'2027-02-01'}],values:synthetic.values});
+  assert.equal(calc.reading(late,'2027-02',{asOf:'2027-02'}).anchor,581947);
+  assert.equal(calc.reading(late,'2027-03',{asOf:'2027-03'}).anchor,600000);
+  assert.equal(calc.reading(late,'2027-04',{asOf:'2027-04'}).anchor,600000); // no new publication
+});
+
+// Optional real-browser test, using a local Playwright installation supplied by
+// the reviewer. CI's ordinary node --test run need not install browsers.
+const playwrightPath=process.env.TALENT_QA_PLAYWRIGHT_MODULE;
+test('headless: actual homepage and three calculator panels (no external requests)', {skip:!playwrightPath, timeout:90000}, async()=>{
+  const {chromium}=require(playwrightPath);
+  const http=require('node:http');
+  const synthetic={'2026-08':[400000,400000],'2026-09':[500000,500000],'2026-10':[600000,600000],'2026-11':[700000,700000]};
+  const server=http.createServer((req,res)=>{
+    const url=new URL(req.url,'http://127.0.0.1');
+    const name=url.pathname==='/'?'index.html':url.pathname.slice(1);
+    if(!/^[-a-zA-Z0-9_]+\.html$/.test(name)){res.writeHead(404);res.end();return;}
+    let body;
+    try{body=fs.readFileSync(path.join(ROOT,name),'utf8')}catch(e){res.writeHead(404);res.end();return;}
+    if(url.searchParams.get('qa')==='fixture')body=body.replace(script('contract-rates',body),JSON.stringify(synthetic));
+    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(body);
   });
-  const compute = element('contract-calculate');
-  function choose(id, date) {
-    for (const [i, value] of date.split('-').entries()) {
-      const field = pickers[id][i];
-      assert.ok(field.options.some(option => option.value === value));
-      field.value = value;
-      field.events.change();
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base=`http://127.0.0.1:${server.address().port}/`;
+  let browser;
+  try{
+    browser=await chromium.launch({executablePath:process.env.TALENT_QA_CHROME||undefined,headless:true,args:['--disable-background-networking']});
+    const context=await browser.newContext({timezoneId:'America/New_York',viewport:{width:1280,height:850}});
+    await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
+    await context.addInitScript(()=>{
+      const RealDate=Date; const fixed='2026-12-27T12:00:00Z';
+      globalThis.Date=class extends RealDate{constructor(...a){super(...(a.length?a:[fixed]));}static now(){return new RealDate(fixed).getTime();}};
+    });
+    const page=await context.newPage();
+    let errors=[];page.on('pageerror',err=>errors.push(err.message));
+    await page.goto(base);
+    assert.equal(await page.title().then(Boolean),true);
+    assert.equal(await page.locator('#mvalue').innerText(),'581,95');
+    assert.deepEqual(await page.locator('#calcDate select').evaluateAll(fields=>fields.map(f=>f.value)),['2026','11']);
+    await page.locator('#calcFrom').selectOption('TLN');await page.locator('#calcAmt').fill('1');
+    assert.equal(await page.locator('#calcOut').innerText(),'5,82');
+    assert.match(await page.locator('#calcNote').innerText(),/25\.12\.2026|2026-12-25/);
+    await page.locator('#calcDate [data-today]').click();
+    assert.deepEqual(await page.locator('#calcDate select').evaluateAll(fields=>fields.map(f=>f.value)),['2026','12']);
+    assert.match(await page.locator('#calcNote').innerText(),/(?:2026-12|grudzień 2026).*Podgląd.*(?:2026-11|listopad 2026)/i);
+    assert.equal(await page.locator('#calcOut').innerText(),'5,82');
+    await page.getByRole('link',{name:'Czytaj dalej',exact:true}).click();
+    assert.ok(page.url().endsWith('jak-dziala.html'));
+    await page.goto(base+'kalkulator.html#pozyczka');
+    assert.equal(await page.locator('#tab-archive').getAttribute('aria-selected'),'true');
+    async function choose(id,m){const [y,p]=m.split('-');const field=page.locator('#'+id+' select');await field.nth(0).selectOption(y);await field.nth(1).selectOption(p);}
+    const txt=id=>page.locator('#'+id).innerText();
+    const click=id=>page.locator('#'+id).click();
+    const money=(text,expected)=>assert.ok(text.replace(/\s/g,'').includes(expected),`expected ${expected}, found ${text}`);
+    async function today(id){await page.locator('#'+id+' [data-today]').click();assert.deepEqual(await page.locator('#'+id+' select').evaluateAll(fields=>fields.map(f=>f.value)),['2026','12'],id);}
+    await click('tab-invoice');await today('contract-issued');await choose('contract-issued','2026-10');await choose('contract-paid','2026-11');
+    await page.locator('#contract-invoice-amount').fill('10000');await click('contract-calculate');
+    money(await txt('contract-talent'),'9989,99');
+    await page.locator('#contract-paid [data-today]').click();
+    assert.deepEqual(await page.locator('#contract-paid select').evaluateAll(fields=>fields.map(f=>f.value)),['2026','12']);
+    await click('contract-calculate');
+    assert.match((await txt('contract-invoice-meta'))+' '+(await txt('contract-talent-readings'))+' '+(await txt('contract-status')), /2026-12|grud/i);
+    await click('invoice-latest');
+    assert.match((await txt('contract-invoice-meta'))+' '+(await txt('contract-talent-readings')), /2026-11|listopad/i);
+    await click('tab-archive');await today('contract-disbursed');await today('contract-archive-end');await choose('contract-disbursed','2026-06');await choose('contract-archive-end','2026-11');
+    await page.locator('#contract-archive-amount').fill('10000');await page.locator('#contract-loan-count').fill('2');await page.locator('#contract-loan-rate').fill('12');
+    await click('contract-archive-calculate');
+    assert.equal(await page.locator('#contract-loan-rows tr').count(),2);
+    money(await txt('contract-fixed-amount'),'10401,98');
+    assert.match(await txt('contract-fixed-irr'), /12,57/);
+    await choose('contract-archive-end','2026-12');await click('contract-archive-calculate');
+    assert.match((await txt('contract-loan-total-label'))+' '+(await txt('contract-archive-meta'))+' '+(await txt('contract-talent-irr')), /niepełn|Brak|—/i);
+    assert.match(await txt('contract-talent-irr'),/—|brak|niepełn|nie można|niedostęp/i);
+    // Synthetic local fixture exercises exact, independently calculated ledger values.
+    await page.goto(base+'kalkulator.html?qa=fixture#rozliczenie-pozyczki');
+    assert.equal(await page.locator('#tab-ledger').getAttribute('aria-selected'),'true');
+    await today('ledger-start');await today('ledger-valuation');await today('ledger-payment-month');
+    await page.locator('#ledger-principal').fill('10000');await choose('ledger-start','2026-08');
+    await choose('ledger-payment-month','2026-09');await page.locator('#ledger-payment-amount').fill('3000');await click('ledger-save');
+    await choose('ledger-payment-month','2026-10');await page.locator('#ledger-payment-amount').fill('2400');await click('ledger-save');
+    await choose('ledger-valuation','2026-11');await click('contract-ledger-calculate');
+    money(await txt('ledger-summary'),'10500,00');money(await txt('ledger-summary'),'5400,00');money(await txt('ledger-summary'),'15900,00');
+    await choose('ledger-payment-month','2026-11');await page.locator('#ledger-payment-amount').fill('3500');
+    assert.equal(await page.locator('#ledger-rows tr').count(),2);
+    const preview=await txt('ledger-preview');money(preview,'10500,00');money(preview,'7000,00');money(preview,'15900,00');assert.match(preview,/500,00/);
+    await click('ledger-save');assert.equal(await page.locator('#ledger-rows tr').count(),3);
+    money(await txt('ledger-summary'),'7000,00');money(await txt('ledger-summary'),'8900,00');money(await txt('ledger-summary'),'15900,00');
+    // Edit saved history without creating a fourth row, then restore it.
+    await page.locator('#ledger-rows tr').last().getByRole('button',{name:/Edytuj/}).click();
+    await page.locator('#ledger-payment-amount').fill('2800');await click('ledger-save');
+    assert.equal(await page.locator('#ledger-rows tr').count(),3);money(await txt('ledger-summary'),'7700,00');
+    await page.locator('#ledger-rows tr').last().getByRole('button',{name:/Edytuj/}).click();
+    await page.locator('#ledger-payment-amount').fill('3500');await click('ledger-save');
+    money(await txt('ledger-summary'),'7000,00');
+    // Full settlement helper must not write history until explicit save.
+    await choose('ledger-payment-month','2026-11');await click('ledger-full');
+    assert.equal(await page.locator('#ledger-payment-amount').inputValue(),'7000,00');
+    assert.equal(await page.locator('#ledger-rows tr').count(),3);money(await txt('ledger-preview'),'15900,00');
+    await click('ledger-save');assert.equal(await page.locator('#ledger-rows tr').count(),4);money(await txt('ledger-summary'),'15900,00');
+    assert.match(await txt('ledger-summary'),/0,0000 TLN/);
+    await page.locator('#ledger-rows tr').last().getByRole('button',{name:/Usuń/}).click();
+    money(await txt('ledger-summary'),'7000,00');
+    // Overpayment in same month has separate excess and no negative balance.
+    await choose('ledger-payment-month','2026-11');await page.locator('#ledger-payment-amount').fill('8000');
+    money(await txt('ledger-preview'),'1000,00');await click('ledger-save');
+    assert.equal(await page.locator('#ledger-rows tr').count(),4);assert.match(await txt('ledger-rows'),/nadwyżka/i);money(await txt('ledger-summary'),'16900,00');
+    await page.locator('#ledger-rows tr').last().getByRole('button',{name:/Usuń/}).click();
+    assert.equal(await page.locator('#ledger-rows tr').count(),3);money(await txt('ledger-summary'),'7000,00');
+    await choose('ledger-payment-month','2026-12');await page.locator('#ledger-payment-amount').fill('1000');
+    assert.match(await txt('ledger-preview'),/pogląd|szacunk|przybliż/i);
+    await click('ledger-save');assert.equal(await page.locator('#ledger-rows tr').count(),4);
+    assert.match(await txt('ledger-rows'),/Brak historycznego odczytu/i);
+    assert.match(await txt('ledger-summary'),/nierozliczone|Saldo ostateczne nie jest dostępne/i);
+    // Missing opening observation => no definitive principal in TLN, even without payments.
+    await page.goto(base+'kalkulator.html?qa=fixture#rozliczenie-pozyczki');await page.reload();
+    await page.locator('#ledger-principal').fill('10000');await today('ledger-start');
+    assert.match(await txt('ledger-summary'),/Brak odczytu za miesiąc wypłaty/i);
+    await page.locator('#ledger-payment-amount').fill('100');await click('ledger-save');
+    assert.match(await txt('ledger-rows'),/Brak historycznego odczytu/i);assert.match(await txt('ledger-summary'),/Saldo ostateczne nie jest dostępne/i);
+    await page.setViewportSize({width:390,height:844});
+    const metrics=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+    assert.ok(metrics.scroll<=metrics.w+1,`mobile ledger overflow ${JSON.stringify(metrics)}`);
+    for (const id of ['tab-archive','tab-invoice']) {
+      await click(id);const m=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+      assert.ok(m.scroll<=m.w+1,`mobile ${id} overflow ${JSON.stringify(m)}`);
     }
-  }
-
-  assert.equal(compute.disabled, true);
-  amount.value = '100000';
-  amount.events.input();
-  choose('contract-issued', '2021-12-31');
-  assert.equal(compute.disabled, true);
-  choose('contract-paid', '2023-12-31');
-  assert.equal(element('contract-result').hidden, true);
-  assert.equal(compute.disabled, false);
-  compute.events.click();
-  assert.match(element('contract-talent').textContent, /125\s092,45/);
-  buttons[1].events.click();
-  assert.equal(element('contract-loan-result').hidden, false);
-  assert.equal(rows.length, 10);
-  assert.equal(rows.at(-1)[1].textContent, '—');
-  assert.equal(amount.value, '100000');
-  choose('contract-disbursed', '2016-10-31');
-  assert.equal(element('contract-loan-total').hidden, true);
-  compute.events.click();
-  assert.match(rows.at(-1)[1].textContent, /31\.10\.2026/);
-  assert.equal(element('contract-loan-total').hidden, false);
-  element('contract-last-decade').events.click();
-  assert.deepEqual(pickers['contract-disbursed'].map(field => field.value), ['2016', '12', '11']);
-  assert.equal(element('contract-loan-total').hidden, true);
-  compute.events.click();
-  assert.equal(rows.at(-1)[1].textContent, '11.12.2026');
-  assert.equal(rows.at(-1)[3].textContent, 'Brak odczytu');
-  assert.equal(element('contract-loan-total-label').textContent, 'Suma wyliczonych rat (9 z 10)');
-  choose('contract-disbursed', '2026-12-11');
-  compute.events.click();
-  assert.equal(rows[0][3].textContent, 'Rata przyszła');
-  assert.equal(element('contract-loan-total').hidden, true);
-  buttons[0].events.click();
-  assert.equal(pickers['contract-paid'][0].value, '2023');
+    await page.locator('#tab-invoice').press('ArrowRight');assert.equal(await page.locator('#tab-archive').getAttribute('aria-selected'),'true');
+    await page.goto(base);const mh=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+    assert.ok(mh.scroll<=mh.w+1,`mobile homepage overflow ${JSON.stringify(mh)}`);
+    assert.deepEqual(errors,[]);
+  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 });
 
-test('daty z tego samego miesiąca dają te same odczyty i kwotę', () => {
-  assert.deepEqual(amounts({amount: '1 234,56', start: '2022-02-01', end: '2022-02-28'}),
-    {nominal: 123456n, cpi: 123456n, talent: 123456n});
-});
-
-test('kalkulator odrzuca brak odczytu i nieprawidłowe daty', () => {
-  const newest = new Date(Object.keys(rates).sort().at(-1) + '-01');
-  newest.setUTCMonth(newest.getUTCMonth() + 1);
-  const nextMonth = newest.toISOString().slice(0, 10);
-  assert.throws(() => calculate(rates, 10000n, '1995-12-31', nextMonth),
-    {message: `Brak odczytu miesięcznego za 1995-12 i ${nextMonth.slice(0, 7)}.`});
-  assert.throws(() => calculate(rates, 10000n, '2022-02-01', '2022-02-29'), /pełne daty/);
-  assert.throws(() => calculate(rates, 10000n, '2022-01-02', '2022-01-01'), /poprzedzać/);
-  const gap = Object.assign({}, rates);
-  delete gap['2022-06'];
-  assert.throws(() => calculate(gap, 10000n, '2022-05-30', '2022-06-01'), /2022-06/);
-});
-
-test('ułamek grosza jest zaokrąglany jednokrotnie, połówki w górę', () => {
-  const example = {'2024-01': [8, 8], '2024-02': [10, 6]};
-  const result = calculate(example, parseAmount('0,02'), '2024-01-01', '2024-02-01');
-  assert.equal(result.cpi, 3n);
-  assert.equal(result.talent, 2n);
-  assert.equal(parseAmount('9 007 199 254 740 993,01'), 900719925474099301n);
-});
-
-test('przyjmuje polski i kropkowy zapis kwot oraz odrzuca błędne formaty', () => {
-  assert.equal(parseAmount('1\u202f042,50'), 104250n);
-  assert.equal(parseAmount('1042.5'), 104250n);
-  for (const text of ['0', '-1', '12 34,00', '100.001', '1e3', '']) {
-    assert.throws(() => parseAmount(text));
-  }
+test('headless: przejście granicy stycznia i późna publikacja nie zmieniają kursu miesiąca', {skip:!playwrightPath,timeout:90000}, async()=>{
+  const {chromium}=require(playwrightPath);
+  const http=require('node:http');
+  const register=JSON.parse(script('talent-effective-data'));
+  const nov=register.publications.find(r=>r.observationMonth==='2026-11');
+  const dec={...nov,anchor:600000,price:380000,observationMonth:'2026-12',publishedOn:'2027-01-25'};
+  const jan={...nov,anchor:620000,price:390000,observationMonth:'2027-01',publishedOn:'2027-02-01'};
+  const common={firstMonth:'2027-01',values:{'2027-01':register.values['2027-01']??{anchor:581947,price:370809,observationMonth:'2026-11',publishedOn:'2026-12-25'}}};
+  const fixtures={effective:{...common,publications:[nov,dec,jan]},late:{...common,publications:[nov,{...dec,publishedOn:'2027-02-01'}]}};
+  const server=http.createServer((req,res)=>{
+    const url=new URL(req.url,'http://127.0.0.1'); const name=url.pathname==='/'?'index.html':url.pathname.slice(1);
+    if(!/^[-a-zA-Z0-9_]+\.html$/.test(name)){res.writeHead(404);res.end();return;}
+    let body;try{body=fs.readFileSync(path.join(ROOT,name),'utf8')}catch(e){res.writeHead(404);res.end();return;}
+    const fixture=fixtures[url.searchParams.get('qa')];
+    if(fixture&&body.includes('id="talent-effective-data"'))body=body.replace(script('talent-effective-data',body),JSON.stringify(fixture));
+    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(body);
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base=`http://127.0.0.1:${server.address().port}/`;
+  let browser;
+  try{
+    browser=await chromium.launch({executablePath:process.env.TALENT_QA_CHROME||undefined,headless:true,args:['--disable-background-networking']});
+    const context=await browser.newContext({timezoneId:'America/New_York',viewport:{width:1280,height:850}});
+    await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
+    await context.addInitScript(()=>{
+      const RealDate=Date; const fixed=new URLSearchParams(location.search).get('at')||'2026-12-27T12:00:00Z';
+      globalThis.Date=class extends RealDate{constructor(...a){super(...(a.length?a:[fixed]));}static now(){return new RealDate(fixed).getTime();}};
+    });
+    const p=await context.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
+    const txt=id=>p.locator('#'+id).innerText();const click=id=>p.locator('#'+id).click();
+    const money=(text,expected)=>assert.ok(text.replace(/\s/g,'').includes(expected),`expected ${expected}, found ${text}`);
+    const open=(name,at,fixture='effective',hash='')=>p.goto(base+name+'?qa='+fixture+'&at='+encodeURIComponent(at)+hash);
+    async function choose(id,m){const [y,part]=m.split('-');const field=p.locator('#'+id+' select');await field.nth(0).selectOption(y);await field.nth(1).selectOption(part);}
+    async function today(id,m){await p.locator('#'+id+' [data-today]').click();assert.deepEqual(await p.locator('#'+id+' select').evaluateAll(fields=>fields.map(f=>f.value)),m.split('-'));}
+    async function home(at,period,expected,fixture='effective'){
+      await open('index.html',at,fixture);await today('calcDate',period);
+      await p.locator('#calcFrom').selectOption('TLN');await p.locator('#calcAmt').fill('100000');
+      money(await txt('calcOut'),expected);assert.match(await txt('calcNote'),/odczyt|publikac/i);
+      assert.doesNotMatch(await txt('calcNote'),/oczekujemy|poglądowy/i);
+    }
+    await open('index.html','2026-12-25T19:00:00Z');
+    assert.match(await txt('effective-next'),/stycz|2027-01/i);money(await txt('effective-next'),'5,81947');
+    // Before January, January may be announced but not chosen as a payment period.
+    assert.ok(!(await p.locator('#calcDate select').nth(0).locator('option').allTextContents()).some(y=>y==='2027'));
+    await home('2026-12-31T23:00:00Z','2027-01','581947,00');
+    await home('2027-01-25T22:00:00Z','2027-01','581947,00');
+    await home('2027-01-31T22:59:59Z','2027-01','581947,00');
+    await home('2027-01-31T23:00:00Z','2027-02','600000,00');
+    await home('2027-02-28T23:00:00Z','2027-03','620000,00');
+    // Under an alternative chronology, Dec is published ON 1 Feb: both Jan and February retain November.
+    await home('2027-02-01T10:00:00Z','2027-02','581947,00','late');
+    await home('2027-03-01T10:00:00Z','2027-03','600000,00','late');
+    await home('2027-04-01T10:00:00Z','2027-04','600000,00','late');
+    await open('kalkulator.html','2027-02-01T10:00:00Z','effective','#faktura');
+    await p.locator('#contract-invoice-amount').fill('10000');await choose('contract-issued','2027-01');await choose('contract-paid','2027-02');
+    await click('contract-calculate');money(await txt('contract-talent'),'10310,22');money(await txt('contract-cpi'),'10247,86');
+    assert.match((await txt('contract-invoice-meta'))+' '+(await txt('contract-talent-readings')),/kurs|obowiąz/i);
+    // Same underlying November anchor, two different time regimes.
+    await choose('contract-issued','2026-11');await choose('contract-paid','2027-01');await click('contract-calculate');
+    money(await txt('contract-talent'),'10000,00');
+    assert.match((await txt('contract-invoice-meta'))+' '+(await txt('contract-talent-readings')),/rekonstruk|historycz/i);
+    await click('tab-archive');await choose('contract-disbursed','2027-01');await choose('contract-archive-end','2027-02');
+    await p.locator('#contract-archive-amount').fill('10000');await p.locator('#contract-loan-count').fill('1');await p.locator('#contract-loan-rate').fill('0');
+    await click('contract-archive-calculate');money(await txt('contract-loan-amount'),'10310,22');assert.doesNotMatch(await txt('contract-archive-meta'),/niepełna/i);
+    await click('tab-ledger');await p.locator('#ledger-principal').fill('10000');await choose('ledger-start','2027-01');await choose('ledger-payment-month','2027-01');
+    await p.locator('#ledger-payment-amount').fill('1000');money(await txt('ledger-preview'),'9000,00');assert.doesNotMatch(await txt('ledger-preview'),/oczekujemy na odczyt/i);
+    await click('ledger-save');await choose('ledger-valuation','2027-02');
+    money(await txt('ledger-summary'),'9279,20');assert.equal(await p.locator('#ledger-rows tr').count(),1);
+    assert.doesNotMatch(await txt('ledger-rows'),/oczekuje|nierozliczona|Brak udokumentowanego kursu/i);
+    assert.deepEqual(errors,[]);
+  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 });

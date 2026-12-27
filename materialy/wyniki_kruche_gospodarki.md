@@ -28,4 +28,4 @@ Liczby z opisu tych epizodów są przybliżeniami do weryfikacji. Służą do bu
 
 ## Dalsze prace
 
-Do zbadania pozostają strategia przy opóźnieniu publikacji, zasady kwalifikowania alternatywnych źródeł i umowne postępowanie w kryzysie. Planowane bezpieczniki opisuje [reguła publikacyjna](../strona/regula_publikacyjna.md).
+Do zbadania pozostają strategia przy opóźnieniu publikacji, zasady kwalifikowania alternatywnych źródeł i umowne postępowanie w kryzysie. Planowane bezpieczniki opisuje [reguła publikacyjna](../strona/metodologia/regula_publikacyjna.md).

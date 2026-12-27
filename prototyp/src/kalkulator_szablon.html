@@ -1,0 +1,111 @@
+<main id="poczatek">
+<section class="section" id="waloryzacja" aria-labelledby="contract-heading">
+<div id="contract-help">__CALCULATOR_INTRO__</div>
+<div class="contract-form card" id="contract-form" aria-describedby="contract-series">
+<div class="contract-modes" role="tablist" aria-label="Rodzaj rozliczenia">
+<button type="button" id="tab-invoice" role="tab" data-contract-mode="invoice" aria-selected="true" aria-controls="contract-invoice-panel">Faktura</button>
+<button type="button" id="tab-archive" role="tab" data-contract-mode="archive" aria-selected="false" aria-controls="contract-archive-panel" tabindex="-1">Pożyczki archiwalne</button>
+<button type="button" id="tab-ledger" role="tab" data-contract-mode="ledger" aria-selected="false" aria-controls="contract-ledger-panel" tabindex="-1">Pożyczka — rozliczenie spłat</button>
+</div>
+<p id="contract-publication-status" class="contract-meta"></p>
+<p id="contract-status" role="status" aria-live="polite"></p>
+<span id="faktura" class="hash-anchor"></span>
+<div id="contract-invoice-panel" role="tabpanel" aria-labelledby="tab-invoice">
+<div>__CALCULATOR_INVOICE__</div>
+<div class="contract-fields">
+<label class="contract-amount">Kwota faktury w PLN <input id="contract-invoice-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" value="10 000"></label>
+<div class="contract-date-fields" id="contract-invoice-dates"><fieldset class="month-picker" id="contract-issued"><legend>Miesiąc wystawienia faktury</legend>
+<div class="contract-date-parts"><select aria-label="Rok — miesiąc wystawienia faktury" disabled><option value="">Rok</option></select>
+<select aria-label="Miesiąc — miesiąc wystawienia faktury" disabled><option value="">Miesiąc</option></select>
+<button type="button" class="month-today" data-today>Dziś</button></div></fieldset><fieldset class="month-picker" id="contract-paid"><legend>Miesiąc płatności faktury</legend>
+<div class="contract-date-parts"><select aria-label="Rok — miesiąc płatności faktury" disabled><option value="">Rok</option></select>
+<select aria-label="Miesiąc — miesiąc płatności faktury" disabled><option value="">Miesiąc</option></select>
+<button type="button" class="month-today" data-today>Dziś</button></div></fieldset></div>
+<button type="button" class="contract-calculate" id="contract-calculate" disabled>Oblicz symulację</button>
+<button type="button" class="contract-secondary" id="invoice-latest" title="Ustaw miesiąc płatności na ostatni dostępny odczyt">Wybierz ostatni dostępny miesiąc</button>
+</div>
+<div id="contract-result" hidden>
+<p class="contract-meta" id="contract-invoice-meta"></p>
+<div class="contract-comparison invoice-comparison">
+<div class="card"><h3>Kwota nominalna</h3><strong class="contract-invoice-amount" id="contract-nominal"></strong></div>
+<div class="card"><h3>Według CPI</h3><strong class="contract-invoice-amount" id="contract-cpi"></strong></div>
+<div class="card"><h3>Według Talenta</h3><strong class="contract-invoice-amount" id="contract-talent"></strong><p class="contract-meta" id="contract-talent-readings"></p></div>
+<div class="card"><h3>Model obligacji · 3M + 1 pkt proc.</h3><strong class="contract-invoice-amount" id="contract-bond"></strong><p class="contract-meta" id="contract-bond-details"></p></div>
+</div>
+<p class="contract-meta">Model obligacji: miesięczne stopy rynku międzybankowego 3M dla Polski, marża 1 pkt proc., ACT/365. Benchmark przyjmuje ostatni dzień wybranych miesięcy; TLN i CPI używają miesięcy, bez dni; od stycznia 2027 CPI pochodzi z tej samej publikacji co kurs TLN. Bez podatku i opłat. <a href="https://ec.europa.eu/eurostat/databrowser/view/irt_st_m/default/table?lang=pl">Dane Eurostatu</a>.</p>
+</div></div>
+<span id="pozyczka" class="hash-anchor"></span><span id="pozyczki-archiwalne" class="hash-anchor"></span>
+<div id="contract-archive-panel" role="tabpanel" aria-labelledby="tab-archive" hidden>
+<div>__CALCULATOR_ARCHIVAL__</div>
+<div class="contract-fields">
+<label class="contract-amount">Kwota pożyczki w PLN <input id="contract-archive-amount" type="text" inputmode="decimal" autocomplete="off" value="10 000"></label>
+<div class="contract-date-fields" id="contract-loan-dates"><fieldset class="month-picker" id="contract-disbursed"><legend>Miesiąc wypłaty</legend>
+<div class="contract-date-parts"><select aria-label="Rok — miesiąc wypłaty" disabled><option value="">Rok</option></select>
+<select aria-label="Miesiąc — miesiąc wypłaty" disabled><option value="">Miesiąc</option></select>
+<button type="button" class="month-today" data-today>Dziś</button></div></fieldset><fieldset class="month-picker" id="contract-archive-end"><legend>Miesiąc ostatniej raty</legend>
+<div class="contract-date-parts"><select aria-label="Rok — miesiąc ostatniej raty" disabled><option value="">Rok</option></select>
+<select aria-label="Miesiąc — miesiąc ostatniej raty" disabled><option value="">Miesiąc</option></select>
+<button type="button" class="month-today" data-today>Do dziś</button></div></fieldset></div>
+<div class="contract-loan-terms">
+<label>Liczba rat <input id="contract-loan-count" type="number" min="1" step="1" value="10"></label>
+<label>Stałe oprocentowanie roczne (%) <input id="contract-loan-rate" type="text" inputmode="decimal" value="10" autocomplete="off"></label>
+</div>
+<button type="button" class="contract-calculate" id="contract-archive-calculate" disabled>Oblicz symulację</button>
+<button type="button" class="contract-secondary" id="archive-latest" title="Ustaw miesiąc ostatniej raty na ostatni dostępny odczyt">Wybierz ostatni dostępny miesiąc</button>
+</div>
+<div id="contract-loan-result" hidden>
+<p id="contract-archive-meta" class="contract-meta"></p>
+<div class="contract-comparison">
+<div class="card"><h3>Pożyczka rozliczana Talentem</h3><strong class="contract-invoice-amount" id="contract-loan-amount"></strong><p id="contract-loan-total-label"></p><p id="contract-talent-irr" class="contract-meta"></p></div>
+<div class="card"><h3>Model ze stałym oprocentowaniem</h3><strong class="contract-invoice-amount" id="contract-fixed-amount"></strong><p id="contract-fixed-interest"></p><p id="contract-fixed-irr" class="contract-meta"></p></div>
+</div>
+<p class="result-callout" id="contract-fixed-comparable"></p>
+<div class="contract-comparison">
+<div class="loan-variant"><h3 id="contract-loan-talent-heading">Harmonogram TLN</h3><table class="contract-result" aria-labelledby="contract-loan-talent-heading">
+<thead><tr><th scope="col">Nr</th><th scope="col">Miesiąc</th><th scope="col">1 TLN (zł)</th><th scope="col">Rata (zł)</th></tr></thead><tbody id="contract-loan-rows"></tbody></table></div>
+<div class="loan-variant"><h3 id="contract-loan-fixed-heading">Harmonogram stały</h3><table class="contract-result" aria-labelledby="contract-loan-fixed-heading">
+<thead><tr><th scope="col">Nr</th><th scope="col">Miesiąc</th><th scope="col">Odsetki (zł)</th><th scope="col">Rata (zł)</th><th scope="col">Saldo (zł)</th></tr></thead><tbody id="contract-fixed-rows"></tbody></table></div>
+</div><p class="contract-meta">IRR to efektywna roczna stopa z przepływów, bez prowizji i opłat; nie jest formalnym RRSO.</p>
+</div></div>
+<span id="rozliczenie-pozyczki" class="hash-anchor"></span>
+<div id="contract-ledger-panel" role="tabpanel" aria-labelledby="tab-ledger" hidden>
+<div>__CALCULATOR_LEDGER__</div>
+<div class="contract-fields">
+<label class="contract-amount">Kwota faktycznie pożyczona w PLN <input id="ledger-principal" type="text" inputmode="decimal" autocomplete="off"></label>
+<div class="contract-date-fields"><fieldset class="month-picker" id="ledger-start"><legend>Miesiąc wypłaty</legend>
+<div class="contract-date-parts"><select aria-label="Rok — miesiąc wypłaty" disabled><option value="">Rok</option></select>
+<select aria-label="Miesiąc — miesiąc wypłaty" disabled><option value="">Miesiąc</option></select>
+<button type="button" class="month-today" data-today>Dziś</button></div></fieldset><fieldset class="month-picker" id="ledger-valuation"><legend>Miesiąc wyceny</legend>
+<div class="contract-date-parts"><select aria-label="Rok — miesiąc wyceny" disabled><option value="">Rok</option></select>
+<select aria-label="Miesiąc — miesiąc wyceny" disabled><option value="">Miesiąc</option></select>
+<button type="button" class="month-today" data-today>Dziś</button></div></fieldset></div>
+<button type="button" class="contract-calculate" id="contract-ledger-calculate">Oblicz pozostałe saldo</button>
+<button type="button" class="contract-secondary" id="ledger-latest" title="Ustaw miesiąc wyceny na ostatni dostępny odczyt">Wybierz ostatni dostępny miesiąc</button></div>
+<div id="ledger-summary" class="result-callout" aria-live="polite"></div>
+<h3>Dodaj kolejną spłatę</h3>
+<div id="ledger-entry" class="contract-fields payment-entry">
+<div class="contract-date-fields"><fieldset class="month-picker" id="ledger-payment-month"><legend>Miesiąc wpłaty</legend>
+<div class="contract-date-parts"><select aria-label="Rok — miesiąc wpłaty" disabled><option value="">Rok</option></select>
+<select aria-label="Miesiąc — miesiąc wpłaty" disabled><option value="">Miesiąc</option></select>
+<button type="button" class="month-today" data-today>Dziś</button></div></fieldset><label class="contract-amount">Kwota wpłaty w PLN <input id="ledger-payment-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="np. 500,00"></label></div>
+<button type="button" id="ledger-full" disabled>Wylicz spłatę całości</button>
+<div id="ledger-preview" class="result-callout" aria-live="polite"></div>
+<button type="button" class="contract-calculate" id="ledger-save" disabled>Zapisz wpłatę</button>
+<button type="button" id="ledger-cancel" hidden>Anuluj edycję</button>
+</div>
+<h3>Historia wpisanych wpłat</h3><div class="loan-variant">
+<table class="contract-result ledger-table" aria-label="Chronologiczna historia wpłat">
+<thead><tr><th scope="col">Miesiąc</th><th scope="col">Wpłata PLN</th><th scope="col">Podstawa / status</th><th scope="col">Odjęte TLN</th><th scope="col">Saldo TLN</th><th scope="col">Operacje</th></tr></thead><tbody id="ledger-rows"></tbody></table></div>
+<p id="ledger-empty" class="contract-meta">Nie dodano jeszcze wpłat.</p>
+<p class="contract-meta">Kwoty i historia pozostają w tej karcie przeglądarki; odświeżenie strony je usuwa.</p>
+</div>
+</div>
+<p class="contract-meta" id="contract-series"><span id="contract-range"></span> Przed styczniem 2027: odczyty historyczne, które mogły zostać ogłoszone później. Od stycznia 2027: kurs ważny przez cały miesiąc, ustalony z wcześniejszych publikacji. <a href="regula_publikacyjna.html">Źródła i status serii</a>.</p>
+<noscript><p>Włącz JavaScript, aby obliczyć waloryzację.</p></noscript>
+</section>
+</main>
+<script type="application/json" id="talent-effective-data">__EFFECTIVE_DATA__</script>
+<script type="application/json" id="contract-rates">__CONTRACT_DATA__</script>
+<script type="application/json" id="contract-market-3m">__MARKET_3M__</script>
+<script id="contract-core">__CONTRACT_CORE__</script>
+<script id="contract-script">__CONTRACT_SCRIPT__</script>

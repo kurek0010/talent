@@ -11,7 +11,7 @@ Rozwijamy dobrowolną regułę waloryzacji umów w PLN dla osób prywatnych i pr
 - Otworzyć stronę tym przypadkiem i pytaniem o to, co dzieje się z płatnością, gdy ceny i płace zmieniają się w różnym tempie. Z przykładu prowadzić do kalkulatora i whitepaperu. Sprawdzić, czy czytelnik spoza projektu rozumie cel reguły i potrafi odczytać kwoty.
 - Jeżeli powstanie propozycja klauzuli umownej, poddać ją osobnej weryfikacji prawnej przed wykorzystaniem w umowie.
 
-Punkty odniesienia do opracowania przykładu to [whitepaper](strona/whitepaper.md), [badanie wag i przykład roczny z GUS](materialy/walidacja_wag_talenta.md) oraz [przypadki kontrolne kalkulatora](prototyp/README.md#kalkulator-waloryzacji).
+Punkty odniesienia do opracowania przykładu to [whitepaper](strona/metodologia/whitepaper.md), [badanie wag i przykład roczny z GUS](materialy/walidacja_wag_talenta.md) oraz [przypadki kontrolne kalkulatora](prototyp/README.md#kalkulator-waloryzacji).
 
 ## 2. Pilotaż i niezależne odtworzenie TIP-0003
 

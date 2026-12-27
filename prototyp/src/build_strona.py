@@ -2,43 +2,162 @@
 
 Zasada: NIE edytuj recznie index.html, talent_strona.html ani stron
 dokumentow (whitepaper.html itd.) — kazde uruchomienie buildera je nadpisze.
-- uklad strony glownej: prototyp/src/strona_szablon.html (edytuj TO)
-- przyklad pozyczki na stronie glownej: strona/pozyczka_w_talentach.md
-- tresc dokumentow: pliki .md w strona/ oraz materialy/ (edytuj TE) — patrz DOCS
+- teksty strony glownej: strona/glowna/*.md oraz lead felietonu
+- uklad: prototyp/src/strona_szablon.html i strona_glowna.html
+- kalkulator: prototyp/src/kalkulator_szablon.html i strona/kalkulatory/*.md
+- artykuly, FAQ, metodologia: strona/ oraz materialy/ — patrz DOCS
+- wskaznik edycji: strona/README.md; listy dla CI: --list-outputs, --list-sources
 Po zmianach uruchom: python src/build_strona.py
 """
 from __future__ import annotations
 
+import argparse
+import html as html_lib
 import json
 import math
 import posixpath
 import re
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 
 import markdown
 import pandas as pd
+
+import talent_effective
 
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parents[1]          # korzen repo
 DATA = SRC.parent / "data" / "processed"
 
+# Jedna mapa źródeł i plików wynikowych. Adresy publikowanych HTML pozostają stałe.
+ARTICLE = "strona/artykuly/jak-dziala-talent.md"
+LEAD_MARKER = "<!-- czytaj-dalej -->"
+HOME_SOURCES = {
+    "HOME_INTRO": "strona/glowna/01-wprowadzenie.md",
+    "HOME_VALUE": "strona/glowna/03-wartosc.md",
+    "HOME_CONVERTER": "strona/glowna/04-przelicznik.md",
+    "HOME_CONVERTER_HELP": "strona/glowna/04a-przelicznik-objasnienie.md",
+    "HOME_CALCULATORS": "strona/glowna/05-kalkulatory.md",
+    "HOME_APPLICATIONS": "strona/glowna/06-zastosowania.md",
+    "HOME_RESEARCH": "strona/glowna/07-badania.md",
+    "HOME_METHOD": "strona/glowna/08-metodologia.md",
+}
+FOOTER = "strona/glowna/09-stopka.md"
+CALCULATOR_SOURCES = {
+    "CALCULATOR_INTRO": "strona/kalkulatory/wprowadzenie.md",
+    "CALCULATOR_INVOICE": "strona/kalkulatory/faktura.md",
+    "CALCULATOR_ARCHIVAL": "strona/kalkulatory/pozyczki-archiwalne.md",
+    "CALCULATOR_LEDGER": "strona/kalkulatory/pozyczka.md",
+}
+DOCS = {
+    ARTICLE: "jak-dziala.html",
+    "strona/metodologia/whitepaper.md": "whitepaper.html",
+    "strona/artykuly/wprowadzenie.md": "wprowadzenie.html",
+    "strona/pytania-i-odpowiedzi/faq.md": "faq.html",
+    "strona/artykuly/przyklady_waloryzacji.md": "przyklady_waloryzacji.html",
+    "strona/artykuly/pozyczka_w_talentach.md": "pozyczka_w_talentach.html",
+    "strona/metodologia/regula_publikacyjna.md": "regula_publikacyjna.html",
+    "strona/metodologia/specyfikacja.md": "specyfikacja.html",
+    "strona/metodologia/dla_agenta.md": "dla_agenta.html",
+    # Źródła badań zachowują dotychczasowe miejsce i publiczne adresy.
+    "materialy/wyscig_kandydatow.md": "wyscig_kandydatow.html",
+    "materialy/wyniki_test_stulecia_usa.md": "wyniki_test_stulecia_usa.html",
+    "materialy/wyniki_kruche_gospodarki.md": "wyniki_kruche_gospodarki.html",
+    "materialy/wyniki_talent_dwustronny.md": "wyniki_talent_dwustronny.html",
+    "materialy/walidacja_wag_talenta.md": "walidacja_wag_talenta.html",
+    "TIP/README.md": "tip.html",
+}
+GITHUB_BLOB = "https://github.com/kurek0010/talent/blob/main"
+SITE_LINKS = {
+    **DOCS,
+    CALCULATOR_SOURCES["CALCULATOR_INTRO"]: "kalkulator.html",
+    **{out: out for out in (*DOCS.values(), "index.html", "talent_strona.html", "kalkulator.html")},
+}
+
+
+def list_outputs() -> tuple[str, ...]:
+    return ("index.html", "talent_strona.html", "kalkulator.html", *DOCS.values())
+
+
+def list_sources() -> tuple[str, ...]:
+    """Kanoniczne pliki Markdown rzeczywiście wykorzystywane przez builder."""
+    return tuple(dict.fromkeys((*HOME_SOURCES.values(), FOOTER, *CALCULATOR_SOURCES.values(), *DOCS)))
+
+
+def rewrite_links(rendered: str, src_name: str) -> str:
+    """Link w Markdown jest względny do źródła, a wynik HTML leży w korzeniu repo.
+
+    Podmieniamy wyłącznie atrybuty href po renderowaniu; kod i wzory pozostają nietknięte.
+    Adres istniejącej podstrony nie zależy od położenia kanonicznego pliku Markdown.
+    """
+    def replace(match: re.Match[str]) -> str:
+        parsed = urlsplit(html_lib.unescape(match[1]))
+        if parsed.scheme or parsed.netloc or not parsed.path or parsed.path.startswith("/"):
+            return match[0]
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(src_name), parsed.path))
+        if target in SITE_LINKS:
+            resolved = SITE_LINKS[target]
+        elif parsed.path in SITE_LINKS and parsed.path.endswith(".html"):
+            # Starsze teksty czasem podają już adres wynikowy w korzeniu.
+            resolved = SITE_LINKS[parsed.path]
+        elif target.startswith("../"):
+            return match[0]
+        elif target.endswith((".md", ".py")):
+            # Niepublikowane materiały źródłowe, TIP-y oraz skrypty dostępne w repo.
+            resolved = f"{GITHUB_BLOB}/{target}"
+        else:
+            resolved = target
+        result = urlunsplit((*urlsplit(resolved)[:3], parsed.query, parsed.fragment))
+        return f'href="{html_lib.escape(result, quote=True)}"'
+    return re.sub(r'href="([^"\n]+)"', replace, rendered)
+
+
+def read_md(path: str) -> str:
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def render_md(path: str, *, content: str | None = None,
+              anchor_month: str = "", published_on: str = "") -> str:
+    text = read_md(path) if content is None else content
+    if anchor_month:
+        text = text.replace("__ANCHORFOR__", anchor_month).replace("__UPDATED__", published_on)
+    rendered = markdown.markdown(text.replace(LEAD_MARKER, ""), extensions=["tables", "fenced_code", "md_in_html"])
+    return rewrite_links(rendered, path)
+
+
+def article_lead(anchor_month: str, published_on: str) -> str:
+    text = read_md(ARTICLE)
+    if text.count(LEAD_MARKER) != 1:
+        raise ValueError(f"Oczekiwano dokładnie jednego markera {LEAD_MARKER} w {ARTICLE}")
+    lead, rest = text.split(LEAD_MARKER, 1)
+    if not lead.strip() or not rest.strip():
+        raise ValueError(f"Pusty lead lub felieton: {ARTICLE}")
+    fragment = render_md(ARTICLE, content=lead, anchor_month=anchor_month, published_on=published_on)
+    if "<h1>" not in fragment:
+        raise ValueError(f"Oczekiwano nagłówka # w {ARTICLE}")
+    fragment = fragment.replace("<h1>", "<h2>", 1).replace("</h1>", "</h2>", 1)
+    return fragment + '\n<p><a href="jak-dziala.html">Czytaj dalej</a></p>'
+
 # ---------------------------------------------------------------- strona glowna
 
-def build_index() -> None:
-    tpl = (SRC / "strona_szablon.html").read_text()
+def build_index(published_on_override: str | None = None) -> None:
+    layout = (SRC / "strona_szablon.html").read_text(encoding="utf-8")
+    tpl = (SRC / "strona_glowna.html").read_text(encoding="utf-8")
 
     anchors = json.load(open(DATA / "talent_anchors.json"))
-    anchor_month = list(anchors)[-1]
+    anchor_month = max(anchors)
     index_path = ROOT / "index.html"
-    published_on = date.today().isoformat()
-    if index_path.exists():
-        previous = re.search(
-            rf"Ostatnia kotwica: za {anchor_month}, opublikowana (\d{{4}}-\d{{2}}-\d{{2}})",
-            index_path.read_text(),
-        )
-        if previous:
-            published_on = previous[1]
+    # Data publikacji pochodzi z udokumentowanego rejestru, nigdy z daty
+    # przebudowy treści. Brak rejestracji świeżej kotwicy zatrzymuje publikację.
+    registry = talent_effective.load_registry(DATA)
+    last_publication = registry["publications"][-1]
+    if last_publication["observationMonth"] != anchor_month:
+        raise ValueError("Najnowsza kotwica nie ma potwierdzonej daty publikacji")
+    published_on = last_publication["publishedOn"]
+    if published_on_override is not None and date.fromisoformat(published_on_override).isoformat() != published_on:
+        raise ValueError("Nie można nadpisać udokumentowanej daty publikacji")
+    effective_data = json.dumps(talent_effective.build_view(registry), separators=(",", ":"))
 
     a = pd.read_csv(DATA / "talent_anchors.csv", index_col=0)
     a.index = pd.PeriodIndex(a.index, freq="M")
@@ -50,58 +169,58 @@ def build_index() -> None:
         anchor = anchors.get(key)
         if anchor is not None and all(math.isfinite(v) and v >= 0.001 for v in (price, anchor)):
             contract_data[key] = [round(price * 1000), round(anchor * 1000)]
-    avg_ic_2020 = a.loc[a.index.year == 2020, "I_c"].mean()
-    hook_pct = round(avg_ic_2020 / a["I_c"].iloc[-1] * 100)
-    loan_example = (ROOT / "strona/pozyczka_w_talentach.md").read_text(encoding="utf-8")
+    def render(path: str) -> str:
+        return render_md(path, anchor_month=anchor_month, published_on=published_on)
 
-    html = (tpl
-            .replace("__DATA__", json.dumps(anchors, separators=(",", ":")))
-            .replace("__CONTRACT_DATA__", json.dumps(contract_data, separators=(",", ":")))
-            .replace("__CONTRACT_SCRIPT__", (SRC / "kalkulator_umowy.js").read_text().rstrip())
-            .replace("__HOOK_PCT__", str(hook_pct))
-            .replace("__ANCHORFOR__", anchor_month)
-            .replace("__UPDATED__", published_on)
-            .replace("__LOAN_EXAMPLE__", markdown.markdown(loan_example, extensions=["tables", "md_in_html"])))
-    index_path.write_text(html)
-    (ROOT / "talent_strona.html").write_text(html)
-    print(f"index.html + talent_strona.html: {len(html)//1024} KB")
+    for marker, path in HOME_SOURCES.items():
+        fragment = render(path)
+        if marker == "HOME_INTRO":
+            fragment = fragment.replace("<h1>", '<h1 id="tytul">', 1)
+        tpl = tpl.replace(f"__{marker}__", fragment)
+    tpl = tpl.replace("__HOME_HOW__", article_lead(anchor_month, published_on))
+
+    def page(title: str, main: str, scripts: str) -> str:
+        html = (layout.replace("__PAGE_TITLE__", html_lib.escape(title, quote=True))
+                      .replace("__PUBLICATION_METADATA__", f'<meta name="talent-anchor" content="{anchor_month}">\n<meta name="talent-published-on" content="{published_on}">')
+                      .replace("__MAIN__", main)
+                      .replace("__FOOTER__", render(FOOTER))
+                      .replace("__SCRIPTS__", scripts))
+        if re.search(r"__[A-Z][A-Z_0-9]+__", html):
+            raise ValueError("Niewypełniony marker szablonu")
+        return html
+
+    home_scripts = (SRC / "strona_glowna_scripts.html").read_text(encoding="utf-8")
+    contract_core = (SRC / "kalkulator_core.js").read_text(encoding="utf-8").rstrip()
+    contract_script = (SRC / "kalkulator_umowy.js").read_text(encoding="utf-8").rstrip()
+    home_scripts = (home_scripts.replace("__DATA__", json.dumps(anchors, separators=(",", ":")))
+                                .replace("__EFFECTIVE_DATA__", effective_data)
+                                .replace("__CONTRACT_CORE__", contract_core)
+                                .replace("__CONTRACT_SCRIPT__", contract_script))
+    home_title = re.search(r"^# (.+)$", read_md(HOME_SOURCES["HOME_INTRO"]), re.M)[1]
+    html = page(home_title, tpl, home_scripts)
+    index_path.write_text(html, encoding="utf-8")
+    (ROOT / "talent_strona.html").write_text(html, encoding="utf-8")
+
+    calc = (SRC / "kalkulator_szablon.html").read_text(encoding="utf-8")
+    for marker, path in CALCULATOR_SOURCES.items():
+        fragment = render(path)
+        if marker == "CALCULATOR_INTRO":
+            fragment = fragment.replace("<h1>", '<h1 id="contract-heading">', 1)
+        calc = calc.replace(f"__{marker}__", fragment)
+    calc = (calc
+                .replace("__CONTRACT_DATA__", json.dumps(contract_data, separators=(",", ":")))
+                .replace("__EFFECTIVE_DATA__", effective_data)
+                .replace("__MARKET_3M__", json.dumps(json.loads((DATA / "pl_interbank_3m.json").read_text()), separators=(",", ":")))
+                .replace("__CONTRACT_CORE__", contract_core)
+                .replace("__CONTRACT_SCRIPT__", contract_script))
+    calculator_main, calculator_scripts = calc.split("</main>", 1)
+    calc_title = re.search(r"^# (.+)$", read_md(CALCULATOR_SOURCES["CALCULATOR_INTRO"]), re.M)[1]
+    calculator_html = page(calc_title + " — Talent (TLN)",
+                           calculator_main + "</main>", calculator_scripts + "<script>" + THEME_JS + "</script>")
+    (ROOT / "kalkulator.html").write_text(calculator_html, encoding="utf-8")
+    print("index.html + talent_strona.html + kalkulator.html")
 
 # ------------------------------------------------------------- dokumenty md->html
-
-DOCS = {  # plik md zrodlowy -> strona html (nazwa md == nazwa html)
-    # artykuly witryny: katalog strona/
-    "strona/whitepaper.md": "whitepaper.html",
-    "strona/wprowadzenie.md": "wprowadzenie.html",
-    "strona/faq.md": "faq.html",
-    "strona/regula_publikacyjna.md": "regula_publikacyjna.html",
-    # strony dowodowe: katalog materialy/ (material zrodlowy pod podrecznik)
-    "materialy/wyscig_kandydatow.md": "wyscig_kandydatow.html",
-    "materialy/wyniki_test_stulecia_usa.md": "wyniki_test_stulecia_usa.html",
-    "materialy/wyniki_kruche_gospodarki.md": "wyniki_kruche_gospodarki.html",
-    "materialy/wyniki_talent_dwustronny.md": "wyniki_talent_dwustronny.html",
-    "materialy/walidacja_wag_talenta.md": "walidacja_wag_talenta.html",
-    # TIP: katalog procesu (README linkuje do TIP-0001/0002)
-    "TIP/README.md": "tip.html",
-}
-
-# Podmiana wzglednych linkow markdown na linki do GitHub - potrzebne tylko dla
-# plikow spoza korzenia repo (np. TIP/README.md linkuje do TIP-0001-...md w
-# tym samym katalogu, ktory nie ma wlasnej strony HTML).
-GITHUB_BLOB = "https://github.com/kurek0010/talent/blob/main"
-LINK_REWRITES = {
-    "materialy/walidacja_wag_talenta.md": [
-        ("(walidacja_talent_pl.md)", f"({GITHUB_BLOB}/materialy/walidacja_talent_pl.md)"),
-        ("(../prototyp/src/walidacja_wag.py)", f"({GITHUB_BLOB}/prototyp/src/walidacja_wag.py)"),
-        ("(../prototyp/src/walidacja_pl.py)", f"({GITHUB_BLOB}/prototyp/src/walidacja_pl.py)"),
-        ("(odtworzenie-talenta-2021-2022.xlsx)", "(materialy/odtworzenie-talenta-2021-2022.xlsx)"),
-    ],
-    "TIP/README.md": [
-        ("(TIP-0001-noga-placowa-v02.md)", f"({GITHUB_BLOB}/TIP/TIP-0001-noga-placowa-v02.md)"),
-        ("(TIP-0002-mediana-wynagrodzen.md)", f"({GITHUB_BLOB}/TIP/TIP-0002-mediana-wynagrodzen.md)"),
-        ("(TIP-0003-tln-pln-prospektywny.md)", f"({GITHUB_BLOB}/TIP/TIP-0003-tln-pln-prospektywny.md)"),
-    ],
-}
-SITE_LINKS = {**DOCS, "specyfikacja.html": "specyfikacja.html", "dla_agenta.html": "dla_agenta.html"}
 
 # KaTeX auto-render (cdnjs). Delimitery: $$ dla wzorow blokowych; celowo BEZ
 # pojedynczego $ (kolizja z kwotami typu "147 $" w tresciach finansowych) -
@@ -201,29 +320,28 @@ wersja markdown jest kanoniczna.</p>
 
 
 def build_docs() -> None:
-    md = markdown.Markdown(extensions=["tables", "fenced_code"])
     for src_name, out_name in DOCS.items():
-        src_path = ROOT / src_name
-        if not src_path.exists():
-            print(f"POMINIETO (brak pliku): {src_name}")
-            continue
-        text = src_path.read_text()
-        # Linki między źródłami Markdown działają w repozytorium i na stronie.
-        for target, html in SITE_LINKS.items():
-            relative = posixpath.relpath(target, posixpath.dirname(src_name))
-            text = text.replace(f"]({relative})", f"]({html})")
-        for old, new in LINK_REWRITES.get(src_name, []):
-            text = text.replace(old, new)
+        text = read_md(src_name)
         title = next((l.lstrip("# ").strip() for l in text.splitlines()
                       if l.startswith("# ")), out_name)
-        body = md.reset().convert(text)
+        body = render_md(src_name, content=text)
         (ROOT / out_name).write_text(
-            SHELL.format(title=title, body=body, src=src_name, katex_js=KATEX_RENDER_JS,
+            SHELL.format(title=html_lib.escape(title), body=body, src=html_lib.escape(src_name), katex_js=KATEX_RENDER_JS,
                          theme_head=THEME_HEAD_SCRIPT, theme_switch=THEME_SWITCH_HTML,
                          theme_js=THEME_JS))
         print(f"{out_name} <- {src_name}")
 
 
 if __name__ == "__main__":
-    build_index()
-    build_docs()
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--list-outputs", action="store_true", help="Wygenerowane pliki HTML, po jednym w wierszu")
+    group.add_argument("--list-sources", action="store_true", help="Kanoniczne źródła Markdown, po jednym w wierszu")
+    args = parser.parse_args()
+    if args.list_outputs:
+        print(*list_outputs(), sep="\n")
+    elif args.list_sources:
+        print(*list_sources(), sep="\n")
+    else:
+        build_index()
+        build_docs()

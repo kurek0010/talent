@@ -1,0 +1,250 @@
+"""Independent acceptance tests for public HTML build, offline scratch only.
+
+Run: python -m unittest discover -s prototyp/tests -p test_strona.py
+The checked-out site is never overwritten by these tests.
+"""
+from __future__ import annotations
+
+from collections import Counter
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from fnmatch import fnmatchcase
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+BUILDER = "prototyp/src/build_strona.py"
+ARTICLE = "strona/artykuly/jak-dziala-talent.md"
+MARKER = "<!-- czytaj-dalej -->"
+EXPECTED_PAGES = {
+    "index.html", "talent_strona.html", "jak-dziala.html", "kalkulator.html",
+    "specyfikacja.html", "dla_agenta.html", "faq.html", "wprowadzenie.html",
+    "regula_publikacyjna.html", "whitepaper.html", "pozyczka_w_talentach.html",
+    "przyklady_waloryzacji.html", "tip.html", "walidacja_wag_talenta.html",
+    "wyniki_kruche_gospodarki.html", "wyniki_talent_dwustronny.html",
+    "wyniki_test_stulecia_usa.html", "wyscig_kandydatow.html",
+}
+# Hash navigation for the calculator is routed by JS rather than static anchors.
+CALC_FRAGMENTS = {"faktura", "pozyczka", "pozyczki-archiwalne", "rozliczenie-pozyczki"}
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__(convert_charrefs=True)
+        self.ids = []
+        self.links = []
+        self.meta = {}
+        self.feed(path.read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            self.ids.append(attrs['id'])
+        if tag == 'a' and attrs.get('href'):
+            self.links.append(attrs['href'])
+        if tag == 'meta' and 'name' in attrs:
+            self.meta[attrs['name']] = attrs.get('content')
+
+
+def run(root, *args):
+    result = subprocess.run([sys.executable, BUILDER, *args], cwd=root,
+                            text=True, capture_output=True, check=True)
+    return result.stdout
+
+
+def tree_hash(root):
+    return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in (root / "prototyp/data").rglob('*') if p.is_file()}
+
+
+def copy_repo(src, dest):
+    shutil.copytree(src, dest, ignore=shutil.ignore_patterns(
+        '.git', '.venv', '__pycache__', '.DS_Store', '.env', '.pytest_cache', 'node_modules'))
+
+
+class SiteAcceptance(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory(prefix="talent-qa-")
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.repo = (Path(cls.tmp.name) / "site").resolve()
+        copy_repo(ROOT, cls.repo)
+        cls.before_data = tree_hash(cls.repo)
+        cls.previous_meta = Page(cls.repo / "index.html").meta
+        cls.original_index = (cls.repo / "index.html").read_text(encoding="utf-8")
+        cls.outputs = set(run(cls.repo, "--list-outputs").splitlines())
+        cls.sources = set(run(cls.repo, "--list-sources").splitlines())
+        # Force generation of every output except homepage, whose old publication
+        # metadata is intentionally kept as input for the unchanged anchor date.
+        for path in cls.outputs - {"index.html"}:
+            p = cls.repo / path
+            if p.is_file():
+                p.unlink()
+        run(cls.repo)
+
+    def test_build_preserves_all_urls_and_data(self):
+        self.assertTrue(EXPECTED_PAGES.issubset(self.outputs),
+                        EXPECTED_PAGES - self.outputs)
+        self.assertEqual(self.before_data, tree_hash(self.repo))
+        for name in sorted(self.outputs):
+            with self.subTest(page=name):
+                path = self.repo / name
+                self.assertTrue(path.is_file())
+                text = path.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"__[A-Z][A-Z_0-9]+__")
+                self.assertIn("</html>", text)
+        self.assertEqual((self.repo / "index.html").read_bytes(),
+                         (self.repo / "talent_strona.html").read_bytes())
+
+    def test_internal_links_and_unique_ids(self):
+        parsed = {name: Page(self.repo / name) for name in self.outputs}
+        for name, page in parsed.items():
+            with self.subTest(page=name):
+                self.assertFalse([x for x, count in Counter(page.ids).items() if count > 1],
+                                 f"Duplicate ids in {name}")
+            for href in page.links:
+                url = urlsplit(href)
+                if url.scheme or url.netloc:
+                    # Self-referential links to the current branch should track
+                    # Markdown moves too; pinned historical commit links remain valid.
+                    prefix = "/kurek0010/talent/blob/main/"
+                    if url.netloc == "github.com" and url.path.startswith(prefix):
+                        target = self.repo / unquote(url.path[len(prefix):])
+                        with self.subTest(page=name, href=href):
+                            self.assertTrue(target.is_file(), f"Stale link to moved repository file: {href}")
+                    continue
+                target = ((self.repo / unquote(url.path).lstrip('/')) if url.path.startswith('/')
+                          else (self.repo / name).parent / unquote(url.path)) if url.path else self.repo / name
+                target = target.resolve()
+                if target.is_dir():
+                    target /= "index.html"
+                with self.subTest(page=name, href=href):
+                    self.assertTrue(target.is_relative_to(self.repo), f"Outside site: {href}")
+                    self.assertTrue(target.is_file(), f"Broken link: {href}")
+                    if url.fragment and target.suffix == '.html':
+                        key = str(target.relative_to(self.repo))
+                        dest = parsed.get(key) or Page(target)
+                        frag = unquote(url.fragment)
+                        self.assertTrue(frag in dest.ids or
+                                        (key == "kalkulator.html" and frag in CALC_FRAGMENTS),
+                                        f"Missing target #{frag} in {key}")
+
+    def test_publication_date_and_rates(self):
+        html = (self.repo / "index.html").read_text(encoding="utf-8")
+        meta = Page(self.repo / "index.html").meta
+        data = json.loads((self.repo / "prototyp/data/processed/talent_anchors.json").read_text())
+        latest_month = max(data)
+        # Rebuilding documentation must not pretend to publish a new anchor.
+        self.assertEqual(latest_month, meta.get("talent-anchor"))
+        expected_date = self.previous_meta.get("talent-published-on")
+        if not expected_date:
+            match = re.search(rf"Ostatnia kotwica: za {latest_month}, opublikowana (\d{{4}}-\d\d-\d\d)", self.original_index)
+            expected_date = match.group(1) if match else None
+        if latest_month == '2026-11':
+            self.assertEqual(data[latest_month], 581.947)
+            self.assertEqual(meta.get("talent-published-on"), '2026-12-25')
+        if expected_date:
+            self.assertEqual(meta.get("talent-published-on"), expected_date)
+        self.assertIn(latest_month, html)
+        # Both pages must embed exactly the dataset, not stale demo rates.
+        for name, id_, field in (("index.html", "talent-anchors", None),
+                                 ("kalkulator.html", "contract-rates", 1)):
+            page = (self.repo / name).read_text(encoding="utf-8")
+            match = re.search(r'<script\b[^>]*\bid=[\"\']' + id_ + r'[\"\'][^>]*>(.*?)</script>', page, re.S)
+            self.assertIsNotNone(match, f"Missing dataset {id_}")
+            embedded = json.loads(match.group(1))
+            if field is None:
+                self.assertEqual(data, embedded)
+            else:
+                self.assertEqual(round(data[latest_month] * 1000), embedded[latest_month][field])
+
+    def test_effective_registry_is_distinct_and_frozen(self):
+        """Independent check of builder materialization; no recalculation of raw rows."""
+        registry = json.loads((self.repo / "prototyp/data/processed/talent_effective.json").read_text())
+        def embedded(name):
+            html = (self.repo / name).read_text(encoding="utf-8")
+            match = re.search(r'<script\b[^>]*\bid=[\"\']talent-effective-data[\"\'][^>]*>(.*?)</script>', html, re.S)
+            self.assertIsNotNone(match, f"Missing effective dataset in {name}")
+            return json.loads(match.group(1))
+        home = embedded('index.html')
+        calc = embedded('kalkulator.html')
+        self.assertEqual(home, calc)
+        self.assertEqual(home['firstMonth'], '2027-01')
+        self.assertEqual(home['publications'], registry['publications'])
+        current_month = datetime.now(ZoneInfo('Europe/Warsaw')).strftime('%Y-%m')
+        first = max((x for x in registry['publications'] if x['publishedOn'] < '2027-01-01'),
+                    key=lambda r:(r['publishedOn'],r['observationMonth']))
+        if current_month < '2027-01':
+            self.assertNotIn('2027-01', home['values'], 'future rate must remain an announcement')
+        else:
+            self.assertEqual(home['values']['2027-01']['anchor'], first['anchor'])
+        self.assertEqual({k:first[k] for k in ('anchor','price','observationMonth','publishedOn')},
+                         {'anchor':581947,'price':370809,'observationMonth':'2026-11','publishedOn':'2026-12-25'})
+        # Every materialized value must use the latest date strictly before the first day;
+        # publication on a later day/month must not retrospectively change an earlier month.
+        for month, value in home['values'].items():
+            with self.subTest(month=month):
+                self.assertGreaterEqual(month, '2027-01')
+                eligible = [r for r in registry['publications'] if r['publishedOn'] < month + '-01']
+                self.assertTrue(eligible)
+                candidate = max(eligible, key=lambda r:(r['publishedOn'],r['observationMonth']))
+                for field in ('anchor','price','observationMonth','publishedOn'):
+                    self.assertEqual(value[field], candidate[field])
+        raw = json.loads((self.repo / "prototyp/data/processed/talent_anchors.json").read_text())
+        self.assertEqual(raw['2026-11'],581.947)
+        self.assertEqual(raw['2026-10'],582.53)
+
+    def test_single_article_source_and_mutation(self):
+        article = self.repo / ARTICLE
+        source = article.read_text(encoding="utf-8")
+        self.assertEqual(source.count(MARKER), 1)
+        self.assertIn(ARTICLE, self.sources)
+        self.assertIn('jak-dziala.html', [urlsplit(link).path for link in Page(self.repo/'index.html').links])
+        self.assertNotIn('wyscig_kandydatow.html', [urlsplit(link).path for link in Page(self.repo/'index.html').links])
+        # A mutation of one source must reach both lead and full article, and a
+        # mutation after marker must reach the article only. No site files edited.
+        with tempfile.TemporaryDirectory(prefix="talent-lead-mutation-") as temp:
+            copy = Path(temp) / 'site'
+            copy_repo(self.repo, copy)
+            before, after = source.split(MARKER)
+            (copy / ARTICLE).write_text(before + '\n\nTestLeadQA20261227\n\n' + MARKER +
+                                        '\n\nTestBodyQA20261227\n\n' + after, encoding="utf-8")
+            run(copy)
+            home = (copy/'index.html').read_text(encoding="utf-8")
+            full = (copy/'jak-dziala.html').read_text(encoding="utf-8")
+            self.assertEqual(home.count('TestLeadQA20261227'), 1)
+            self.assertNotIn('TestBodyQA20261227', home)
+            self.assertEqual(full.count('TestLeadQA20261227'), 1)
+            self.assertEqual(full.count('TestBodyQA20261227'), 1)
+            self.assertEqual(tree_hash(self.repo), tree_hash(copy))
+            self.assertEqual(Page(copy/'index.html').meta.get('talent-published-on'),
+                             Page(self.repo/'index.html').meta.get('talent-published-on'))
+
+    def test_ci_covers_markdown_and_generated_outputs(self):
+        content = (self.repo / '.github/workflows/przebudowa_strony.yml').read_text()
+        trigger = content.split('permissions:', 1)[0]
+        # GitHub path patterns are validated by inspecting the declared patterns
+        # rather than dispatching a production workflow.
+        patterns = [m.strip().strip('\"\'') for m in re.findall(r'^\s*-\s+([^\n#]+)', trigger, re.M)]
+        for src in self.sources:
+            if src.endswith('.md'):
+                with self.subTest(source=src):
+                    self.assertTrue(any(fnmatchcase(src, p) for p in patterns), f"MD edit won't trigger build: {src}")
+        monthly = (self.repo / '.github/workflows/publikacja_kotwicy.yml').read_text()
+        for name, workflow in [('content', content), ('monthly', monthly)]:
+            with self.subTest(workflow=name):
+                self.assertIn('--list-outputs', workflow, 'Output list must be generated from builder')
+        self.assertRegex(content, r'git\s+(?:status\s+--porcelain|add\s+[^\n]*\$)',
+                         'Untracked generated HTML must not be missed by git diff --quiet')
+
+
+if __name__ == '__main__':
+    unittest.main()

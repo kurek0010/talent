@@ -1,8 +1,8 @@
 name: Publikacja kotwicy TLN-PLN
 
-# Kadencja z strona/regula_publikacyjna.md §2 / POLITYKA_danych_v0.1.md §2:
-# odciecie danych 24. dnia 12:00 CET, kotwica 25. dnia. Cron 09:00 UTC = zawsze
-# po poludniu CET/CEST 24. dnia poprzedniego dnia -> bezpieczny margines.
+# Kadencja z strona/metodologia/regula_publikacyjna.md i POLITYKA_danych_v0.1.md:
+# kotwica za poprzedni miesiac jest zwykle publikowana 25. dnia;
+# TIP-0004 stosuje rzeczywista date ogloszenia w strefie Europe/Warsaw, nie cron.
 #
 # Cron wlaczony 2026-07-09 po: (1) lokalnym tescie pelnego lancucha
 # (fetch_gus.py -> talent_update.py -> build_strona.py, opublikowana kotwica
@@ -91,18 +91,26 @@ jobs:
         if: steps.update.outputs.exit_code != '0'
         run: exit 1
 
+      - name: Rejestr rzeczywistych publikacji i rozpoczętych miesięcy (TIP-0004)
+        run: python prototyp/src/talent_effective.py register
+
       - name: Aktualizacja przeliczeń walut z NBP
         continue-on-error: true
         working-directory: prototyp
         run: python src/update_fx.py
 
+      - name: Aktualizacja stóp 3M z Eurostatu
+        continue-on-error: true
+        working-directory: prototyp
+        run: python src/fetch_market_rates.py
+
       - name: Czy są nowe dane?
         id: check
         run: |
-          if ! git diff --quiet -- prototyp/data/processed/talent_published.json prototyp/data/processed/talent_w_walutach.csv; then
+          if ! git diff --quiet -- prototyp/data/processed/talent_published.json prototyp/data/processed/talent_effective.json prototyp/data/processed/talent_w_walutach.csv prototyp/data/processed/pl_interbank_3m.json; then
             echo "strona=true" >> "$GITHUB_OUTPUT"
           fi
-          if ! git diff --quiet -- prototyp/data/first_prints_pln.json prototyp/data/processed/talent_published.json prototyp/data/processed/talent_w_walutach.csv; then
+          if ! git diff --quiet -- prototyp/data/first_prints_pln.json prototyp/data/processed/talent_published.json prototyp/data/processed/talent_effective.json prototyp/data/processed/talent_w_walutach.csv prototyp/data/processed/pl_interbank_3m.json; then
             echo "dane=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -122,6 +130,7 @@ jobs:
       - name: Commit i push
         if: steps.check.outputs.dane == 'true' && !inputs.dry_run
         run: |
+          python prototyp/src/talent_effective.py verify-for-publish
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -129,24 +138,28 @@ jobs:
           MONTH_VAL=$(echo "$ANCHOR_LINE" | sed -E 's/Kotwica po:[[:space:]]*([0-9-]+) = ([0-9.]+).*/\1: \2/')
           ALERTS=$(grep '^ALERT' /tmp/update_log.txt || true)
 
-          git add \
+          output_list=$(python prototyp/src/build_strona.py --list-outputs)
+          test -n "$output_list"
+          mapfile -t outputs <<< "$output_list"
+          git add -- \
             prototyp/data/first_prints_pln.json \
             prototyp/data/processed/talent_anchors.csv \
             prototyp/data/processed/talent_anchors.json \
             prototyp/data/processed/talent_published.json \
+            prototyp/data/processed/talent_effective.json \
             prototyp/data/processed/talent_w_walutach.csv \
-            index.html talent_strona.html whitepaper.html wprowadzenie.html faq.html \
-            regula_publikacyjna.html wyscig_kandydatow.html \
-            wyniki_test_stulecia_usa.html wyniki_kruche_gospodarki.html \
-            wyniki_talent_dwustronny.html walidacja_wag_talenta.html tip.html
+            prototyp/data/processed/pl_interbank_3m.json \
+            "${outputs[@]}"
 
           if [ "${{ steps.check.outputs.strona }}" != 'true' ]; then
             git commit -m "Zapisz nowe dane wejściowe GUS"
           elif [ -z "$MONTH_VAL" ]; then
-            git commit -m "Aktualizacja przeliczeń walut TLN"
+            git commit -m "Aktualizacja danych porównawczych TLN"
           elif [ -n "$ALERTS" ]; then
             git commit -m "Kotwica TLN-PLN za ${MONTH_VAL}" -m "$ALERTS"
           else
             git commit -m "Kotwica TLN-PLN za ${MONTH_VAL}"
           fi
-          git push
+          # Ponowna kontrola daty tuż przed krótkim wysłaniem do publicznego main.
+          python prototyp/src/talent_effective.py verify-for-publish --base-ref HEAD^
+          timeout --kill-after=30s 5m git push

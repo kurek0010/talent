@@ -6,10 +6,16 @@ Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wy
 
 ## Dokumentacja
 
-- [Wprowadzenie](strona/wprowadzenie.md) i [FAQ](strona/faq.md) omawiają zasadę waloryzacji na przykładach pożyczki i płatności odroczonej.
-- [Whitepaper](strona/whitepaper.md) definiuje indeks jako średnią geometryczną cen i płac. Dowód minimalizacji dotyczy konkretnej dwustronnej miary żalu w modelu jednej płatności.
-- [Reguła publikacyjna](strona/regula_publikacyjna.md) i [polityka danych](POLITYKA_danych_v0.1.md) opisują miesięczną aktualizację i ograniczenia prototypu. Zmiany metody przechodzą przez [TIP](TIP/).
-- [Kalkulator waloryzacji umowy](index.html#waloryzacja) rozlicza fakturę lub wylicza dziesięć rocznych rat pożyczki według miesięcznych odczytów Talenta. [Przelicznik Talenta](index.html#dane) przelicza kwoty między TLN a PLN według odczytu za miesiąc wybranej daty.
+- [Wprowadzenie](strona/artykuly/wprowadzenie.md) i [FAQ](strona/pytania-i-odpowiedzi/faq.md) omawiają zasadę waloryzacji na przykładach pożyczki i płatności odroczonej.
+- [Whitepaper](strona/metodologia/whitepaper.md) definiuje indeks jako średnią geometryczną cen i płac. Dowód minimalizacji dotyczy konkretnej dwustronnej miary żalu w modelu jednej płatności.
+- [Reguła publikacyjna](strona/metodologia/regula_publikacyjna.md) i [polityka danych](POLITYKA_danych_v0.1.md) opisują miesięczną aktualizację i ograniczenia prototypu. Zmiany metody przechodzą przez [TIP](TIP/).
+- [Kalkulator waloryzacji umowy](kalkulator.html) pozwala symulować waloryzację faktury, porównywać archiwalne pożyczki i ewidencjonować rzeczywiste spłaty w wybranych miesiącach. [Przelicznik Talenta](index.html#dane) przelicza kwoty między TLN a PLN według odczytu za wybrany miesiąc.
+
+## Edycja strony bez HTML
+
+Wszystkie źródła tekstów witryny opisano w [przewodniku redakcyjnym](strona/README.md). Numerowane [fragmenty strony głównej](strona/glowna/) odpowiadają jej sekcjom. [Jak działa Talent](strona/artykuly/jak-dziala-talent.md) to jeden pełny artykuł; fragment do markera `<!-- czytaj-dalej -->` trafia automatycznie na stronę główną. Opisy zakładek są w [strona/kalkulatory/](strona/kalkulatory/), FAQ w [strona/pytania-i-odpowiedzi/](strona/pytania-i-odpowiedzi/), a dokumenty techniczne w [strona/metodologia/](strona/metodologia/).
+
+Po edycji przebuduj stronę poleceniem opisanym niżej. Nie edytuj wygenerowanych plików HTML; generator może je nadpisać. Linki względne do publicznych podstron są przeliczane automatycznie przez builder.
 
 ## Wyniki historyczne
 

@@ -1,6 +1,6 @@
 # Instrukcja miesięcznej aktualizacji Talenta (dla Claude Code / administratora)
 
-**Stan dokumentacji:** 2026-11-15. Instrukcja opisuje miesięczne odczyty badawcze TLN-PLN. [Reguła publikacyjna](strona/regula_publikacyjna.md) · [Polityka danych](POLITYKA_danych_v0.1.md)
+**Stan dokumentacji:** 2026-12-27. Instrukcja opisuje miesięczne odczyty TLN-PLN i osobny rejestr kursów obowiązujących od stycznia 2027 (TIP-0004). [Reguła publikacyjna](strona/metodologia/regula_publikacyjna.md) · [Polityka danych](POLITYKA_danych_v0.1.md)
 
 Od 25. dnia miesiąca aktualizator oczekuje kotwicy za poprzedni miesiąc. Planowane odcięcie wejść 24. dnia o 12:00 wymaga archiwum dat dostępności danych. Workflow nie generuje szeregu dziennego.
 
@@ -22,15 +22,16 @@ cron `0 9 25 * *` (25. dnia miesiąca, 09:00 UTC):
    kotwice (dopisuje po ostatniej kotwicy z rejestru `talent_published.json`).
    Kaskada awaryjna: 1 brakujący miesiąc CPI = carry-forward ostatniej dynamiki
    + alert; 2 kolejne braki = przerwanie **bez** publikacji (Issue w repo).
-3. `prototyp/src/update_fx.py` — uzupełnia przeliczenia na podstawie kursów NBP, po czym `prototyp/src/build_strona.py` przebudowuje stronę.
-4. Workflow zapisuje nowe dane wejściowe GUS również wtedy, gdy kolejna
+3. `prototyp/src/talent_effective.py register` — po udanym obliczeniu dopisuje tylko nowe publikacje z datą w czasie warszawskim oraz rozpoczęte miesiące do rejestru `talent_effective.json`. Zakazuje podmiany starych odczytów i antydatowania.
+4. `prototyp/src/update_fx.py` — uzupełnia przeliczenia na podstawie kursów NBP, po czym `prototyp/src/build_strona.py` przebudowuje stronę.
+5. Workflow sprawdza `talent_effective.py verify-for-publish` przed commitem i po commicie (z odniesieniem do poprzedniego HEAD), następnie wysyła do publicznego `main` w ograniczonym czasie. Nowej publikacji nie rozpoczyna tuż przed północą w Polsce. Workflow zapisuje nowe dane wejściowe GUS również wtedy, gdy kolejna
    kotwica nie jest jeszcze wymagana. Po zmianie kotwic lub przeliczeń NBP
    zapisuje również wygenerowaną stronę. Commit z nową kotwicą ma tytuł
    `Kotwica TLN-PLN za YYYY-MM: <wartość>` i zawiera ewentualne alerty.
 
 **Ręczne uruchomienie:** zakładka Actions → „Publikacja kotwicy TLN-PLN" →
 Run workflow (opcjonalnie zaznacz `dry_run`, żeby zobaczyć podgląd zmian bez
-commita/pusha).
+commita/pusha). Preferuj workflow zamiast ręcznego pusha; nie publikuj plików kotwic bez odrębnego rejestru i prawdziwej daty ogłoszenia. Przy niejednoznacznym wyniku wysłania najpierw sprawdź stan publicznego `main`, nie przypisuj innej daty tej samej publikacji.
 
 **Wyłączenie:** zakładka Actions → „Publikacja kotwicy TLN-PLN" → „…" →
 Disable workflow. Albo usuń/zakomentuj blok `schedule:` w pliku workflow
@@ -42,16 +43,7 @@ instrukcją, co ma zrobić człowiek (zwykle: ręczny wpis do
 
 **Drugi automat — przebudowa strony po zmianie treści.** GitHub Action
 `.github/workflows/przebudowa_strony.yml` (działa od 2026-07-12): trigger to
-push na `main`, który zmienia jeden z plików `.md` kompilowanych na stronę
-(dokładnie klucze słownika `DOCS` w `build_strona.py`) albo
-`prototyp/src/strona_szablon.html`/`prototyp/src/build_strona.py`. Uruchamia
-wyłącznie `build_strona.py` i commituje wygenerowane HTML (autor
-`github-actions[bot]`, komunikat `Przebudowa strony po zmianie treści`) —
-tylko jeśli builder faktycznie coś zmienił. Dokumenty spoza słownika `DOCS`
-(`materialy/SZKIC_`, `materialy/TALENTY_`, `materialy/waluty/` itd.) nie są na liście
-`paths` i push do nich nie uruchamia builda. **Dodajesz plik do `DOCS`** →
-dopisz go też do `paths` w tym workflow, inaczej treść się zmieni, ale strona
-nie. Wyłączenie: zakładka Actions → „Przebudowa strony po zmianie treści" →
+push na `main`, który zmienia źródło Markdown w `strona/`, opublikowany raport z `materialy/`, rejestr TIP albo szablony, builder lub skrypty kalkulatora. Uruchamia wyłącznie `build_strona.py` i commituje wygenerowane HTML (autor `github-actions[bot]`, komunikat `Przebudowa strony po zmianie treści`) tylko jeśli builder faktycznie coś zmienił, w tym nowy nieśledzony plik. Listy wyników i wejść Markdown daje `python prototyp/src/build_strona.py --list-outputs` lub `--list-sources`. Dodając źródło spoza `strona/` do mapy generatora, należy dopisać je do `paths` w workflow. Dokumenty robocze z `materialy/` nie uruchamiają builda. Wyłączenie: zakładka Actions → „Przebudowa strony po zmianie treści" →
 „…" → Disable workflow.
 
 ## Przeliczenia walutowe

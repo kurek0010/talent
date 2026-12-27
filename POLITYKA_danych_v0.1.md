@@ -1,6 +1,6 @@
 # Polityka danych TLN-PLN — v0.1
 
-**Stan dokumentacji:** 2026-11-15. Opis polskiego prototypu i założeń do rozstrzygnięcia przed wdrożeniem reguły rozliczeniowej. [Reguła publikacyjna](strona/regula_publikacyjna.md)
+**Stan dokumentacji:** 2026-11-15. Opis polskiego prototypu i założeń do rozstrzygnięcia przed wdrożeniem reguły rozliczeniowej. [Reguła publikacyjna](strona/metodologia/regula_publikacyjna.md)
 
 ## 1. Rejestr serii
 
@@ -22,7 +22,7 @@ Serie z `prototyp/data/raw/` służą badaniom historycznym. Metryki obliczone n
 
 ## 2. Cykl miesięczny
 
-Workflow zaplanowano na 25. dzień miesiąca. Kod aktualizacji oczekuje wtedy kotwicy za poprzedni miesiąc. Wcześniejszy projekt przewidywał odcięcie 24. dnia o 12:00. Pobranie aktualnej tabeli 25. dnia nie wystarcza do potwierdzenia, że dane były dostępne przed odcięciem.
+Workflow zaplanowano na 25. dzień miesiąca. Kod aktualizacji oczekuje wtedy kotwicy za poprzedni miesiąc. Wcześniejszy projekt przewidywał odcięcie 24. dnia o 12:00. Pobranie aktualnej tabeli 25. dnia nie wystarcza do potwierdzenia, że dane były dostępne przed odcięciem. Odrębna reguła rozliczeniowa od I 2027 ([TIP-0004](TIP/TIP-0004-staly-kurs-miesieczny.md)) opiera się na faktycznej dacie ogłoszenia, nie na dniu zaplanowanym przez cron; nie zmienia źródeł ani wzoru kotwic.
 
 ## 3. Dane używane w obliczeniu
 

@@ -1,6 +1,6 @@
 # TLN-PLN — karta polskiego prototypu
 
-**Status:** prototyp badawczy dla polskiej gospodarki i rozliczeń w PLN. [Strona główna](../../index.html) · [Reguła publikacyjna](../../strona/regula_publikacyjna.md)
+**Status:** prototyp badawczy dla polskiej gospodarki i rozliczeń w PLN. [Strona główna](../../index.html) · [Reguła publikacyjna](../../strona/metodologia/regula_publikacyjna.md)
 
 ## Dane używane przez aktualizator
 

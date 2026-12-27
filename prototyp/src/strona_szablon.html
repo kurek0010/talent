@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+__PUBLICATION_METADATA__
 <script>
 (function(){
  try{
@@ -12,9 +13,9 @@
  }catch(e){document.documentElement.setAttribute('data-theme','dark');}
 })();
 </script>
-<title>Talent (TLN) — propozycja standardu rozliczania umów</title>
+<title>__PAGE_TITLE__</title>
 <meta name="description" content="Prototyp wspólnego standardu rozliczania umów w PLN oparty na zmianach cen i przeciętnych wynagrodzeń.">
-<meta property="og:title" content="Talent (TLN) — propozycja standardu rozliczania umów">
+<meta property="og:title" content="__PAGE_TITLE__">
 <meta property="og:description" content="Indeks Talenta dla Polski, przelicznik oraz metoda waloryzacji opartej na cenach i wynagrodzeniach.">
 <meta property="og:type" content="website">
 <style>
@@ -130,9 +131,10 @@ a{color:var(--ac)}
 .scenario .example{width:100%;margin:auto 0 0}
 .scenario .example th,.scenario .example td{padding:8px 10px}
 .contract-form{margin:16px 0}
-.contract-amount{display:grid;max-width:16rem;gap:4px;font:bold .875rem/1.4 Arial,sans-serif}
+.contract-amount,.contract-loan-terms label{display:grid;max-width:16rem;gap:4px;font:bold .875rem/1.4 Arial,sans-serif}
 .contract-form input,.contract-form select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--tx);font:1rem Arial,sans-serif}
 .contract-date-fields:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}
+.contract-loan-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .contract-date-fields fieldset{min-width:0;border:0}
 .contract-date-fields legend{margin-bottom:4px;font:bold .875rem/1.4 Arial,sans-serif}
 .contract-date-parts{display:grid;grid-template-columns:minmax(5rem,1fr) minmax(7rem,1.4fr) minmax(4rem,.8fr);gap:6px;max-width:22rem}
@@ -149,30 +151,77 @@ a{color:var(--ac)}
 .contract-meta{color:var(--mut);font-size:.85rem}
 .contract-meta{margin-top:8px}
 .contract-invoice-amount{font-size:1.55rem;font-variant-numeric:tabular-nums;color:var(--ac)}
+.contract-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.contract-comparison .card{min-width:0;margin:0}
+.contract-comparison h3{margin:0 0 8px;font-size:1.12rem}
 .contract-result{width:100%;max-width:640px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .contract-result th,.contract-result td{padding:7px 6px;text-align:left;border-bottom:1px solid var(--border)}
-.contract-result td:nth-child(3),.contract-result td:nth-child(4),.contract-result thead th:nth-child(3),.contract-result thead th:nth-child(4),.contract-result tfoot td{text-align:right}
+.contract-result tbody td:nth-child(n+3),.contract-result thead th:nth-child(n+3),.contract-result tfoot td{text-align:right}
 .contract-result td{white-space:nowrap}
 .contract-result tfoot{background:var(--tint);font-weight:bold}
 #contract-status{margin:0}
 #contract-status:not(:empty){margin-bottom:12px}
 #template-notice{margin:12px 0;padding:10px 12px;border:1px solid var(--tint-border);background:var(--tint)}
-@media(max-width:740px){.contract-date-fields:not([hidden]){grid-template-columns:1fr}}
+@media(max-width:740px){.contract-date-fields:not([hidden]),.contract-comparison{grid-template-columns:1fr}}
 @media(max-width:450px){.contract-result{font-size:.875rem}.contract-result th,.contract-result td{padding:6px 4px}}
 @media(max-width:760px){.scenarios{grid-template-columns:1fr}}
 @media(max-width:780px){.split-hero{grid-template-columns:1fr;gap:16px}.split-hero .hero h1{margin-bottom:9px}.split-hero .hero p{font-size:1.05rem}.split-hero .actions{margin-top:12px}}
+
+/* Miesięczne formularze i czytelne statusy rozliczeń */
+[hidden]{display:none!important}
+.month-picker{min-width:0;border:0;margin:0 0 8px}
+.month-picker legend{margin-bottom:5px;font:bold .875rem/1.4 Arial,sans-serif}
+.contract-date-parts{grid-template-columns:minmax(5rem,1fr) minmax(7rem,1.4fr) auto;max-width:25rem;align-items:center}
+.month-picker select,.month-picker button{min-width:0;min-height:44px;padding:8px;border:1px solid var(--border-hover);border-radius:7px;background:var(--bg);color:var(--tx);font:.9rem Arial,sans-serif}
+.month-picker button{cursor:pointer}
+.month-picker select:focus-visible,.month-picker button:focus-visible,.calc input:focus-visible,.calc select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.contract-modes{padding-bottom:12px;border-bottom:1px solid var(--border)}
+.contract-modes [aria-selected="true"]{font-weight:bold;background:var(--tint);border-color:var(--ac);color:var(--tx)}
+.contract-modes button{min-height:44px;flex:1}
+.contract-fields{padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:16px}
+.contract-form button{min-height:44px;margin:6px 6px 6px 0}
+.contract-form .month-today,.contract-modes button{margin:0}
+.contract-form .contract-secondary{background:var(--bg)}
+.contract-form input,.contract-form select{min-height:44px}
+.contract-amount{max-width:21rem}
+.contract-comparison .card{border:1px solid var(--border);background:var(--bg)}
+.invoice-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}
+.contract-form h3{margin:12px 0 8px}
+.result-callout{border:1px solid var(--tint-border);background:var(--tint);border-radius:8px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+.result-callout:empty{display:none}
+.result-callout p{margin:4px 0 8px}
+.result-callout dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;max-width:40rem}
+.result-callout dd{margin:0;font-variant-numeric:tabular-nums;font-weight:bold;text-align:right}
+.result-warning{border-color:var(--ac);font-weight:bold}
+.payment-entry{padding:12px;background:var(--bg);border-radius:8px}
+.ledger-table{max-width:none;min-width:620px}
+.ledger-table td,.ledger-table th{vertical-align:middle}
+.ledger-table td:first-child{text-align:left}
+.ledger-table button{margin:0 3px 4px 0;padding:5px 8px}
+.contract-result td.status-cell{white-space:normal;min-width:105px}
+.hash-anchor{scroll-margin:20px;display:block;height:0}
+.calc .month-picker{margin:0 0 12px}
+.calc-note{font-size:.84rem;line-height:1.55}
+@media(max-width:740px){.contract-comparison,.invoice-comparison{grid-template-columns:1fr}.contract-modes button{flex:1 1 36%}}
+@media(max-width:440px){.contract-form{padding:12px}.contract-modes button{flex:1 1 100%;text-align:left}.contract-date-parts{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:4px}.month-picker select,.month-picker button{padding:7px 5px}.contract-loan-terms{grid-template-columns:1fr}.result-callout dl{grid-template-columns:1fr}.result-callout dd{text-align:left;margin-bottom:6px}.contract-form .contract-secondary{width:100%;margin-right:0}}
+.effective-quotes{padding:10px 12px;margin:0 0 15px;border:1px solid var(--tint-border);border-radius:8px;background:var(--tint);font:.9rem/1.5 Arial,sans-serif}
+.effective-quotes p{margin:0 0 5px}
+.effective-quotes p:last-child{margin:0}
+.effective-current{color:var(--tx);font-weight:bold}
+.effective-next{color:var(--tx);font-size:.86rem}
 </style>
 </head>
 <body>
 <header class="topbar">
-<a class="brand" href="#poczatek">Talent <span>TLN</span></a>
+<a class="brand" href="index.html#poczatek">Talent <span>TLN</span></a>
 <nav aria-label="Nawigacja główna">
-<a href="#jak-dziala">Jak działa</a>
-<a href="#dane">Przelicznik</a>
-<a href="#waloryzacja">Waloryzacja umowy</a>
-<a href="#zastosowania">Zastosowania</a>
-<a href="#badania">Badania</a>
-<a href="#metoda">Metodologia</a>
+<a href="index.html#jak-dziala">Jak działa Talent</a>
+<a href="index.html#dane">Przelicznik</a>
+<a href="kalkulator.html">Kalkulator waloryzacji umowy</a>
+<a href="index.html#zastosowania">Zastosowania</a>
+<a href="index.html#badania">Badania</a>
+<a href="index.html#metoda">Metodologia</a>
+<a href="faq.html">FAQ</a>
 </nav>
 <div class="theme-switch" role="group" aria-label="Motyw strony">
 <button class="theme-btn" data-theme-btn="dark">Ciemny</button>
@@ -180,333 +229,8 @@ a{color:var(--ac)}
 <button class="theme-btn" data-theme-btn="light">Jasny</button>
 </div>
 </header>
-<main id="poczatek">
-<p id="template-notice" hidden>To szablon do edycji treści. Artykuły, dane i działające obliczenia są w <a href="../../index.html">wygenerowanym podglądzie strony</a>.</p>
-<section class="split-hero" aria-label="Talent i jego wartość">
-<div class="hero" aria-labelledby="tytul">
-<p class="status">Prototyp badawczy · Polska</p>
-<h1 id="tytul">Talent (TLN) — propozycja standardu rozliczania umów</h1>
-<p>Talent to propozycja standardu rozliczania umów dla osób prywatnych i przedsiębiorstw. W rozwijanej obecnie wersji dla Polski opiera się na otwartej regule waloryzacji, która dzieli między strony wpływ zmian cen i przeciętnych wynagrodzeń. Tę samą zasadę można zastosować w innych gospodarkach, dla których dostępne są regularne i porównywalne dane o cenach i płacach.</p>
-<p>Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wyniku oraz ocenę skutków przyjętej zasady.</p>
-<p>Wykres pokazuje, jak zmieniał się indeks Talenta. Przelicznik pozwala sprawdzić wartość wybranej kwoty w talentach i złotych.</p>
-<div class="actions"><a class="primary" href="#jak-dziala">Jak działa Talent</a><a href="#waloryzacja">Oblicz waloryzację</a></div>
-</div>
-<div class="panel">
-<h3>Wykres Talenta</h3>
-<div class="panel-head">
-<span class="mname" id="mname">—</span>
-<span class="mvalue" id="mvalue">—</span>
-<span class="chg" id="mchange">—</span>
-</div>
-<div class="tabs">
-<button class="tab" data-series="idx">Indeks TLN-PLN</button>
-<button class="tab" data-series="PLN">w PLN</button>
-</div>
-<div class="periods">
-<button class="period active" data-period="1R">1 rok</button>
-<button class="period" data-period="5L">5 lat</button>
-<button class="period" data-period="10L">10 lat</button>
-<button class="period" data-period="Max">Całość</button>
-</div>
-<div class="chart-frame"><canvas id="mchart" role="img" aria-label="Historia wartości Talenta"></canvas></div>
-<p class="cap">Ostatnia kotwica: za __ANCHORFOR__, opublikowana __UPDATED__. Indeks przyjmuje wartość 100 w styczniu 1996 r. <a href="regula_publikacyjna.html">Zasady publikacji</a>.</p>
-</div>
-</section>
-<section class="section" id="jak-dziala">
-<h2>Jak działa Talent</h2>
-<p>Wzrost cen zmniejsza siłę nabywczą kwoty ustalonej w umowie. Zmiana wynagrodzeń wpływa z kolei na to, jaką część przeciętnej pensji trzeba przeznaczyć na zapłatę. Talent łączy oba wskaźniki za pomocą średniej geometrycznej. Każda ze stron umowy może liczyć, że jej interes będzie w ten sposób odpowiednio zabezpieczony, biorąc pod uwagę niezależne zmiany w gospodarce.</p>
-<p>Porównajmy trzy sposoby rozliczenia 10 000 zł w czterech scenariuszach zmian cen i płac.</p>
-<div class="scenarios">
-<article class="scenario">
-<h3>Ceny rosną szybciej niż płace</h3>
-<p>Ceny rosną o 20%, a przeciętne wynagrodzenia o 10%.</p>
-<table class="example" aria-label="Ceny rosną szybciej niż płace">
-<thead><tr><th scope="col">Sposób rozliczenia</th><th scope="col">Kwota do zapłaty</th></tr></thead>
-<tbody>
-<tr><td>Kwota stała</td><td>10 000,00 zł</td></tr>
-<tr><td>Waloryzacja cenami</td><td>12 000,00 zł</td></tr>
-<tr><td>Waloryzacja Talentem</td><td>11 489,13 zł</td></tr>
-</tbody>
-</table>
-</article>
-<article class="scenario">
-<h3>Płace rosną szybciej niż ceny</h3>
-<p>Ceny rosną o 10%, a przeciętne wynagrodzenia o 20%.</p>
-<table class="example" aria-label="Płace rosną szybciej niż ceny">
-<thead><tr><th scope="col">Sposób rozliczenia</th><th scope="col">Kwota do zapłaty</th></tr></thead>
-<tbody>
-<tr><td>Kwota stała</td><td>10 000,00 zł</td></tr>
-<tr><td>Waloryzacja cenami</td><td>11 000,00 zł</td></tr>
-<tr><td>Waloryzacja Talentem</td><td>11 489,13 zł</td></tr>
-</tbody>
-</table>
-</article>
-<article class="scenario">
-<h3>Ceny spadają, płace rosną</h3>
-<p>Ceny spadają o 4%, a przeciętne wynagrodzenia rosną o 6%.</p>
-<table class="example" aria-label="Ceny spadają, płace rosną">
-<thead><tr><th scope="col">Sposób rozliczenia</th><th scope="col">Kwota do zapłaty</th></tr></thead>
-<tbody>
-<tr><td>Kwota stała</td><td>10 000,00 zł</td></tr>
-<tr><td>Waloryzacja cenami</td><td>9 600,00 zł</td></tr>
-<tr><td>Waloryzacja Talentem</td><td>10 087,62 zł</td></tr>
-</tbody>
-</table>
-</article>
-<article class="scenario">
-<h3>Płace spadają, ceny rosną</h3>
-<p>Przeciętne wynagrodzenia spadają o 8%, a ceny rosną o 3%.</p>
-<table class="example" aria-label="Płace spadają, ceny rosną">
-<thead><tr><th scope="col">Sposób rozliczenia</th><th scope="col">Kwota do zapłaty</th></tr></thead>
-<tbody>
-<tr><td>Kwota stała</td><td>10 000,00 zł</td></tr>
-<tr><td>Waloryzacja cenami</td><td>10 300,00 zł</td></tr>
-<tr><td>Waloryzacja Talentem</td><td>9 734,47 zł</td></tr>
-</tbody>
-</table>
-</article>
-</div>
-<p class="scenario-note">W dwóch pierwszych przykładach zamiana tempa wzrostu cen i płac daje tę samą kwotę. W dwóch kolejnych jeden wskaźnik rośnie, a drugi spada. O tym, czy kwota wzrośnie, czy spadnie, decyduje ich iloczyn.</p>
-<div class="loan-example" id="pozyczka">
-__LOAN_EXAMPLE__
-</div>
-</section>
-
-<section class="section" id="dane">
-<h2>Przelicznik Talenta</h2>
-<div class="card calc">
-<div class="calc-in">
-<input id="calcAmt" type="number" min="0" step="any" value="1000" inputmode="decimal" aria-label="Kwota">
-<select id="calcFrom" aria-label="Jednostka">
-<option value="PLN" selected>PLN</option>
-<option value="TLN">TLN</option>
-</select>
-</div>
-<label class="calc-date">Data przeliczenia <input id="calcDate" type="date" aria-describedby="calcHelp calcNote"></label>
-<p class="contract-meta" id="calcHelp">Wartość TLN pochodzi z miesiąca wybranej daty. Odczyt mógł zostać opublikowany później.</p>
-<div class="calc-out" aria-live="polite"><b id="calcOut">—</b><span class="calc-unit" id="calcUnit"></span></div>
-<div class="calc-note" id="calcNote" role="status"></div>
-</div>
-</section>
-<section class="section" id="waloryzacja" aria-labelledby="contract-heading">
-<h2 id="contract-heading">Kalkulator waloryzacji umowy</h2>
-<p id="contract-help">Wpisz kwotę, uzupełnij daty i kliknij „Oblicz”. Kalkulator korzysta z miesięcznych odczytów Talenta.</p>
-<p id="contract-source" hidden>Obliczenia uruchomisz w <a href="../../index.html#waloryzacja">wygenerowanym kalkulatorze</a>.</p>
-<div class="contract-form card" id="contract-form" role="group" aria-describedby="contract-help contract-series">
-<div class="contract-modes" role="group" aria-label="Rodzaj rozliczenia">
-<button type="button" data-contract-mode="invoice" aria-pressed="true" disabled>Faktura</button>
-<button type="button" data-contract-mode="loan" aria-pressed="false" disabled>Pożyczka</button>
-</div>
-<label class="contract-amount">Kwota początkowa w PLN <input name="amount" type="text" inputmode="decimal" autocomplete="off" required disabled></label>
-<div class="contract-date-fields" id="contract-invoice-dates">
-<fieldset id="contract-issued">
-<legend>Data wystawienia faktury</legend>
-<div class="contract-date-parts">
-<select aria-label="Rok wystawienia faktury" disabled><option value="">Rok</option></select>
-<select aria-label="Miesiąc wystawienia faktury" disabled><option value="">Miesiąc</option></select>
-<select aria-label="Dzień wystawienia faktury" disabled><option value="">Dzień</option></select>
-</div>
-</fieldset>
-<fieldset id="contract-paid">
-<legend>Data płatności faktury</legend>
-<div class="contract-date-parts">
-<select aria-label="Rok płatności faktury" disabled><option value="">Rok</option></select>
-<select aria-label="Miesiąc płatności faktury" disabled><option value="">Miesiąc</option></select>
-<select aria-label="Dzień płatności faktury" disabled><option value="">Dzień</option></select>
-</div>
-</fieldset>
-</div>
-<div class="contract-date-fields" id="contract-loan-dates" hidden>
-<fieldset id="contract-disbursed" aria-describedby="contract-loan-range">
-<legend>Data wypłaty pożyczki</legend>
-<div class="contract-date-parts">
-<select aria-label="Rok wypłaty pożyczki" disabled><option value="">Rok</option></select>
-<select aria-label="Miesiąc wypłaty pożyczki" disabled><option value="">Miesiąc</option></select>
-<select aria-label="Dzień wypłaty pożyczki" disabled><option value="">Dzień</option></select>
-</div>
-<button type="button" class="contract-calculate" id="contract-last-decade" disabled>Ostatnie 10 lat do dziś</button>
-</fieldset>
-<p class="contract-meta" id="contract-loan-range"></p>
-</div>
-<button type="button" class="contract-calculate" id="contract-calculate" disabled>Oblicz</button>
-</div>
-<p class="contract-meta" id="contract-series"><span id="contract-range"></span>Historyczna seria badawcza TLN-PLN, baza 01.1996 = 100. Odczyty miesięczne mogły ukazać się po wybranym dniu. <a href="regula_publikacyjna.html">Źródła i status serii</a>.</p>
-<p id="contract-status" role="status"></p>
-<noscript><p>Włącz JavaScript, aby obliczyć waloryzację.</p></noscript>
-<div id="contract-result" hidden>
-<p>Faktura do zapłaty po waloryzacji Talentem<br><strong class="contract-invoice-amount" id="contract-talent"></strong></p>
-<p class="contract-meta" id="contract-talent-readings"></p>
-</div>
-<div id="contract-loan-result" hidden>
-<p>Dziesięć rocznych terminów spłaty. Kalkulator wylicza raty do dzisiejszej daty na podstawie dostępnych odczytów Talenta, bez odsetek i opłat.</p>
-<table class="contract-result">
-<thead><tr><th scope="col">Rok spłaty</th><th scope="col">Termin</th><th scope="col">1 TLN (zł)</th><th scope="col">Rata (zł)</th></tr></thead>
-<tbody id="contract-loan-rows"></tbody>
-<tfoot id="contract-loan-total" hidden><tr><th scope="row" colspan="3" id="contract-loan-total-label">Łącznie do spłaty</th><td id="contract-loan-amount"></td></tr></tfoot>
-</table>
-</div>
-</section>
-<section class="section" aria-label="Zastosowania, badania i metodologia">
-<div class="read-grid">
-<article class="read-card" id="zastosowania">
-<h3>Zastosowania i ograniczenia</h3>
-<p>Pierwsze zastosowania do zbadania to pożyczka i płatność odroczona, na przykład za maszynę zamówioną przez przedsiębiorstwo. Dochód kontrahenta może zmieniać się inaczej niż przeciętne wynagrodzenie, a koszty produkcji firmy mogą odbiegać od CPI.</p>
-<ul>
-<li><a href="wprowadzenie.html">Wprowadzenie i zastosowania</a></li>
-<li><a href="faq.html">Najczęstsze pytania</a></li>
-</ul>
-</article>
-<article class="read-card" id="badania">
-<h3>Wyniki badań</h3>
-<p>Jak różne sposoby waloryzacji wypadają na danych historycznych? Zobacz wyniki dla konkretnych okresów i założenia użyte w obliczeniach.</p>
-<ul>
-<li><a href="wyscig_kandydatow.html">Archiwalne porównanie metod, w tym AUV</a></li>
-<li><a href="wyniki_kruche_gospodarki.html">Polska w latach 1989–2024 i epizody kryzysowe</a></li>
-<li><a href="wyniki_test_stulecia_usa.html">Badanie porównawcze na danych z USA</a></li>
-<li><a href="wyniki_talent_dwustronny.html">Eksperyment PL–US</a></li>
-</ul>
-</article>
-<article class="read-card" id="metoda">
-<h3>Metodologia i dane</h3>
-<p>Wzór, źródła danych, harmonogram publikacji oraz dokumentacja do sprawdzania obliczeń.</p>
-<ul>
-<li><a href="whitepaper.html">Metoda obliczeń i jej uzasadnienie</a></li>
-<li><a href="regula_publikacyjna.html">Reguła publikacyjna</a></li>
-<li><a href="specyfikacja.html">Specyfikacja obliczeń</a></li>
-<li><a href="tip.html">Propozycje zmian metody (TIP)</a></li>
-<li><a href="dla_agenta.html">Odtwórz obliczenia z pomocą agenta</a></li>
-<li><a href="https://github.com/kurek0010/talent">Kod i dane na GitHubie</a></li>
-</ul>
-</article>
-</div>
-</section>
-</main>
-<footer class="foot">Prototyp badawczy. Publikowane wartości mają charakter roboczy.</footer>
-
-<script type="application/json" id="contract-rates">__CONTRACT_DATA__</script>
-<script id="contract-script">
-if (document.getElementById('contract-rates').textContent.trim().startsWith('{')) {
-__CONTRACT_SCRIPT__
-} else {
- document.getElementById('template-notice').hidden=false;
- document.getElementById('contract-source').hidden=false;
-}
-</script>
-<script type="application/json" id="talent-anchors">__DATA__</script>
-<script>
-const anchorData=document.getElementById('talent-anchors').textContent.trim();
-const A=anchorData.startsWith('{')?JSON.parse(anchorData):{};
-const per=Object.keys(A),val=Object.values(A);
-
-if(per.length){
- const calcAmt=document.getElementById('calcAmt'), calcDate=document.getElementById('calcDate');
- const calcFrom=document.getElementById('calcFrom'), calcNote=document.getElementById('calcNote');
- const outEl=document.getElementById('calcOut'), unitEl=document.getElementById('calcUnit');
- const firstMonth=per[0], lastMonth=per.at(-1);
- calcDate.min=`${firstMonth}-01`;
- const [year,month]=lastMonth.split('-').map(Number);
- calcDate.max=new Date(Date.UTC(year,month,0)).toISOString().slice(0,10);
- calcDate.value=calcDate.max;
-
- function calcRender(){
-  outEl.textContent='—';
-  unitEl.textContent='';
-  if(!calcDate.value){calcNote.textContent='Wybierz datę przeliczenia.';return;}
-  const selectedMonth=calcDate.value.slice(0,7);
-  const anchor=A[selectedMonth];
-  if(!Number.isFinite(anchor)||anchor<=0){
-   calcNote.textContent=`Brak odczytu za ${selectedMonth}. Dostępny okres to ${firstMonth}–${lastMonth}.`;
-   return;
-  }
-  const plnPerTalent=anchor/100;
-  const plnRate=plnPerTalent.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:5});
-  calcNote.textContent=`1 TLN = ${plnRate} zł · odczyt za ${selectedMonth}`;
-  const amt=calcAmt.valueAsNumber;
-  if(!Number.isFinite(amt)||amt<0) return;
-  const fromTalent=calcFrom.value==='TLN';
-  const converted=fromTalent?amt*plnPerTalent:amt/plnPerTalent;
-  outEl.textContent=converted.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
-  unitEl.textContent=fromTalent?'PLN':'TLN';
- }
- calcDate.addEventListener('input',calcRender);
- calcAmt.addEventListener('input',calcRender);
- calcFrom.addEventListener('change',calcRender);
- calcRender();
-}
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script>
-function themeAxisColors(){
- const cs=getComputedStyle(document.documentElement);
- return {ticks:{color:cs.getPropertyValue('--mut').trim()},grid:{color:cs.getPropertyValue('--grid').trim()}};
-}
-const axis=themeAxisColors();
-
-const SERIES={
- idx:{name:'Indeks TLN-PLN',values:val},
- PLN:{name:'1 TLN w PLN',values:val.map(anchor=>anchor/100)},
-};
-
-let curSeries='idx', curPeriod='1R';
-
-function sliceWindow(key,period){
- const n=per.length;
- let start=0;
- if(period==='1R') start=Math.max(0,n-12);
- else if(period==='5L') start=Math.max(0,n-60);
- else if(period==='10L') start=Math.max(0,n-120);
- return {labels:per.slice(start),values:SERIES[key].values.slice(start)};
-}
-
-const mChart=per.length&&typeof Chart==='function'?new Chart(document.getElementById('mchart'),{type:'line',
- data:{labels:[],datasets:[{data:[],borderColor:'#d4a017',backgroundColor:'rgba(212,160,23,.12)',fill:true,pointRadius:0,borderWidth:2,tension:.25}]},
- options:{maintainAspectRatio:false,plugins:{legend:{display:false}},interaction:{intersect:false,mode:'index'},
- scales:{x:{...axis,ticks:{...axis.ticks,maxTicksLimit:10}},y:axis}}}):null;
-
-function renderMarket(){
- if(!mChart) return;
- const s=SERIES[curSeries];
- const {labels,values}=sliceWindow(curSeries,curPeriod);
- mChart.data.labels=labels;
- mChart.data.datasets[0].data=values;
- mChart.update();
-
- const lastV=values[values.length-1], firstV=values[0];
- const chg=(lastV/firstV-1)*100;
- document.getElementById('mname').textContent=s.name;
- document.getElementById('mvalue').textContent=lastV.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
- const chgEl=document.getElementById('mchange');
- chgEl.textContent=(chg>=0?'+':'')+chg.toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+'% w widocznym okresie';
- chgEl.className='chg '+(chg>=0?'pos':'neg');
-
- document.querySelectorAll('.tab[data-series]').forEach(el=>el.classList.toggle('active',el.dataset.series===curSeries));
- document.querySelectorAll('.period').forEach(el=>el.classList.toggle('active',el.dataset.period===curPeriod));
-}
-
-document.querySelectorAll('.tab[data-series]').forEach(el=>{
- el.addEventListener('click',()=>{curSeries=el.dataset.series;renderMarket();});
-});
-document.querySelectorAll('.period').forEach(el=>{
- el.addEventListener('click',()=>{curPeriod=el.dataset.period;renderMarket();});
-});
-renderMarket();
-
-function setTheme(t){
- document.documentElement.setAttribute('data-theme',t);
- try{localStorage.setItem('tln-theme',t);}catch(e){}
- document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.themeBtn===t));
- if(!mChart) return;
- const c=themeAxisColors();
- mChart.options.scales.x.ticks.color=c.ticks.color;
- mChart.options.scales.x.grid.color=c.grid.color;
- mChart.options.scales.y.ticks.color=c.ticks.color;
- mChart.options.scales.y.grid.color=c.grid.color;
- mChart.update();
-}
-document.querySelectorAll('.theme-btn').forEach(b=>{
- b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
-});
-setTheme(document.documentElement.getAttribute('data-theme')||'dark');
-</script>
+__MAIN__
+<footer class="foot">__FOOTER__</footer>
+__SCRIPTS__
 </body>
 </html>

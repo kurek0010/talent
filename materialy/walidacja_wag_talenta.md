@@ -14,7 +14,7 @@ Mierzymy najwyższą płatność w relacji do budżetu lub dochodu, wartość re
 
 ## Wyniki
 
-**Talent daje najmniejsze maksymalne odchylenie według miary z whitepaperu.** W pełnej próbie największy „żal” wyniósł 17,43% dla Talenta, 18,95% dla średniej arytmetycznej i 27,26% dla każdej z nierównych wag. Te wartości są takie same dla faktury i rat, ponieważ w każdym harmonogramie występuje okres z największą rozbieżnością cen i płac. Do oceny płynności używamy osobnej miary. [Definicja żalu w whitepaperze](../strona/whitepaper.md)
+**Talent daje najmniejsze maksymalne odchylenie według miary z whitepaperu.** W pełnej próbie największy „żal” wyniósł 17,43% dla Talenta, 18,95% dla średniej arytmetycznej i 27,26% dla każdej z nierównych wag. Te wartości są takie same dla faktury i rat, ponieważ w każdym harmonogramie występuje okres z największą rozbieżnością cen i płac. Do oceny płynności używamy osobnej miary. [Definicja żalu w whitepaperze](../strona/metodologia/whitepaper.md)
 
 **W oknach z danymi o dochodzie GUS obie średnie 50/50 były do siebie zbliżone.** Przykładowo przy ratach 5% mediana najwyższego obciążenia w umowie wyniosła 37,84% dochodu dla Talenta i 37,85% dla średniej arytmetycznej. Mediana realnych wpływów wierzyciela to odpowiednio 103,82% i 103,91% wartości harmonogramu bazowego. Przy przeciętnym dochodzie GUS faktura 2021–2022 oparta na Talencie pochłania 101,13% modelowego budżetu kupującego, wobec 101,05% przy budżecie zmieniającym się tak jak płace. Realna wartość wpływu sprzedawcy w obu przypadkach to 98,96% kwoty bazowej.
 

@@ -42,4 +42,4 @@ Punktem odniesienia jest płaca godzinowa pracowników produkcyjnych w przemyśl
 
 ## Ograniczenia
 
-Płace w tej próbie dotyczą jednej grupy pracowników. Wyniki zależą od doboru serii, lat i horyzontów. Test używa rocznych danych historycznych i uproszczonego indeksu. Badanie skutków opóźnień, rewizji oraz dostępności danych w dniu publikacji wymaga innego schematu testu. Obecne prace nad prototypem dotyczą Polski. [Metoda i dowód](../strona/whitepaper.md)
+Płace w tej próbie dotyczą jednej grupy pracowników. Wyniki zależą od doboru serii, lat i horyzontów. Test używa rocznych danych historycznych i uproszczonego indeksu. Badanie skutków opóźnień, rewizji oraz dostępności danych w dniu publikacji wymaga innego schematu testu. Obecne prace nad prototypem dotyczą Polski. [Metoda i dowód](../strona/metodologia/whitepaper.md)

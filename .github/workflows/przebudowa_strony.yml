@@ -1,37 +1,31 @@
 name: Przebudowa strony po zmianie treści
 
-# Wyzwala builder (prototyp/src/build_strona.py) na push do main, ale WYLACZNIE
-# gdy zmienil sie plik faktycznie kompilowany na strone: dokladnie klucze
-# slownika DOCS w build_strona.py, przyklad pozyczki na stronie glownej oraz
-# szablon/builder. Zrodla artykulow sa w strona/, strony dowodowe w materialy/. Dokumenty czysto
-# robocze (materialy/SZKIC_, materialy/TALENTY_, materialy/waluty/,
-# materialy/ZRODLA_ itd.) NIE sa na tej liscie i nie uruchamiaja builda.
-#
-# SYNCHRONIZACJA NA PRZYSZLOSC: dodajesz plik do DOCS w build_strona.py ->
-# dodaj go tez do `paths` ponizej, inaczej zmiana tresci nie przebuduje strony
-# automatycznie.
-#
-# Brak petli: ten workflow commituje wylacznie wygenerowane pliki .html, ktore
-# NIE wystepuja w ponizszym `paths` - wlasny commit nigdy nie retriggeruje
-# tego samego workflow.
+# Teksty publiczne w strona/, publikowane raporty z materialy/ i TIP.
+# Builder jest jedyną listą plików wynikowych (--list-outputs).
+# Dodanie źródła poza strona/ wymaga rozszerzenia paths poniżej.
+# Wygenerowane HTML nie są triggerem, więc commit automatu nie tworzy pętli.
 on:
   push:
     branches: [main]
     paths:
-      - "strona/whitepaper.md"
-      - "strona/wprowadzenie.md"
-      - "strona/faq.md"
-      - "strona/pozyczka_w_talentach.md"
-      - "strona/regula_publikacyjna.md"
+      - "strona/**/*.md"
+      - "prototyp/src/strona_glowna.html"
+      - "prototyp/src/strona_glowna_scripts.html"
+      - "prototyp/src/kalkulator_szablon.html"
       - "materialy/wyscig_kandydatow.md"
       - "materialy/wyniki_test_stulecia_usa.md"
       - "materialy/wyniki_kruche_gospodarki.md"
       - "materialy/wyniki_talent_dwustronny.md"
       - "materialy/walidacja_wag_talenta.md"
       - "TIP/README.md"
+      - "TIP/TIP-0004-staly-kurs-miesieczny.md"
       - "prototyp/src/strona_szablon.html"
+      - "prototyp/src/kalkulator_core.js"
       - "prototyp/src/kalkulator_umowy.js"
       - "prototyp/src/build_strona.py"
+      - "prototyp/src/talent_effective.py"
+      - "prototyp/data/processed/talent_effective.json"
+      - "prototyp/data/processed/pl_interbank_3m.json"
 
 permissions:
   contents: write
@@ -62,11 +56,11 @@ jobs:
       - name: Czy są zmiany w wygenerowanych plikach?
         id: check
         run: |
-          if git diff --quiet -- \
-            index.html talent_strona.html whitepaper.html wprowadzenie.html faq.html \
-            regula_publikacyjna.html wyscig_kandydatow.html \
-            wyniki_test_stulecia_usa.html wyniki_kruche_gospodarki.html \
-            wyniki_talent_dwustronny.html walidacja_wag_talenta.html tip.html; then
+          output_list=$(python prototyp/src/build_strona.py --list-outputs)
+          test -n "$output_list"
+          mapfile -t outputs <<< "$output_list"
+          # git status uwzględnia także nowo wygenerowane, jeszcze nieśledzone HTML.
+          if [ -z "$(git status --porcelain --untracked-files=all -- "${outputs[@]}")" ]; then
             echo "zmiany=false" >> "$GITHUB_OUTPUT"
           else
             echo "zmiany=true" >> "$GITHUB_OUTPUT"
@@ -77,10 +71,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add \
-            index.html talent_strona.html whitepaper.html wprowadzenie.html faq.html \
-            regula_publikacyjna.html wyscig_kandydatow.html \
-            wyniki_test_stulecia_usa.html wyniki_kruche_gospodarki.html \
-            wyniki_talent_dwustronny.html walidacja_wag_talenta.html tip.html
+          output_list=$(python prototyp/src/build_strona.py --list-outputs)
+          test -n "$output_list"
+          mapfile -t outputs <<< "$output_list"
+          git add -- "${outputs[@]}"
           git commit -m "Przebudowa strony po zmianie treści"
           git push

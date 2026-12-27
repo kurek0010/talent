@@ -1,0 +1,27 @@
+{
+  "firstMonth": "2027-01",
+  "publications": [
+    {
+      "observationMonth": "2026-09",
+      "publishedOn": "2026-10-25",
+      "anchor": 583698,
+      "price": 373044,
+      "evidence": "https://github.com/kurek0010/talent/commit/f11da704cb8ffa8215e92e2f60ef1292728dd24f"
+    },
+    {
+      "observationMonth": "2026-10",
+      "publishedOn": "2026-12-11",
+      "anchor": 582530,
+      "price": 371552,
+      "evidence": "https://github.com/kurek0010/talent/commit/01a924fae6758de7b531c6d21b0fffef16ebb3cf"
+    },
+    {
+      "observationMonth": "2026-11",
+      "publishedOn": "2026-12-25",
+      "anchor": 581947,
+      "price": 370809,
+      "evidence": "https://github.com/kurek0010/talent/commit/df654e81ea707bebe6a613218964e56f886b8b7d"
+    }
+  ],
+  "values": {}
+}

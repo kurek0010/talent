@@ -1,0 +1,1 @@
+## Przelicznik Talentu (TLN/PLN)
