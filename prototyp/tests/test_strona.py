@@ -12,6 +12,7 @@ from fnmatch import fnmatchcase
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import csv
 import hashlib
 import json
 import re
@@ -20,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILDER = "prototyp/src/build_strona.py"
@@ -32,6 +34,7 @@ EXPECTED_PAGES = {
     "przyklady_waloryzacji.html", "tip.html", "walidacja_wag_talenta.html",
     "wyniki_kruche_gospodarki.html", "wyniki_talent_dwustronny.html",
     "wyniki_test_stulecia_usa.html", "wyscig_kandydatow.html",
+    "wyniki_finansowania.html",
 }
 # Hash navigation for the calculator is routed by JS rather than static anchors.
 CALC_FRAGMENTS = {"faktura", "pozyczka", "pozyczki-archiwalne", "rozliczenie-pozyczki"}
@@ -41,6 +44,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids = []
         self.links = []
+        self.images = []
         self.meta = {}
         self.feed(path.read_text(encoding="utf-8"))
 
@@ -50,6 +54,8 @@ class Page(HTMLParser):
             self.ids.append(attrs['id'])
         if tag == 'a' and attrs.get('href'):
             self.links.append(attrs['href'])
+        if tag == 'img' and attrs.get('src'):
+            self.images.append((attrs['src'], attrs.get('alt', '')))
         if tag == 'meta' and 'name' in attrs:
             self.meta[attrs['name']] = attrs.get('content')
 
@@ -67,7 +73,7 @@ def tree_hash(root):
 
 def copy_repo(src, dest):
     shutil.copytree(src, dest, ignore=shutil.ignore_patterns(
-        '.git', '.venv', '__pycache__', '.DS_Store', '.env', '.pytest_cache', 'node_modules'))
+        '.git', '.venv', '__pycache__', '.DS_Store', '.env', '.pytest_cache', 'node_modules', 'redakcja'))
 
 
 class SiteAcceptance(unittest.TestCase):
@@ -136,6 +142,58 @@ class SiteAcceptance(unittest.TestCase):
                         self.assertTrue(frag in dest.ids or
                                         (key == "kalkulator.html" and frag in CALC_FRAGMENTS),
                                         f"Missing target #{frag} in {key}")
+
+    def test_financing_study_public_assets(self):
+        """The study builds from public Markdown/assets alone, not private draft files."""
+        article = self.repo / 'wyniki_finansowania.html'
+        self.assertIn('materialy/wyniki_finansowania.md', self.sources)
+        home = Page(self.repo / 'index.html')
+        self.assertIn('wyniki_finansowania.html', home.links)
+        self.assertFalse((self.repo / 'materialy/redakcja').exists())
+        page = Page(article)
+        text = article.read_text(encoding='utf-8')
+        self.assertNotIn('materialy/redakcja/', text)
+        self.assertNotIn('DO UZUPEŁNIENIA', text)
+        prefix = 'materialy/badanie-finansowania/'
+        chart_points = {
+            prefix+'wykresy/konsumpcyjny-7l.svg': [15]*3,
+            prefix+'wykresy/hipoteczny-profil-raty.svg': [20]*6,
+            prefix+'wykresy/edo-10l.svg': [13]*3,
+        }
+        self.assertEqual({src for src, _ in page.images}, set(chart_points))
+        self.assertEqual(len(page.images), 3)
+        additional = prefix+'wykresy/hipoteczny-20l.svg'
+        self.assertIn(additional, page.links)
+        self.assertTrue((self.repo/additional).is_file())
+        self.assertEqual({p.relative_to(self.repo).as_posix() for p in (self.repo/prefix/'wykresy').glob('*.svg')}, set(chart_points)|{additional})
+        safe_tags = {'svg','title','desc','rect','g','text','line','polyline','circle','polygon'}
+        namespace = {'svg':'http://www.w3.org/2000/svg'}
+        for src, alt in page.images:
+            with self.subTest(svg=src):
+                self.assertTrue(alt.strip())
+                self.assertIn(src,page.links,'Full-size chart must be clickable')
+                root = ET.parse(self.repo/src).getroot()
+                self.assertEqual(root.get('role'),'img')
+                self.assertTrue(root.find('svg:title',namespace).text)
+                self.assertTrue(root.find('svg:desc',namespace).text)
+                self.assertTrue({e.tag.split('}')[-1] for e in root.iter()} <= safe_tags)
+                for element in root.iter():
+                    self.assertFalse(any(k.lower().startswith('on') or 'href' in k for k in element.attrib))
+                self.assertEqual([len(s.get('points').split()) for s in root.findall('.//svg:polyline',namespace)], chart_points[src])
+                if 'edo-10l' not in src:
+                    self.assertNotIn('tln_2', [s.get('data-series') for s in root.findall('.//svg:polyline',namespace)])
+                    self.assertNotIn('TLN +2%', (self.repo/src).read_text(encoding='utf-8'))
+                else:
+                    self.assertNotIn("('EDO', 'net_bond')", [s.get('data-series') for s in root.findall('.//svg:polyline',namespace)])
+        csv_links = {x for x in page.links if x.startswith(prefix+'dane/') and x.endswith('.csv')}
+        public_csv = {p.relative_to(self.repo).as_posix() for p in (self.repo/prefix/'dane').rglob('*.csv')}
+        self.assertEqual(csv_links, public_csv)
+        self.assertEqual(len(csv_links), 28)
+        for name in csv_links:
+            with self.subTest(csv=name), (self.repo/name).open(newline='',encoding='utf-8-sig') as file:
+                rows = csv.reader(file)
+                self.assertGreater(len(next(rows)),2)
+                self.assertTrue(next(rows))
 
     def test_publication_date_and_rates(self):
         html = (self.repo / "index.html").read_text(encoding="utf-8")

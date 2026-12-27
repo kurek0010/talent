@@ -37,6 +37,7 @@ Wszystkie fragmenty na `kalkulator.html`:
 
 ## Badania (kanoniczne dokumenty pozostają w materialy/)
 
+- [Talent wobec kredytów i obligacji – ciężar spłaty](../materialy/wyniki_finansowania.md) → `wyniki_finansowania.html`; [załączniki CSV i wykresy](../materialy/badanie-finansowania/README.md)
 - [Polska i kryzysy](../materialy/wyniki_kruche_gospodarki.md)
 - [USA](../materialy/wyniki_test_stulecia_usa.md)
 - [Eksperyment PL–US](../materialy/wyniki_talent_dwustronny.md)

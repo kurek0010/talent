@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960" role="img" aria-labelledby="title desc">
+<title id="title">Hipoteka: jak zmienia się ciężar raty w relacji do płacy</title>
+<desc id="desc">Osiem zakończonych kohort 1999–2006, 20 lat, kapitał 60 razy średnia płaca startowa. Górny panel: modele pierwotne, pierwszy rok z medianą TLN wyższą od banku: 16. Dolny panel: dopasowanie ex post, ta sama historyczna realna PV przy 2% dyskonta; pierwszy rok z medianą dopasowanego TLN wyższą od banku: 9. To nie indywidualny dochód ani rynkowa wycena finansowania.</desc>
+<rect width="960" height="960" rx="12" fill="#fdfaf4"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="36.00" y="43.00" font-size="26" fill="#282521" text-anchor="start" font-weight="600">Hipoteka: jak zmienia się ciężar raty w relacji do płacy</text>
+<text x="36.00" y="71.00" font-size="15" fill="#686258" text-anchor="start" font-weight="400">8 zakończonych kohort 1999–2006 · 20 lat · kapitał 60× średniej miesięcznej płacy startowej</text>
+<text x="36.00" y="93.00" font-size="14" fill="#686258" text-anchor="start" font-weight="400">Każdy punkt: mediana rocznych median dla ośmiu kohort; wspólna skala obu paneli.</text>
+<text x="36.00" y="128.00" font-size="19" fill="#282521" text-anchor="start" font-weight="600">A. Pierwotne modele spłaty</text>
+<text x="924.00" y="128.00" font-size="14" fill="#9b6800" text-anchor="end" font-weight="600">Mediana TLN &gt; bank: rok 16</text>
+<line x1="63.00" y1="150.00" x2="95.00" y2="150.00" stroke="#ac414c" stroke-width="3"/>
+<rect x="75.00" y="146.00" width="8" height="8" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<text x="105.00" y="155.00" font-size="15" fill="#282521" text-anchor="start" font-weight="400">Bank 3M + 2 p.p.</text>
+<line x1="351.00" y1="150.00" x2="383.00" y2="150.00" stroke="#9b6800" stroke-width="3"/>
+<circle cx="367.00" cy="150.00" r="4" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<text x="393.00" y="155.00" font-size="15" fill="#282521" text-anchor="start" font-weight="400">TLN 0%</text>
+<line x1="639.00" y1="150.00" x2="671.00" y2="150.00" stroke="#355d9b" stroke-width="3"/>
+<polygon points="655.00,145.00 660.00,154.00 650.00,154.00" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<text x="681.00" y="155.00" font-size="15" fill="#282521" text-anchor="start" font-weight="400">CPI 0%</text>
+<text x="82.00" y="178.00" font-size="14" fill="#686258" text-anchor="start" font-weight="600">% przeciętnej płacy brutto</text>
+<line x1="82.00" y1="410.00" x2="908.00" y2="410.00" stroke="#d8cfc0" stroke-width="1.4"/>
+<text x="70.00" y="414.00" font-size="13" fill="#686258" text-anchor="end" font-weight="400">0</text>
+<line x1="82.00" y1="378.57" x2="908.00" y2="378.57" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="382.57" font-size="13" fill="#686258" text-anchor="end" font-weight="400">10</text>
+<line x1="82.00" y1="347.14" x2="908.00" y2="347.14" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="351.14" font-size="13" fill="#686258" text-anchor="end" font-weight="400">20</text>
+<line x1="82.00" y1="315.71" x2="908.00" y2="315.71" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="319.71" font-size="13" fill="#686258" text-anchor="end" font-weight="400">30</text>
+<line x1="82.00" y1="284.29" x2="908.00" y2="284.29" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="288.29" font-size="13" fill="#686258" text-anchor="end" font-weight="400">40</text>
+<line x1="82.00" y1="252.86" x2="908.00" y2="252.86" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="256.86" font-size="13" fill="#686258" text-anchor="end" font-weight="400">50</text>
+<line x1="82.00" y1="221.43" x2="908.00" y2="221.43" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="225.43" font-size="13" fill="#686258" text-anchor="end" font-weight="400">60</text>
+<line x1="82.00" y1="190.00" x2="908.00" y2="190.00" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="194.00" font-size="13" fill="#686258" text-anchor="end" font-weight="400">70</text>
+<line x1="734.11" y1="190.00" x2="734.11" y2="410.00" stroke="#bba98b" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="82.00" y1="410.00" x2="82.00" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<text x="82.00" y="430.00" font-size="13" fill="#686258" text-anchor="middle" font-weight="400">1</text>
+<line x1="125.47" y1="410.00" x2="125.47" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="168.95" y1="410.00" x2="168.95" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="212.42" y1="410.00" x2="212.42" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="255.89" y1="410.00" x2="255.89" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<text x="255.89" y="430.00" font-size="13" fill="#686258" text-anchor="middle" font-weight="400">5</text>
+<line x1="299.37" y1="410.00" x2="299.37" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="342.84" y1="410.00" x2="342.84" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="386.32" y1="410.00" x2="386.32" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="429.79" y1="410.00" x2="429.79" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="473.26" y1="410.00" x2="473.26" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<text x="473.26" y="430.00" font-size="13" fill="#686258" text-anchor="middle" font-weight="400">10</text>
+<line x1="516.74" y1="410.00" x2="516.74" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="560.21" y1="410.00" x2="560.21" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="603.68" y1="410.00" x2="603.68" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="647.16" y1="410.00" x2="647.16" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="690.63" y1="410.00" x2="690.63" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<text x="690.63" y="430.00" font-size="13" fill="#686258" text-anchor="middle" font-weight="400">15</text>
+<line x1="734.11" y1="410.00" x2="734.11" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="777.58" y1="410.00" x2="777.58" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="821.05" y1="410.00" x2="821.05" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="864.53" y1="410.00" x2="864.53" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="908.00" y1="410.00" x2="908.00" y2="414.00" stroke="#d8cfc0" stroke-width="1"/>
+<text x="908.00" y="430.00" font-size="13" fill="#686258" text-anchor="middle" font-weight="400">20</text>
+<text x="495.00" y="453.00" font-size="14" fill="#686258" text-anchor="middle" font-weight="400">Rok spłaty (12 kolejnych rat)</text>
+<polyline data-series="bank_3m_plus2" points="82.00,229.62 125.47,259.41 168.95,265.55 212.42,276.94 255.89,288.53 299.37,295.56 342.84,303.58 386.32,311.21 429.79,315.95 473.26,319.67 516.74,326.86 560.21,331.60 603.68,336.13 647.16,339.77 690.63,342.85 734.11,346.88 777.58,351.18 821.05,354.91 864.53,359.01 908.00,363.66" fill="none" stroke="#ac414c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="78.20" y="225.82" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="121.67" y="255.61" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="165.15" y="261.75" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="208.62" y="273.14" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="252.09" y="284.73" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="295.57" y="291.76" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="339.04" y="299.78" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="382.52" y="307.41" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="425.99" y="312.15" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="469.46" y="315.87" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="512.94" y="323.06" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="556.41" y="327.80" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="599.88" y="332.33" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="643.36" y="335.97" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="686.83" y="339.05" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="730.31" y="343.08" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="773.78" y="347.38" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="817.25" y="351.11" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="860.73" y="355.21" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="904.20" y="359.86" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<polyline data-series="tln_0" points="82.00,329.97 125.47,330.67 168.95,331.65 212.42,332.72 255.89,334.62 299.37,336.29 342.84,336.31 386.32,337.05 429.79,337.52 473.26,338.08 516.74,339.02 560.21,340.12 603.68,341.34 647.16,342.78 690.63,344.35 734.11,346.02 777.58,347.30 821.05,348.27 864.53,348.86 908.00,349.49" fill="none" stroke="#9b6800" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82.00" cy="329.97" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="125.47" cy="330.67" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="168.95" cy="331.65" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="212.42" cy="332.72" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="255.89" cy="334.62" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="299.37" cy="336.29" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="342.84" cy="336.31" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="386.32" cy="337.05" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="429.79" cy="337.52" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="473.26" cy="338.08" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="516.74" cy="339.02" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="560.21" cy="340.12" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="603.68" cy="341.34" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="647.16" cy="342.78" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="690.63" cy="344.35" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="734.11" cy="346.02" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="777.58" cy="347.30" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="821.05" cy="348.27" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="864.53" cy="348.86" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="908.00" cy="349.49" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<polyline data-series="cpi_0" points="82.00,330.20 125.47,331.27 168.95,333.10 212.42,334.95 255.89,338.09 299.37,341.46 342.84,342.23 386.32,343.65 429.79,345.20 473.26,345.97 516.74,346.98 560.21,348.91 603.68,351.18 647.16,353.57 690.63,355.72 734.11,358.00 777.58,359.95 821.05,360.97 864.53,362.07 908.00,362.77" fill="none" stroke="#355d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="82.00,325.40 86.80,334.00 77.20,334.00" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="125.47,326.47 130.27,335.07 120.67,335.07" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="168.95,328.30 173.75,336.90 164.15,336.90" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="212.42,330.15 217.22,338.75 207.62,338.75" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="255.89,333.29 260.69,341.89 251.09,341.89" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="299.37,336.66 304.17,345.26 294.57,345.26" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="342.84,337.43 347.64,346.03 338.04,346.03" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="386.32,338.85 391.12,347.45 381.52,347.45" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="429.79,340.40 434.59,349.00 424.99,349.00" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="473.26,341.17 478.06,349.77 468.46,349.77" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="516.74,342.18 521.54,350.78 511.94,350.78" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="560.21,344.11 565.01,352.71 555.41,352.71" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="603.68,346.38 608.48,354.98 598.88,354.98" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="647.16,348.77 651.96,357.37 642.36,357.37" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="690.63,350.92 695.43,359.52 685.83,359.52" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="734.11,353.20 738.91,361.80 729.31,361.80" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="777.58,355.15 782.38,363.75 772.78,363.75" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="821.05,356.17 825.85,364.77 816.25,364.77" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="864.53,357.27 869.33,365.87 859.73,365.87" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="908.00,357.97 912.80,366.57 903.20,366.57" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<line x1="36.00" y1="475.00" x2="924.00" y2="475.00" stroke="#d8cfc0" stroke-width="1"/>
+<text x="36.00" y="506.00" font-size="19" fill="#282521" text-anchor="start" font-weight="600">B. Równa wartość bieżąca wpłat (PV)</text>
+<text x="924.00" y="506.00" font-size="14" fill="#9b6800" text-anchor="end" font-weight="600">Mediana TLN &gt; bank: rok 9</text>
+<text x="36.00" y="529.00" font-size="14" fill="#686258" text-anchor="start" font-weight="400">Dopasowanie ex post · 2% rocznego realnego dyskonta · PV identyczna w każdej kohorcie</text>
+<line x1="63.00" y1="547.00" x2="95.00" y2="547.00" stroke="#ac414c" stroke-width="3"/>
+<rect x="75.00" y="543.00" width="8" height="8" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<text x="105.00" y="552.00" font-size="15" fill="#282521" text-anchor="start" font-weight="400">Bank 3M + 2 p.p.</text>
+<line x1="351.00" y1="547.00" x2="383.00" y2="547.00" stroke="#9b6800" stroke-width="3"/>
+<circle cx="367.00" cy="547.00" r="4" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<text x="393.00" y="552.00" font-size="15" fill="#282521" text-anchor="start" font-weight="400">TLN, dopasowana stopa</text>
+<line x1="639.00" y1="547.00" x2="671.00" y2="547.00" stroke="#355d9b" stroke-width="3"/>
+<polygon points="655.00,542.00 660.00,551.00 650.00,551.00" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<text x="681.00" y="552.00" font-size="15" fill="#282521" text-anchor="start" font-weight="400">CPI, dopasowana stopa</text>
+<text x="82.00" y="580.00" font-size="14" fill="#686258" text-anchor="start" font-weight="600">% przeciętnej płacy brutto</text>
+<line x1="82.00" y1="812.00" x2="908.00" y2="812.00" stroke="#d8cfc0" stroke-width="1.4"/>
+<text x="70.00" y="816.00" font-size="13" fill="#686258" text-anchor="end" font-weight="400">0</text>
+<line x1="82.00" y1="780.57" x2="908.00" y2="780.57" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="784.57" font-size="13" fill="#686258" text-anchor="end" font-weight="400">10</text>
+<line x1="82.00" y1="749.14" x2="908.00" y2="749.14" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="753.14" font-size="13" fill="#686258" text-anchor="end" font-weight="400">20</text>
+<line x1="82.00" y1="717.71" x2="908.00" y2="717.71" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="721.71" font-size="13" fill="#686258" text-anchor="end" font-weight="400">30</text>
+<line x1="82.00" y1="686.29" x2="908.00" y2="686.29" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="690.29" font-size="13" fill="#686258" text-anchor="end" font-weight="400">40</text>
+<line x1="82.00" y1="654.86" x2="908.00" y2="654.86" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="658.86" font-size="13" fill="#686258" text-anchor="end" font-weight="400">50</text>
+<line x1="82.00" y1="623.43" x2="908.00" y2="623.43" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="627.43" font-size="13" fill="#686258" text-anchor="end" font-weight="400">60</text>
+<line x1="82.00" y1="592.00" x2="908.00" y2="592.00" stroke="#e5ded2" stroke-width="1"/>
+<text x="70.00" y="596.00" font-size="13" fill="#686258" text-anchor="end" font-weight="400">70</text>
+<line x1="429.79" y1="592.00" x2="429.79" y2="812.00" stroke="#bba98b" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="82.00" y1="812.00" x2="82.00" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<text x="82.00" y="832.00" font-size="13" fill="#686258" text-anchor="middle" font-weight="400">1</text>
+<line x1="125.47" y1="812.00" x2="125.47" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="168.95" y1="812.00" x2="168.95" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="212.42" y1="812.00" x2="212.42" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="255.89" y1="812.00" x2="255.89" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<text x="255.89" y="832.00" font-size="13" fill="#686258" text-anchor="middle" font-weight="400">5</text>
+<line x1="299.37" y1="812.00" x2="299.37" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="342.84" y1="812.00" x2="342.84" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="386.32" y1="812.00" x2="386.32" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="429.79" y1="812.00" x2="429.79" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="473.26" y1="812.00" x2="473.26" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<text x="473.26" y="832.00" font-size="13" fill="#686258" text-anchor="middle" font-weight="400">10</text>
+<line x1="516.74" y1="812.00" x2="516.74" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="560.21" y1="812.00" x2="560.21" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="603.68" y1="812.00" x2="603.68" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="647.16" y1="812.00" x2="647.16" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="690.63" y1="812.00" x2="690.63" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<text x="690.63" y="832.00" font-size="13" fill="#686258" text-anchor="middle" font-weight="400">15</text>
+<line x1="734.11" y1="812.00" x2="734.11" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="777.58" y1="812.00" x2="777.58" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="821.05" y1="812.00" x2="821.05" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="864.53" y1="812.00" x2="864.53" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<line x1="908.00" y1="812.00" x2="908.00" y2="816.00" stroke="#d8cfc0" stroke-width="1"/>
+<text x="908.00" y="832.00" font-size="13" fill="#686258" text-anchor="middle" font-weight="400">20</text>
+<text x="495.00" y="855.00" font-size="14" fill="#686258" text-anchor="middle" font-weight="400">Rok spłaty (12 kolejnych rat)</text>
+<polyline data-series="bank_3m_plus2" points="82.00,631.62 125.47,661.41 168.95,667.55 212.42,678.94 255.89,690.53 299.37,697.56 342.84,705.58 386.32,713.21 429.79,717.95 473.26,721.67 516.74,728.86 560.21,733.60 603.68,738.13 647.16,741.77 690.63,744.85 734.11,748.88 777.58,753.18 821.05,756.91 864.53,761.01 908.00,765.66" fill="none" stroke="#ac414c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="78.20" y="627.82" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="121.67" y="657.61" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="165.15" y="663.75" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="208.62" y="675.14" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="252.09" y="686.73" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="295.57" y="693.76" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="339.04" y="701.78" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="382.52" y="709.41" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="425.99" y="714.15" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="469.46" y="717.87" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="512.94" y="725.06" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="556.41" y="729.80" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="599.88" y="734.33" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="643.36" y="737.97" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="686.83" y="741.05" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="730.31" y="745.08" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="773.78" y="749.38" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="817.25" y="753.11" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="860.73" y="757.21" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<rect x="904.20" y="761.86" width="7.6" height="7.6" rx=".6" fill="#ac414c" stroke="#fdfaf4" stroke-width="1.3"/>
+<polyline data-series="tln_0" points="82.00,706.67 125.47,707.36 168.95,707.99 212.42,709.33 255.89,711.98 299.37,715.17 342.84,716.23 386.32,716.38 429.79,717.13 473.26,717.35 516.74,717.70 560.21,719.15 603.68,720.77 647.16,722.67 690.63,724.76 734.11,726.98 777.58,729.13 821.05,730.23 864.53,731.74 908.00,732.76" fill="none" stroke="#9b6800" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82.00" cy="706.67" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="125.47" cy="707.36" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="168.95" cy="707.99" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="212.42" cy="709.33" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="255.89" cy="711.98" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="299.37" cy="715.17" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="342.84" cy="716.23" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="386.32" cy="716.38" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="429.79" cy="717.13" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="473.26" cy="717.35" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="516.74" cy="717.70" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="560.21" cy="719.15" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="603.68" cy="720.77" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="647.16" cy="722.67" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="690.63" cy="724.76" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="734.11" cy="726.98" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="777.58" cy="729.13" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="821.05" cy="730.23" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="864.53" cy="731.74" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<circle cx="908.00" cy="732.76" r="3.8" fill="#9b6800" stroke="#fdfaf4" stroke-width="1.3"/>
+<polyline data-series="cpi_0" points="82.00,693.72 125.47,695.22 168.95,696.53 212.42,699.21 255.89,703.85 299.37,709.49 342.84,712.58 386.32,714.13 429.79,715.56 473.26,716.05 516.74,717.19 560.21,720.16 603.68,723.58 647.16,727.16 690.63,730.41 734.11,733.80 777.58,737.46 821.05,739.84 864.53,741.38 908.00,742.74" fill="none" stroke="#355d9b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="82.00,688.92 86.80,697.52 77.20,697.52" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="125.47,690.42 130.27,699.02 120.67,699.02" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="168.95,691.73 173.75,700.33 164.15,700.33" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="212.42,694.41 217.22,703.01 207.62,703.01" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="255.89,699.05 260.69,707.65 251.09,707.65" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="299.37,704.69 304.17,713.29 294.57,713.29" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="342.84,707.78 347.64,716.38 338.04,716.38" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="386.32,709.33 391.12,717.93 381.52,717.93" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="429.79,710.76 434.59,719.36 424.99,719.36" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="473.26,711.25 478.06,719.85 468.46,719.85" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="516.74,712.39 521.54,720.99 511.94,720.99" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="560.21,715.36 565.01,723.96 555.41,723.96" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="603.68,718.78 608.48,727.38 598.88,727.38" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="647.16,722.36 651.96,730.96 642.36,730.96" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="690.63,725.61 695.43,734.21 685.83,734.21" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="734.11,729.00 738.91,737.60 729.31,737.60" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="777.58,732.66 782.38,741.26 772.78,741.26" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="821.05,735.04 825.85,743.64 816.25,743.64" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="864.53,736.58 869.33,745.18 859.73,745.18" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<polygon points="908.00,737.94 912.80,746.54 903.20,746.54" fill="#355d9b" stroke="#fdfaf4" stroke-width="1.3"/>
+<line x1="36.00" y1="874.00" x2="924.00" y2="874.00" stroke="#d8cfc0" stroke-width="1"/>
+<text x="36.00" y="897.00" font-size="13" fill="#686258" text-anchor="start" font-weight="400">Relacja do przeciętnej płacy brutto, nie dochodu netto gospodarstwa. Przecięcie median nie dotyczy każdej kohorty.</text>
+<text x="36.00" y="917.00" font-size="13" fill="#686258" text-anchor="start" font-weight="400">Panel B wykorzystuje wiedzę o całej historycznej spłacie, a nie stopę możliwą do ustalenia z góry.</text>
+<text x="36.00" y="937.00" font-size="13" fill="#686258" text-anchor="start" font-weight="400">Źródło: uzytecznosc-rat/wyniki/profil_kohort_roczny.csv i kontrola-npv/kohorty_npv.csv.</text>
+</g>
+</svg>

@@ -32,6 +32,7 @@ DATA = SRC.parent / "data" / "processed"
 
 # Jedna mapa źródeł i plików wynikowych. Adresy publikowanych HTML pozostają stałe.
 ARTICLE = "strona/artykuly/jak-dziala-talent.md"
+FINANCING_STUDY = "materialy/wyniki_finansowania.md"
 LEAD_MARKER = "<!-- czytaj-dalej -->"
 HOME_SOURCES = {
     "HOME_INTRO": "strona/glowna/01-wprowadzenie.md",
@@ -61,6 +62,7 @@ DOCS = {
     "strona/metodologia/specyfikacja.md": "specyfikacja.html",
     "strona/metodologia/dla_agenta.md": "dla_agenta.html",
     # Źródła badań zachowują dotychczasowe miejsce i publiczne adresy.
+    FINANCING_STUDY: "wyniki_finansowania.html",
     "materialy/wyscig_kandydatow.md": "wyscig_kandydatow.html",
     "materialy/wyniki_test_stulecia_usa.md": "wyniki_test_stulecia_usa.html",
     "materialy/wyniki_kruche_gospodarki.md": "wyniki_kruche_gospodarki.html",
@@ -86,31 +88,39 @@ def list_sources() -> tuple[str, ...]:
 
 
 def rewrite_links(rendered: str, src_name: str) -> str:
-    """Link w Markdown jest względny do źródła, a wynik HTML leży w korzeniu repo.
+    """Przepisuje odnośniki href i src obrazu ze ścieżek Markdown do HTML.
 
-    Podmieniamy wyłącznie atrybuty href po renderowaniu; kod i wzory pozostają nietknięte.
-    Adres istniejącej podstrony nie zależy od położenia kanonicznego pliku Markdown.
+    Nie przepisujemy kodu/wzorów, zewnętrznych adresów ani kotwic. Prywatne
+    materiały redakcyjne nie mogą być celem linku na publicznej stronie.
     """
-    def replace(match: re.Match[str]) -> str:
-        parsed = urlsplit(html_lib.unescape(match[1]))
-        if parsed.scheme or parsed.netloc or not parsed.path or parsed.path.startswith("/"):
-            return match[0]
+    def resolve(raw: str) -> str:
+        parsed = urlsplit(html_lib.unescape(raw))
+        if "materialy/redakcja/" in parsed.path:
+            raise ValueError(f"Niedozwolony link do materiału prywatnego: {src_name}")
+        if parsed.scheme or parsed.netloc or not parsed.path:
+            return raw
         target = posixpath.normpath(posixpath.join(posixpath.dirname(src_name), parsed.path))
+        if target == "materialy/redakcja" or target.startswith("materialy/redakcja/"):
+            raise ValueError(f"Niedozwolony link do materiału prywatnego: {src_name}")
+        if parsed.path.startswith("/"):
+            return raw
         if target in SITE_LINKS:
             resolved = SITE_LINKS[target]
         elif parsed.path in SITE_LINKS and parsed.path.endswith(".html"):
             # Starsze teksty czasem podają już adres wynikowy w korzeniu.
             resolved = SITE_LINKS[parsed.path]
         elif target.startswith("../"):
-            return match[0]
+            return raw
         elif target.endswith((".md", ".py")):
             # Niepublikowane materiały źródłowe, TIP-y oraz skrypty dostępne w repo.
             resolved = f"{GITHUB_BLOB}/{target}"
         else:
             resolved = target
         result = urlunsplit((*urlsplit(resolved)[:3], parsed.query, parsed.fragment))
-        return f'href="{html_lib.escape(result, quote=True)}"'
-    return re.sub(r'href="([^"\n]+)"', replace, rendered)
+        return html_lib.escape(result, quote=True)
+
+    rendered = re.sub(r'(href=")([^"\n]+)(")', lambda m: m[1]+resolve(m[2])+m[3], rendered)
+    return re.sub(r'(<img\b[^>]*?\bsrc=")([^"\n]+)(")', lambda m: m[1]+resolve(m[2])+m[3], rendered)
 
 
 def read_md(path: str) -> str:
@@ -300,7 +310,7 @@ blockquote{{border-left:3px solid var(--border);padding-left:14px;color:var(--mu
 .theme-btn:hover{{color:var(--tx)}}
 .theme-btn.active{{border-color:var(--ac);color:var(--ac)}}
 .gen{{color:var(--mut);font-size:.78em;border-top:1px solid var(--border);margin-top:30px;padding-top:12px}}
-</style>
+{extra_css}</style>
 </head>
 <body>
 <div class="topbar">
@@ -328,7 +338,10 @@ def build_docs() -> None:
         (ROOT / out_name).write_text(
             SHELL.format(title=html_lib.escape(title), body=body, src=html_lib.escape(src_name), katex_js=KATEX_RENDER_JS,
                          theme_head=THEME_HEAD_SCRIPT, theme_switch=THEME_SWITCH_HTML,
-                         theme_js=THEME_JS))
+                         theme_js=THEME_JS, extra_css=(
+                             "img{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:10px}\n"
+                             "@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}\n"
+                             if src_name == FINANCING_STUDY else "")))
         print(f"{out_name} <- {src_name}")
 
 

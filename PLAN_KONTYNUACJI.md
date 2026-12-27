@@ -1,6 +1,6 @@
 # Talent polski — plan kontynuacji
 
-**Stan wersji:** 27 grudnia 2026 r. Właściciel projektu zatwierdził kierunek rozwoju. Nową witrynę i TIP-0004 opublikowano oraz zweryfikowano na talent-index.pl.
+**Stan wersji:** 27 grudnia 2026 r. Właściciel projektu zatwierdził kierunek rozwoju. Nową witrynę i TIP-0004 opublikowano oraz zweryfikowano na talent-index.pl. Niniejsze wydanie obejmuje artykuł o finansowaniu po niezależnej recenzji i rozszerzone zastosowania, zaakceptowane przez autora.
 
 ## 1. Co zostało wykonane
 
@@ -22,11 +22,14 @@
 
 Priorytet autora: weryfikacja różnych scenariuszy spłat, szczególnie gdy Talent przewyższa benchmark obligacji lub komercyjnej pożyczki. Nie zmieniamy formuły tylko dlatego, że wynik bywa wyższy lub niższy od innej metody.
 
-- [ ] Przeprowadzić porównywalne testy okresów wzrostu płac realnych, inflacji, stagnacji i recesji. Faktura i pożyczki: taka sama kwota, harmonogram, okres, porównywalne koszty, nominalna spłata, CPI, TLN, benchmark obligacji i stałe oprocentowanie. Oddzielić IRR od RRSO i opisać wszelkie opłaty. Wskazać przyczyny różnic oraz wrażliwość wyników.
+- [x] [Porównanie kredytów i obligacji](materialy/wyniki_finansowania.md): kohorty kredytów konsumpcyjnych 6–8 lat, hipotek 20/30 lat, EDO/COI i rolowanie; historyczne dane rynkowe, profil obciążeń, kontrola równego zrealizowanego PV przy 0/2/4/6% realnego dyskonta, pilotaże płynności IPiSS/GUS, DIM, spójność harmonogramów i test polski alternatywnej nogi płacowej. Ograniczenia i przeciwprzykłady uwzględniono po niezależnej recenzji. [Załączniki wynikowe](materialy/badanie-finansowania/README.md). Aktywna formuła i wagi 50/50 bez zmian; badanie wag odłożone.
+- [ ] Poszerzyć test o wycenę ex ante, porównywalny koszt ryzyka i kapitału, indeksację płacową i rosnący harmonogram nominalny oraz inne gospodarki, szczególnie okresy stagnacji lub spadku płac realnych. Uzupełnić dane o rzeczywiste budżety gospodarstw i ceny zabezpieczeń hipotecznych.
 - [ ] Sprawdzić przykład rzeczywistej zanonimizowanej faktury odroczonej i pożyczki (gdy dostępne) lub jawny scenariusz modelowy. Zbadać udział raty w budżecie kupującego oraz płynność sprzedawcy; nie ograniczać się do projektowej miary żalu. Przygotować testy rozumienia reguły przez osoby spoza projektu.
 - [ ] Uzupełnić źródłowo dane historyczne i łącznik zmiany definicji płac z 1999 r.; przeprowadzić analizę wrażliwości i niezależną replikację. [Audyt kotwic 2026](materialy/audyt_kotwic_2026.md) · [Walidacja polskich umów](materialy/walidacja_talent_pl.md) · [Badanie wag](materialy/walidacja_wag_talenta.md).
 - [ ] Dokończyć oddzielny pilotaż [TIP-0003](TIP/TIP-0003-tln-pln-prospektywny.md) z dokładnymi migawkami wejść, momentem dostępności, wersją kodu i skrótem archiwum. Uzupełnić wcześniej planowaną listopadową próbę wyłącznie na podstawie udokumentowanych danych i czasu dostępności, przeprowadzić dwa kolejne przyszłe cykle na osobnej serii, próbę braku odczytu i niezależne odtworzenie. Odnotować wyniki bez zmian publicznych kotwic. Ocenić także TIP-0001/TIP-0002.
 - [ ] Wzorcowy zapis warunków rozliczenia prywatnej pożyczki i płatności odroczonej: wersja reguły, kurs obowiązujący, reguła braku nowej publikacji, odsetki, opłaty, wcześniejsza spłata i nadzwyczajne okoliczności. Poddać odrębnej analizie prawnej i podatkowej.
+- [x] Rozszerzono [katalog zastosowań](strona/artykuly/wprowadzenie.md): pożyczki i płatności odroczone, rodzinne rozliczenia majątkowe, wspólne finansowanie i fundusze oraz wieloletnie zobowiązania.
+- [ ] Osobno zbadać model bilansowy wzajemnej pomocy i kasy zapomogowo-pożyczkowej (płynność, rezerwy, wyjście członka, dopuszczalność prawna).
 - [ ] Dopiero potem zbadać TLN-2 (gospodarki i kursy walutowe, ryzyko, koszty i porównania w kryzysach) oraz konstrukcje wielostronne. AUV pozostaje materiałem historycznym.
 
 ## 4. Jak wznawiać pracę

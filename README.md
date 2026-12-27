@@ -25,6 +25,7 @@ Po edycji przebuduj stronę poleceniem opisanym niżej. Nie edytuj wygenerowanyc
 
 ## Wyniki historyczne
 
+- [Talent wobec kredytów i obligacji – ciężar spłaty](materialy/wyniki_finansowania.md) — modelowe porównania kohort, profili rat, równej wartości bieżącej wpłat i testów użyteczności; [załączniki wynikowe](materialy/badanie-finansowania/README.md).
 - [Polska 1989–2024](materialy/wyniki_kruche_gospodarki.md). Maksimum żalu w badanych oknach wynosi 10,4%. Poziomy płac są zgodne z tablicą GUS, a łącznik przy zmianie definicji w 1999 r. pozostaje przybliżeniem. Epizody zagraniczne opisano jako materiał porównawczy.
 - [USA](materialy/wyniki_test_stulecia_usa.md). W badanych horyzontach 3, 5, 10, 20 i 30 lat maksimum wynosi 6,1% dla CPI i płac (1939–2025) oraz 19,7% dla CPI i PKB na osobę (1929–2025).
 - [Eksperyment PL–US](materialy/wyniki_talent_dwustronny.md) i [karty zagraniczne](materialy/waluty/) dokumentują dalsze tematy badawcze.
