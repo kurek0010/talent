@@ -352,7 +352,11 @@ test('headless: przejście granicy stycznia i późna publikacja nie zmieniają 
       assert.doesNotMatch(await txt('calcNote'),/oczekujemy|poglądowy/i);
     }
     await open('index.html','2026-12-25T19:00:00Z');
-    assert.match(await txt('effective-next'),/stycz|2027-01/i);money(await txt('effective-next'),'5,81947');
+    assert.equal(await p.locator('.effective-quotes').count(),0);
+    assert.equal(await p.locator('#zastosowania h3').innerText(),'Zastosowania');
+    assert.equal(await p.locator('#zastosowania a[href="pozyczka_w_talentach.html"]').count(),1);
+    assert.equal(await p.locator('#waloryzacja a[href="pozyczka_w_talentach.html"]').count(),0);
+    assert.match(await p.locator('#zastosowania p').innerText(),/^Talent można wykorzystać tam, gdzie ustalamy wartość zobowiązania dziś, a rozliczamy je po pewnym czasie\.$/);
     // Before January, January may be announced but not chosen as a payment period.
     assert.ok(!(await p.locator('#calcDate select').nth(0).locator('option').allTextContents()).some(y=>y==='2027'));
     await home('2026-12-31T23:00:00Z','2027-01','581947,00');

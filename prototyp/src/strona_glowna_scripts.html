@@ -22,22 +22,8 @@ if(per.length){
  const rateText=a=>(a/100000).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:5})+' zł';
  const latestPublication=m=>(registry.publications||[]).filter(p=>p.observationMonth===m&&p.publishedOn<=C.todayWarsaw().date).at(-1);
  const sourceText=q=>`odczyt za ${monthLabel(q.observationMonth)}, ogłoszony ${dateLabel(q.publishedOn)}`;
- function renderQuotes(){
-   const now=C.todayWarsaw(), cur=document.getElementById('effective-current'), next=document.getElementById('effective-next');
-   if(now.month<registry.firstMonth){
-     cur.textContent='Nowa reguła rozliczeniowa od 01.01.2027.';
-     const first=C.announcedRate(rates,registry.firstMonth);
-     next.textContent=first?.anchor?`Kurs na ${monthLabel(registry.firstMonth)} (od 01.01.2027): 1 TLN = ${rateText(first.anchor)} · ${sourceText(first)}.`:'Pierwszy kurs nie został jeszcze ogłoszony.';
-     return;
-   }
-   const current=C.reading(rates,now.month,{asOf:now.month});
-   cur.textContent=current.status==='known'?`Kurs na ${monthLabel(now.month)}: 1 TLN = ${rateText(current.anchor)} · ${sourceText(current)}.`:`Brak udokumentowanego kursu na ${monthLabel(now.month)}.`;
-   const nextMonth=C.addMonths(now.month,1),announced=C.announcedRate(rates,nextMonth);
-   next.textContent=announced?.anchor&&announced.publishedOn?.slice(0,7)===now.month?`Ogłoszony kurs na ${monthLabel(nextMonth)}: 1 TLN = ${rateText(announced.anchor)} · ${sourceText(announced)}.`:`Na ${monthLabel(nextMonth)} nie ma jeszcze nowej publikacji. Jeśli nie ukaże się do końca bieżącego miesiąca, utrzyma się ostatni kurs.`;
- }
  const picker=window.TalentMonthPicker('calcDate',firstMonth,C.latestMonth(rates,C.todayWarsaw().month)||lastMonth,calcRender);
  function calcRender(){
-  renderQuotes();
   outEl.textContent='—';unitEl.textContent='';
   const selectedMonth=picker.get(),now=C.todayWarsaw(),todayText=dateLabel(now.date);
   if(!selectedMonth){calcNote.textContent='Wybierz miesiąc przeliczenia.';return;}

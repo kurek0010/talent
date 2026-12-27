@@ -6,7 +6,7 @@ Teksty są w plikach Markdown. Każdy artykuł ma jedno kanoniczne źródło i j
 
 - [01 — wprowadzenie](glowna/01-wprowadzenie.md)
 - [02 — Jak działa Talent](artykuly/jak-dziala-talent.md): pełny artykuł; wszystko przed `<!-- czytaj-dalej -->` jest leadem na stronie głównej. Nie usuwaj markera.
-- [03 — wartość](glowna/03-wartosc.md): podpis wykresu z miesiącem obserwacji i datą ogłoszenia; markery `__ANCHORFOR__` i `__UPDATED__` uzupełnia generator. Aktualny i zapowiedziany kurs obowiązujący od I 2027 pochodzi z rejestru `prototyp/data/processed/talent_effective.json`. Nie wpisuj odczytów ręcznie.
+- [03 — wartość](glowna/03-wartosc.md): podpis wykresu z miesiącem obserwacji i datą ogłoszenia; markery `__ANCHORFOR__` i `__UPDATED__` uzupełnia generator. Przelicznik i kalkulator korzystają z kursu obowiązującego od I 2027 z rejestru `prototyp/data/processed/talent_effective.json`. Nie wpisuj odczytów ręcznie.
 - [04 — przelicznik](glowna/04-przelicznik.md) i [objaśnienie](glowna/04a-przelicznik-objasnienie.md)
 - [05 — kalkulatory](glowna/05-kalkulatory.md), [06 — zastosowania](glowna/06-zastosowania.md), [07 — badania](glowna/07-badania.md), [08 — metoda](glowna/08-metodologia.md), [09 — stopka](glowna/09-stopka.md)
 

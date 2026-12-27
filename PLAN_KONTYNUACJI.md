@@ -10,11 +10,13 @@
 - [x] [TIP-0004](TIP/TIP-0004-staly-kurs-miesieczny.md): od stycznia 2027 stała wartość przez cały miesiąc według ostatniej publikacji sprzed jego rozpoczęcia. Pierwsza zapowiedź na styczeń to 5,81947 zł/TLN (ogłoszona 25 XII). Brak nowej publikacji oznacza zachowanie poprzedniej wartości; nie zmieniamy historii. Symulacje do XII 2026 zachowane.
 - [x] 54 testy zakończone pomyślnie (40 Node, 6 buildera, 8 rejestru), w tym przeglądarka, granica roku, opóźnione ogłoszenie i poprzednie wyniki. [Polecenia testowe](prototyp/README.md).
 
+- [x] Uproszczono sekcję „Zastosowania” na stronie głównej do jednego zdania i odnośników; przeniesiono tam przykład pożyczki. Usunięto ramkę informacyjną o przejściu na TIP-0004; mechanizm kursu, dane i przelicznik pozostają bez zmian.
+
 ## 2. Kolejny krok: bezpieczne wdrożenie i weryfikacja operacyjna
 
 - [x] 27.12.2026 — po akceptacji autora opublikowano tylko pliki publiczne, bez prywatnych recenzji i roboczego planu. Wdrożenie GitHub Pages dla [4bd254f](https://github.com/kurek0010/talent/commit/4bd254f1120d4e665b01e361dc857ff48e133d6a) zakończone pomyślnie, domena talent-index.pl zwróciła nową stronę i kalkulator. Wszystkie historyczne kotwice zachowane. [Instrukcja publikacji](INSTRUKCJA_publikacja_www.md).
 - [ ] Sprawdzić 1 stycznia 2027, czy witryna poprawnie przedstawia zapowiedzianą wartość jako obowiązującą, a przycisk „Dziś” i rozliczenie wpłat nie czekają na dane styczniowe.
-- [ ] Po kolejnym rzeczywistym cyklu (planowo 25 stycznia) potwierdzić, że `talent_effective.json` zawiera nową udokumentowaną publikację, styczeń jest utrwalony, a lutowy kurs jest zapowiadany, nie zmieniając stycznia. Zweryfikować datę i dane, nie polegać wyłącznie na zielonym statusie Actions. [Instrukcja aktualizacji](INSTRUKCJA_aktualizacji.md).
+- [ ] Po kolejnym rzeczywistym cyklu (planowo 25 stycznia) potwierdzić, że `talent_effective.json` zawiera nową udokumentowaną publikację, styczeń jest utrwalony, a publikacja wyznacza kurs lutowy, nie zmieniając stycznia. Zweryfikować datę i dane, nie polegać wyłącznie na zielonym statusie Actions. [Instrukcja aktualizacji](INSTRUKCJA_aktualizacji.md).
 - [ ] Po pierwszym rozpoczętym kolejnym miesiącu skontrolować przekazanie zapowiedzi do obowiązującego kursu oraz zachowanie ostatniej wartości w razie opóźnienia.
 - [ ] W lutym sprawdzić rzeczywisty roczny odczyt GUS wynagrodzeń oraz obsługę zachowanego szacunku. Nie korygować dotychczas opublikowanych kotwic.
 
