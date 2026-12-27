@@ -33,11 +33,16 @@ python src/regret_bilateral.py # jednostka dwustronna PL–US
 python src/build_strona.py     # przebudowa wszystkich plików HTML w korzeniu repo
 ```
 
-Cykl miesięczny obejmuje pobranie wejść, dopisanie kotwicy, uzupełnienie przeliczeń walutowych i przebudowę strony. [Instrukcja aktualizacji](../INSTRUKCJA_aktualizacji.md)
+Cykl miesięczny obejmuje pobranie wejść, dopisanie kotwicy, rejestrację daty rzeczywistego ogłoszenia i rozpoczętych miesięcy przez `talent_effective.py register`, uzupełnienie przeliczeń walutowych i przebudowę strony. Rejestr obowiązywania od I 2027 jest append-only; do weryfikacji służy `python src/talent_effective.py verify`. [Instrukcja aktualizacji](../INSTRUKCJA_aktualizacji.md)
 
 ## Kalkulator waloryzacji
 
-[Demonstrator](../kalkulator.html) operuje bezpośrednio na wybranych miesiącach, bez wybierania dnia. Korzysta z poziomu CPI z `talent_anchors.csv` i kotwicy TLN z `talent_anchors.json`. Builder przekazuje odczyty do 0,001 pkt. Kwotę obliczamy jako kwotę bazową razy iloraz odczytów końcowego i początkowego. Każdą należność zaokrąglamy do grosza, z połówkami w górę. Dla odczytów z tego samego miesiąca mnożnik wynosi 1. Brak któregoś odczytu wstrzymuje obliczenie. Odczyt za dany miesiąc może zostać ogłoszony później; w rzeczywistych spłatach wpłata z miesiąca bez odczytu pozostaje oczekująca.
+[Kalkulatory](../kalkulator.html) operują na wybranych miesiącach, bez wybierania dnia; przycisk „Dziś” ustawia bieżący miesiąc. Wspólny silnik `src/kalkulator_core.js` i adapter UI `src/kalkulator_umowy.js` obsługują trzy tryby: fakturę, pożyczki archiwalne (równe części kapitału w TLN, porównanie stałego oprocentowania i IRR) oraz pożyczkę z ewidencją wpłat, saldem przed/po i możliwością spłaty całości.
+
+- Do XII 2026 utrzymujemy miesięczne odczyty historyczne z `talent_anchors.csv` i `talent_anchors.json`. Wyniki są retrospektywne; nie odtwarzają dostępności odczytów w dniu płatności. Brak historycznego odczytu oznacza niepełną symulację.
+- Od I 2027 kurs obowiązujący przez cały miesiąc wynika z ostatniej publikacji **przed jego początkiem** w `data/processed/talent_effective.json`. Opóźnienie nowej publikacji nie zawiesza spłat. Dalsza publikacja zmienia dopiero zapowiedź następnego miesiąca; zamrożonych miesięcy nie zmieniamy. Przy porównaniu CPI od I 2027 używamy ceny z tej samej publikacji. [TIP-0004](../TIP/TIP-0004-staly-kurs-miesieczny.md).
+
+Builder przekazuje odczyty do 0,001 pkt. Kwota wynika z ilorazu odczytów końcowego i początkowego; tego samego miesiąca mnożnik wynosi 1. Silnik rozlicza kwoty w groszach i przechowuje saldo TLN z dokładnością rachunku wymiernego, a nie z liczby cyfr wyświetlanych. IRR jest efektywną roczną stopą z przepływów bez dodatkowych opłat, a nie formalnym RRSO. Zakresy łączące dawną i nową konwencję są oznaczone.
 
 | Przykład | Kwota nominalna | CPI | Talent |
 |---|---:|---:|---:|
@@ -47,7 +52,19 @@ Cykl miesięczny obejmuje pobranie wejść, dopisanie kotwicy, uzupełnienie prz
 
 Faktura ilustruje epizod 2021–2022 z raportu etapu 3. W raporcie są średnie roczne, a demonstrator używa odczytów grudniowych. Różnica jednego grosza między sumami CPI dla pożyczki w raporcie i demonstratorze wynika z odrębnego zaokrąglenia każdej należności w demonstratorze. Oba przykłady przyjmują zero odsetek i opłat. [Raport porównawczy](../materialy/walidacja_talent_pl.md)
 
-Przebuduj HTML i uruchom `node --test prototyp/tests/test_kalkulator_umowy.cjs` z katalogu głównego repozytorium.
+### Testy przed publikacją
+
+Z katalogu głównego repozytorium, po zainstalowaniu zależności:
+
+```bash
+python prototyp/src/talent_effective.py verify
+python prototyp/src/build_strona.py
+node --test prototyp/tests/test_kalkulator_core.cjs prototyp/tests/test_kalkulator_umowy.cjs
+python -m unittest discover -s prototyp/tests -p 'test_talent_effective.py'
+python -m unittest discover -s prototyp/tests -p 'test_strona.py'
+```
+
+Dwa testy przeglądarkowe uruchamiają się przy ustawieniu `TALENT_QA_PLAYWRIGHT_MODULE` na ścieżkę zainstalowanego modułu Playwright dla Node; opcjonalnie `TALENT_QA_CHROME` wskazuje Chrome. Bez tych ustawień testy headless są pomijane. Sprawdzić również lokalny `index.html`, trzy zakładki, dzień graniczny, opóźnienie publikacji, poprawność podpisu i brak zmian historycznych danych.
 
 ## Struktura
 
@@ -60,6 +77,9 @@ prototyp/
 ├── src/
 │   ├── talent_daily.py    kotwice miesięczne + ścieżka dzienna
 │   ├── talent_update.py   dołożenie nowej kotwicy (aktualizacja miesięczna)
+│   ├── talent_effective.py rejestr publikacji i obowiązujących kursów od I 2027
+│   ├── kalkulator_core.js logika obliczeń trzech kalkulatorów
+│   ├── kalkulator_umowy.js adapter interfejsu kalkulatorów
 │   ├── fetch_gus.py       pobranie dynamik CPI GUS i próba uzupełnienia płac rocznych
 │   ├── regret_century.py  test USA 1929–2025 (minimax regret)
 │   ├── regret_poland.py   test Polska 1989–2024
@@ -75,7 +95,7 @@ prototyp/
 └── data/
     ├── raw/               surowe pobrania (dokumentacyjne — patrz POLITYKA_danych)
     ├── manual/            ręcznie wprowadzone serie (backtest historyczny)
-    └── processed/         daily.parquet, monthly.parquet, talent_* , regret_*
+    └── processed/         kotwice, talent_published.json, talent_effective.json, pozostałe szeregi
 ```
 
 ## Dane

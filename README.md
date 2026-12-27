@@ -2,14 +2,20 @@
 
 Talent to propozycja wspólnego standardu rozliczania umów dla osób prywatnych i przedsiębiorstw. W rozwijanej obecnie polskiej wersji opiera się na otwartej regule waloryzacji, która według uzgodnionej wcześniej zasady dzieli między strony wpływ zmian cen i przeciętnych wynagrodzeń. Strony przyjmują tę regułę dobrowolnie. Obecny zakres to polska gospodarka i rozliczenia w PLN.
 
-Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wyniku oraz ocenę skutków przyjętej zasady. Projekt pozostaje prototypem badawczym. Jego zastosowania i ograniczenia są przedmiotem weryfikacji.
+Jawność reguły, danych i obliczeń umożliwia niezależne sprawdzanie wyniku. Talent jest otwartym projektem badawczym, a kod i dokumentacja pozostają publiczne.
+
+## Reguła obowiązywania od 1 stycznia 2027 r.
+
+Ostatnia wartość ogłoszona przed pierwszym dniem miesiąca obowiązuje przez cały ten miesiąc. Nowa publikacja zmienia kurs najwcześniej od następnego miesiąca. Jeśli publikacja się opóźnia, zachowujemy ostatnią znaną wartość; nie zmieniamy rozliczeń wstecz. Miesiąc obserwacji gospodarki nie jest miesiącem obowiązywania kursu.
+
+Pierwsza zapowiedź na styczeń 2027 to **5,81947 PLN/TLN** (obserwacja z listopada 2026, ogłoszona 25 grudnia). Dotychczasowe kotwice i symulacje do grudnia 2026 zachowują dotychczasową konwencję. Reguła i osobny rejestr publikacji: [TIP-0004](TIP/TIP-0004-staly-kurs-miesieczny.md) oraz [talent_effective.json](prototyp/data/processed/talent_effective.json).
 
 ## Dokumentacja
 
 - [Wprowadzenie](strona/artykuly/wprowadzenie.md) i [FAQ](strona/pytania-i-odpowiedzi/faq.md) omawiają zasadę waloryzacji na przykładach pożyczki i płatności odroczonej.
 - [Whitepaper](strona/metodologia/whitepaper.md) definiuje indeks jako średnią geometryczną cen i płac. Dowód minimalizacji dotyczy konkretnej dwustronnej miary żalu w modelu jednej płatności.
-- [Reguła publikacyjna](strona/metodologia/regula_publikacyjna.md) i [polityka danych](POLITYKA_danych_v0.1.md) opisują miesięczną aktualizację i ograniczenia prototypu. Zmiany metody przechodzą przez [TIP](TIP/).
-- [Kalkulator waloryzacji umowy](kalkulator.html) pozwala symulować waloryzację faktury, porównywać archiwalne pożyczki i ewidencjonować rzeczywiste spłaty w wybranych miesiącach. [Przelicznik Talenta](index.html#dane) przelicza kwoty między TLN a PLN według odczytu za wybrany miesiąc.
+- [Reguła publikacyjna](strona/metodologia/regula_publikacyjna.md) i [polityka danych](POLITYKA_danych_v0.1.md) opisują miesięczną aktualizację, rejestr kursów i zasady źródłowości. Zmiany metody przechodzą przez [TIP](TIP/).
+- [Kalkulator waloryzacji umowy](kalkulator.html) pozwala symulować waloryzację faktury, porównywać archiwalne pożyczki i ewidencjonować rzeczywiste spłaty w wybranych miesiącach. [Przelicznik Talenta](index.html#dane) przelicza kwoty między TLN a PLN według wybranego miesiąca; od 2027 roku wykorzystuje kurs obowiązujący przez cały miesiąc. Przycisk „Dziś” wybiera bieżący okres.
 
 ## Edycja strony bez HTML
 
@@ -36,7 +42,7 @@ pip install -r requirements.txt
 python src/build_strona.py
 ```
 
-Builder korzysta z zapisanych danych. Skrypt dzienny zapisuje demonstrację w `prototyp/data/research/`. Odrębna reguła prospektywna jest w testach [TIP-0003](TIP/TIP-0003-tln-pln-prospektywny.md). [Dokumentacja prototypu](prototyp/README.md)
+Builder korzysta z zapisanych danych. Z katalogu głównego repozytorium rejestr kursów obowiązujących weryfikuje `python prototyp/src/talent_effective.py verify`; nie przeliczamy kotwic przy zmianie samej treści. Skrypt dzienny zapisuje demonstrację w `prototyp/data/research/`. Odrębna próba prospektywna jest w testach [TIP-0003](TIP/TIP-0003-tln-pln-prospektywny.md). [Dokumentacja prototypu i polecenia testowe](prototyp/README.md) · [Plan dalszych prac](PLAN_KONTYNUACJI.md) · [Instrukcja publikacji strony](INSTRUKCJA_publikacja_www.md).
 
 ## Licencja
 

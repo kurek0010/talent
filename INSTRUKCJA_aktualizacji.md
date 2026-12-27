@@ -43,7 +43,7 @@ instrukcją, co ma zrobić człowiek (zwykle: ręczny wpis do
 
 **Drugi automat — przebudowa strony po zmianie treści.** GitHub Action
 `.github/workflows/przebudowa_strony.yml` (działa od 2026-07-12): trigger to
-push na `main`, który zmienia źródło Markdown w `strona/`, opublikowany raport z `materialy/`, rejestr TIP albo szablony, builder lub skrypty kalkulatora. Uruchamia wyłącznie `build_strona.py` i commituje wygenerowane HTML (autor `github-actions[bot]`, komunikat `Przebudowa strony po zmianie treści`) tylko jeśli builder faktycznie coś zmienił, w tym nowy nieśledzony plik. Listy wyników i wejść Markdown daje `python prototyp/src/build_strona.py --list-outputs` lub `--list-sources`. Dodając źródło spoza `strona/` do mapy generatora, należy dopisać je do `paths` w workflow. Dokumenty robocze z `materialy/` nie uruchamiają builda. Wyłączenie: zakładka Actions → „Przebudowa strony po zmianie treści" →
+push na `main`, który zmienia źródło Markdown w `strona/`, opublikowany raport z `materialy/`, rejestr TIP albo szablony, builder, rejestr kursów lub skrypty kalkulatora. Uruchamia wyłącznie `build_strona.py` i commituje wygenerowane HTML (autor `github-actions[bot]`, komunikat `Przebudowa strony po zmianie treści`) tylko jeśli builder faktycznie coś zmienił, w tym nowy nieśledzony plik. Listy wyników i wejść Markdown daje `python prototyp/src/build_strona.py --list-outputs` lub `--list-sources`. Dodając źródło spoza `strona/` do mapy generatora, należy dopisać je do `paths` w workflow. Dokumenty robocze z `materialy/` nie uruchamiają builda. Wyłączenie: zakładka Actions → „Przebudowa strony po zmianie treści" →
 „…" → Disable workflow.
 
 ## Przeliczenia walutowe
@@ -61,7 +61,9 @@ Wartości w innych walutach to przeliczenia polskiej kotwicy. Wersje oparte na d
 
 Przykład wejścia i odczytu bazowego opisuje [test TIP-0003 na danych GUS](prototyp/tests/fixtures/tip0003-gus-2026-09.json).
 
-### Przygotowanie cyklu 25 listopada 2026 r.
+### Archiwalna instrukcja próby TIP-0003 z 25 listopada 2026 r.
+
+Poniższy opis zachowujemy jako zapis planowanej próby z listopada 2026, nie jako instrukcję bieżącej publikacji. Aktywny kurs rozliczeniowy od I 2027 stosuje TIP-0004.
 
 [Plik listopadowej próby](prototyp/data/manual/tip0003-proba-2026-11-25.json) zawiera regularny CPI 99,6 oraz 11 poziomów płac od listopada 2025 do września 2026 r. z [tablicy 19 GUS](https://bazydanych.new.stat.gov.pl/file/199294/download). Październikowe wynagrodzenie pozostaje do uzupełnienia po regularnej publikacji GUS. [Komunikat CPI](https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-w-pazdzierniku-2026-r-%2C2%2C180.html)
 

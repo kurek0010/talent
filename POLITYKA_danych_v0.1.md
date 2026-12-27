@@ -39,7 +39,7 @@ Zasadą projektu jest zachowanie opublikowanych wartości. Łańcuch pierwszych 
 
 ## 6. Zmiany źródeł i integralność publikacji
 
-Zmiany definicji serii, źródeł i reguł obsługi rewizji wymagają [TIP](TIP/README.md), testu nakładania serii oraz udokumentowanej daty wejścia. Rejestr publikacji przechowuje listę miesięcy. Archiwum z wartościami, datami publikacji wejść, skrótami plików i wersją kodu dla każdej kotwicy wymaga wdrożenia. Raportowanie i odtwarzanie należy prowadzić na odrębnych kopiach danych.
+Zmiany definicji serii, źródeł i reguł obsługi rewizji wymagają [TIP](TIP/README.md), testu nakładania serii oraz udokumentowanej daty wejścia. `talent_published.json` przechowuje listę miesięcy obserwacji. Odrębny `prototyp/data/processed/talent_effective.json` od I 2027 utrwala udokumentowane publikacje i kursy rozpoczętych miesięcy; jest wyłącznie dopisywany. Pełne archiwum z wartościami, datami publikacji wejść, skrótami plików i wersją kodu dla każdej kotwicy pozostaje celem TIP-0003. Raportowanie i odtwarzanie należy prowadzić na odrębnych kopiach danych.
 
 ## 7. Odrębna seria próbna
 

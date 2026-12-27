@@ -1,34 +1,23 @@
-# Instrukcja: publikacja strony (GitHub Pages + własna domena)
+# Instrukcja publikacji strony Talent
 
-*Notatka na później — do wykonania, gdy strona będzie gotowa do szerszej publikacji.*
+**Stan:** 27.12.2026. Witryna publiczna działa pod [talent-index.pl](https://talent-index.pl/), repozytorium [kurek0010/talent](https://github.com/kurek0010/talent). GitHub Pages korzysta z publicznej gałęzi `main`; plik `CNAME` zawiera `talent-index.pl`. Nie zmieniaj konfiguracji domeny podczas zwykłej aktualizacji treści.
 
-## 1. GitHub Pages (darmowy hosting — być może już włączone)
+## 1. Zmiana tekstu i podgląd
 
-1. Wejdź: https://github.com/kurek0010/talent/settings/pages (Settings **repozytorium**, nie konta → Pages).
-2. Build and deployment → Source: **Deploy from a branch** → Branch: **main**, folder **/ (root)** → Save.
-3. Po 1–2 min strona działa pod: https://kurek0010.github.io/talent/
-4. Każdy `git push` automatycznie aktualizuje stronę. Po przeliczeniu danych: `python prototyp/src/build_strona.py` → commit → push.
+1. Edytuj odpowiedni plik Markdown według [strona/README.md](strona/README.md), nie wygenerowany HTML.
+2. Przebuduj lokalnie: `python prototyp/src/build_strona.py`.
+3. Otwórz lokalny `index.html` i odpowiednią podstronę. Wykonaj [testy kalkulatorów i generatora](prototyp/README.md#testy-przed-publikacją).
+4. Przejrzyj `git status` i `git diff`. Zmiany przygotuj na osobnej gałęzi, wyłącznie w zaakceptowanych plikach. Nie publikuj prywatnych szkiców, recenzji, plików roboczych, kluczy ani planów przeznaczonych tylko do kontynuacji pracy.
 
-## 2. Własna domena (koszt: tylko domena, ~50–100 zł/rok)
+## 2. Publikacja po akceptacji autora
 
-**Zakup:** rejestrator np. OVH, home.pl, nazwa.pl lub Cloudflare Registrar (ceny hurtowe). Strategia: **jedna domena, projekty na subdomenach** — np. `talent.twojadomena.pl`, `demokracja.twojadomena.pl` — jedna opłata, wiele stron.
+- Sprawdź najnowszy stan zdalnej gałęzi `main` (np. `git fetch origin main`). Gdy na GitHubie pojawiła się nowa kotwica, dołącz ją do wersji wdrożeniowej i ponów build/testy. Nigdy nie nadpisuj opublikowanej historii.
+- Publikuj uzgodniony czysty zestaw zmian, bez force-pusha. W razie pojawienia się nowych zmian na zdalnym `main` przerwij i zintegruj je przed powtórzeniem.
+- Po pushu zweryfikuj konkretny commit, działanie Actions oraz wdrożenie Pages. Otwórz publiczny adres; sprawdź datę ostatniej publikacji, wartość na pierwszy ekran, odnośniki, wszystkie trzy kalkulatory i aktualny odczyt.
+- W przypadku zmiany tylko tekstów workflow `przebudowa_strony.yml` przebudowuje HTML z Markdown. Przy edycji formuły lub reguły obowiązywania postępuj zgodnie z TIP, a przy nowym odczycie używaj [instrukcji aktualizacji](INSTRUKCJA_aktualizacji.md), nie ręcznego nadpisywania danych.
 
-**Konfiguracja DNS (u rejestratora):**
-- subdomena: rekord **CNAME** → `talent` wskazuje na `kurek0010.github.io`
-- domena główna (bez subdomeny): 4 rekordy **A** na adresy IP GitHub Pages: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (sprawdź aktualność w docs.github.com/pages)
+## 3. Utrzymanie domeny i hostingu
 
-**Konfiguracja GitHub (w repozytorium):**
-1. Settings → Pages → **Custom domain**: wpisz np. `talent.twojadomena.pl` → Save.
-2. Gdy pojawi się opcja, zaznacz **Enforce HTTPS** (darmowy certyfikat, wystawia się do ~24 h).
-3. GitHub utworzy w repo plik `CNAME` — ma tam zostać (builder strony go nie nadpisuje).
+Ustawienia Pages w [repozytorium](https://github.com/kurek0010/talent/settings/pages): publikacja z `main` (root), własna domena talent-index.pl, HTTPS. W razie problemu z domeną sprawdź aktualną konfigurację DNS, `CNAME` i stan certyfikatu w ustawieniach GitHub Pages. Weryfikacja domeny w ustawieniach konta GitHub pomaga chronić ją przed przejęciem. Przy zmianach dostawcy domeny korzystaj z bieżącej oficjalnej dokumentacji GitHuba; nie zakładaj stałych adresów, kosztów ani czasów propagacji.
 
-**Weryfikacja domeny (zabezpieczenie):** Settings **konta** → Pages → Verified domains → Add a domain → dodaj rekord TXT wg instrukcji. Blokuje innym użytkownikom GitHuba podpięcie Twojej domeny pod ich strony.
-
-**Propagacja DNS:** od kilku minut do 24 h. Sprawdzenie: `dig talent.twojadomena.pl +short` powinno zwrócić `kurek0010.github.io` (CNAME) lub IP GitHuba.
-
-## 3. Gdy projektów będzie więcej
-
-- Każdy projekt = osobne repozytorium + osobna subdomena.
-- Opcjonalny „hub" pod adresem głównym: repozytorium o nazwie `kurek0010.github.io` (strona wizytówka linkująca projekty).
-- Strony z dużą ilością tekstu (np. Demokracja Świadoma): generator statyczny **MkDocs Material** (zbiory dokumentów md) lub **Hugo** (eseje/blog) — piszesz w Markdownie, jak dotąd.
-- Alternatywy hostingu, gdyby Pages nie wystarczył: Cloudflare Pages, Netlify (ten sam model repo→strona).
+Zwykła redakcja strony nie wymaga zmiany domeny, konfiguracji DNS ani ustawień konta.
