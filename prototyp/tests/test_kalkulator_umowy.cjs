@@ -201,7 +201,7 @@ test('headless: actual homepage and three calculator panels (no external request
   let browser;
   try{
     browser=await chromium.launch({executablePath:process.env.TALENT_QA_CHROME||undefined,headless:true,args:['--disable-background-networking']});
-    const context=await browser.newContext({timezoneId:'America/New_York',viewport:{width:1280,height:850}});
+    const context=await browser.newContext({timezoneId:'America/New_York',viewport:{width:1280,height:850},colorScheme:'dark'});
     await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
     await context.addInitScript(()=>{
       const RealDate=Date; const fixed='2026-12-27T12:00:00Z';
@@ -211,6 +211,9 @@ test('headless: actual homepage and three calculator panels (no external request
     let errors=[];page.on('pageerror',err=>errors.push(err.message));
     await page.goto(base);
     assert.equal(await page.title().then(Boolean),true);
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'sepia');
+    assert.equal(await page.locator('.theme-btn.active').getAttribute('data-theme-btn'),'sepia');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('tln-theme')),null);
     assert.equal(await page.locator('#mvalue').innerText(),'581,95');
     assert.deepEqual(await page.locator('#calcDate select').evaluateAll(fields=>fields.map(f=>f.value)),['2026','11']);
     assert.equal(await page.locator('#calcFrom').inputValue(),'PLN');
@@ -226,7 +229,14 @@ test('headless: actual homepage and three calculator panels (no external request
     assert.equal(await page.locator('#calcOut').innerText(),'5,82');
     await page.getByRole('link',{name:'Czytaj dalej',exact:true}).click();
     assert.ok(page.url().endsWith('jak-dziala.html'));
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'sepia');
+    await page.locator('[data-theme-btn="light"]').click();
     await page.goto(base+'kalkulator.html#pozyczka');
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+    await page.locator('[data-theme-btn="dark"]').click();
+    await page.reload();
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+    await page.locator('[data-theme-btn="sepia"]').click();
     assert.equal(await page.locator('#tab-archive').getAttribute('aria-selected'),'true');
     async function choose(id,m){const [y,p]=m.split('-');const field=page.locator('#'+id+' select');await field.nth(0).selectOption(y);await field.nth(1).selectOption(p);}
     const txt=id=>page.locator('#'+id).innerText();
@@ -333,7 +343,7 @@ test('headless: przejście granicy stycznia i późna publikacja nie zmieniają 
   let browser;
   try{
     browser=await chromium.launch({executablePath:process.env.TALENT_QA_CHROME||undefined,headless:true,args:['--disable-background-networking']});
-    const context=await browser.newContext({timezoneId:'America/New_York',viewport:{width:1280,height:850}});
+    const context=await browser.newContext({timezoneId:'America/New_York',viewport:{width:1280,height:850},colorScheme:'dark'});
     await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
     await context.addInitScript(()=>{
       const RealDate=Date; const fixed=new URLSearchParams(location.search).get('at')||'2026-12-27T12:00:00Z';
@@ -393,12 +403,13 @@ test('headless: published research and methodology render native MathML offline 
   const {pathToFileURL}=require('node:url');
   const browser=await chromium.launch({executablePath:process.env.TALENT_QA_CHROME||undefined,headless:true,args:['--disable-background-networking']});
   try{
-    const context=await browser.newContext({viewport:{width:390,height:844},offline:true});
+    const context=await browser.newContext({viewport:{width:390,height:844},offline:true,colorScheme:'light'});
     const p=await context.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
     const documents=['specyfikacja','whitepaper','regula_publikacyjna','dla_agenta','tip','wyniki_finansowania','wyniki_test_stulecia_usa','wyniki_kruche_gospodarki','wyniki_talent_dwustronny'];
     const withEquations=new Set(['specyfikacja','whitepaper','regula_publikacyjna','dla_agenta','wyniki_test_stulecia_usa','wyniki_kruche_gospodarki','wyniki_talent_dwustronny']);
     for(const name of documents){
       await p.goto(pathToFileURL(path.join(ROOT,name+'.html')).href);
+      assert.equal(await p.locator('html').getAttribute('data-theme'),'sepia',name);
       const stats=await p.evaluate(()=>({
         equations:document.querySelectorAll('math[display="block"]').length,
         correctNamespace:[...document.querySelectorAll('math')].every(e=>e.namespaceURI==='http://www.w3.org/1998/Math/MathML'),

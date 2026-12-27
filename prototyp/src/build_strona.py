@@ -262,9 +262,9 @@ THEME_HEAD_SCRIPT = """<script>
 (function(){
  try{
   var t=localStorage.getItem('tln-theme');
-  if(t!=='dark'&&t!=='sepia'&&t!=='light') t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  if(t!=='dark'&&t!=='sepia'&&t!=='light') t='sepia';
   document.documentElement.setAttribute('data-theme',t);
- }catch(e){document.documentElement.setAttribute('data-theme','dark');}
+ }catch(e){document.documentElement.setAttribute('data-theme','sepia');}
 })();
 </script>"""
 
@@ -274,18 +274,18 @@ THEME_SWITCH_HTML = """<div class="theme-switch" role="group" aria-label="Wybier
 <button class="theme-btn" data-theme-btn="light">Jasny</button>
 </div>"""
 
-THEME_JS = """function setTheme(t){
+THEME_JS = """function setTheme(t,persist=true){
  document.documentElement.setAttribute('data-theme',t);
- try{localStorage.setItem('tln-theme',t);}catch(e){}
+ if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
  document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.themeBtn===t));
 }
 document.querySelectorAll('.theme-btn').forEach(b=>{
  b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
 });
-setTheme(document.documentElement.getAttribute('data-theme')||'dark');"""
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);"""
 
 SHELL = """<!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" data-theme="sepia">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

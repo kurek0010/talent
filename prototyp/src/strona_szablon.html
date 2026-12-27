@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" data-theme="sepia">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,9 +8,9 @@ __PUBLICATION_METADATA__
 (function(){
  try{
   var t=localStorage.getItem('tln-theme');
-  if(t!=='dark'&&t!=='sepia'&&t!=='light') t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  if(t!=='dark'&&t!=='sepia'&&t!=='light') t='sepia';
   document.documentElement.setAttribute('data-theme',t);
- }catch(e){document.documentElement.setAttribute('data-theme','dark');}
+ }catch(e){document.documentElement.setAttribute('data-theme','sepia');}
 })();
 </script>
 <title>__PAGE_TITLE__</title>

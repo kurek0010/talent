@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" data-theme="sepia">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,9 +7,9 @@
 (function(){
  try{
   var t=localStorage.getItem('tln-theme');
-  if(t!=='dark'&&t!=='sepia'&&t!=='light') t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  if(t!=='dark'&&t!=='sepia'&&t!=='light') t='sepia';
   document.documentElement.setAttribute('data-theme',t);
- }catch(e){document.documentElement.setAttribute('data-theme','dark');}
+ }catch(e){document.documentElement.setAttribute('data-theme','sepia');}
 })();
 </script>
 <title>Talent — reguła waloryzacji dla umów rozliczanych w PLN — Talent (TLN)</title>
@@ -136,14 +136,14 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <p class="gen">Strona wygenerowana automatycznie z pliku <code>strona/metodologia/whitepaper.md</code> w
 <a href="https://github.com/kurek0010/talent">repozytorium</a> —
 wersja markdown jest kanoniczna.</p>
-<script>function setTheme(t){
+<script>function setTheme(t,persist=true){
  document.documentElement.setAttribute('data-theme',t);
- try{localStorage.setItem('tln-theme',t);}catch(e){}
+ if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
  document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.themeBtn===t));
 }
 document.querySelectorAll('.theme-btn').forEach(b=>{
  b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
 });
-setTheme(document.documentElement.getAttribute('data-theme')||'dark');</script>
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);</script>
 </body>
 </html>
