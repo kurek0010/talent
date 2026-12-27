@@ -213,8 +213,12 @@ test('headless: actual homepage and three calculator panels (no external request
     assert.equal(await page.title().then(Boolean),true);
     assert.equal(await page.locator('#mvalue').innerText(),'581,95');
     assert.deepEqual(await page.locator('#calcDate select').evaluateAll(fields=>fields.map(f=>f.value)),['2026','11']);
+    assert.equal(await page.locator('#calcFrom').inputValue(),'PLN');
+    assert.equal(await page.locator('#calcOut').innerText(),'171,84');
+    assert.equal(await page.locator('#calcUnit').innerText(),'TLN');
     await page.locator('#calcFrom').selectOption('TLN');await page.locator('#calcAmt').fill('1');
     assert.equal(await page.locator('#calcOut').innerText(),'5,82');
+    assert.equal(await page.locator('#calcUnit').innerText(),'PLN');
     assert.match(await page.locator('#calcNote').innerText(),/25\.12\.2026|2026-12-25/);
     await page.locator('#calcDate [data-today]').click();
     assert.deepEqual(await page.locator('#calcDate select').evaluateAll(fields=>fields.map(f=>f.value)),['2026','12']);
@@ -344,7 +348,7 @@ test('headless: przejście granicy stycznia i późna publikacja nie zmieniają 
     async function home(at,period,expected,fixture='effective'){
       await open('index.html',at,fixture);await today('calcDate',period);
       await p.locator('#calcFrom').selectOption('TLN');await p.locator('#calcAmt').fill('100000');
-      money(await txt('calcOut'),expected);assert.match(await txt('calcNote'),/odczyt|publikac/i);
+      money(await txt('calcOut'),expected);assert.equal(await txt('calcUnit'),'PLN');assert.match(await txt('calcNote'),/odczyt|publikac/i);
       assert.doesNotMatch(await txt('calcNote'),/oczekujemy|poglądowy/i);
     }
     await open('index.html','2026-12-25T19:00:00Z');

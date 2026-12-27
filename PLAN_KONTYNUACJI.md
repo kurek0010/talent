@@ -1,6 +1,6 @@
 # Talent polski — plan kontynuacji
 
-**Stan wersji:** 27 grudnia 2026 r. Właściciel projektu zatwierdził kierunek rozwoju. Zmiany witryny i TIP-0004 przygotowano lokalnie i zweryfikowano; publikacja nowej wersji jest odrębnym krokiem.
+**Stan wersji:** 27 grudnia 2026 r. Właściciel projektu zatwierdził kierunek rozwoju. Nową witrynę i TIP-0004 opublikowano oraz zweryfikowano na talent-index.pl.
 
 ## 1. Co zostało wykonane
 
@@ -12,7 +12,7 @@
 
 ## 2. Kolejny krok: bezpieczne wdrożenie i weryfikacja operacyjna
 
-- [ ] Po akceptacji autora opublikować tylko zaakceptowane pliki publiczne (bez prywatnych recenzji i roboczych planów). Przed pushem sprawdzić świeży publiczny `main`, zachować wszystkie kotwice i zweryfikować wdrożenie GitHub Pages na talent-index.pl. [Instrukcja publikacji](INSTRUKCJA_publikacja_www.md).
+- [x] 27.12.2026 — po akceptacji autora opublikowano tylko pliki publiczne, bez prywatnych recenzji i roboczego planu. Wdrożenie GitHub Pages dla [4bd254f](https://github.com/kurek0010/talent/commit/4bd254f1120d4e665b01e361dc857ff48e133d6a) zakończone pomyślnie, domena talent-index.pl zwróciła nową stronę i kalkulator. Wszystkie historyczne kotwice zachowane. [Instrukcja publikacji](INSTRUKCJA_publikacja_www.md).
 - [ ] Sprawdzić 1 stycznia 2027, czy witryna poprawnie przedstawia zapowiedzianą wartość jako obowiązującą, a przycisk „Dziś” i rozliczenie wpłat nie czekają na dane styczniowe.
 - [ ] Po kolejnym rzeczywistym cyklu (planowo 25 stycznia) potwierdzić, że `talent_effective.json` zawiera nową udokumentowaną publikację, styczeń jest utrwalony, a lutowy kurs jest zapowiadany, nie zmieniając stycznia. Zweryfikować datę i dane, nie polegać wyłącznie na zielonym statusie Actions. [Instrukcja aktualizacji](INSTRUKCJA_aktualizacji.md).
 - [ ] Po pierwszym rozpoczętym kolejnym miesiącu skontrolować przekazanie zapowiedzi do obowiązującego kursu oraz zachowanie ostatniej wartości w razie opóźnienia.

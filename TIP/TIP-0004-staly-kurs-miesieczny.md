@@ -1,6 +1,6 @@
 # TIP-0004 — Stały kurs rozliczeniowy w miesiącu kalendarzowym
 
-**Data:** 2026-12-27. **Status:** zaakceptowany przez autora; lokalne wdrożenie i testy, publikacja po odbiorze. Data rozpoczęcia reguły: **1 stycznia 2027 r.**
+**Data:** 2026-12-27. **Status:** zaakceptowany przez autora, przetestowany i opublikowany 27 grudnia 2026 r. Data rozpoczęcia reguły: **1 stycznia 2027 r.**
 
 ## Problem
 
