@@ -14,11 +14,11 @@
 </script>
 <title>Test stulecia — zachowanie jednostki na danych USA 1929–2025 — Talent (TLN)</title>
 <style>
-:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--border:#2a323c}
-:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--border:#ded0b0}
-:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#a8720b;--border:#e2ded4}
+:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#aab4be;--ac:#d4a017;--border:#2a323c}
+:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#695a44;--ac:#855311;--border:#ded0b0}
+:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#885709;--border:#e2ded4}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.65 Georgia,serif;padding:24px;max-width:900px;margin:0 auto;transition:background-color .2s,color .2s}
+body{background:var(--bg);color:var(--tx);font:17px/1.65 Georgia,serif;padding:24px;max-width:830px;margin:0 auto;transition:background-color .2s,color .2s}
 h1{font-size:1.6em;margin:0 0 14px}
 h2{font-size:1.2em;margin:28px 0 10px;color:var(--ac)}
 h3{font-size:1.05em;margin:18px 0 8px}
@@ -29,8 +29,12 @@ pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);pad
 pre code{background:none;padding:0}
 math{font-size:1.04em}
 math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
-@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}
-table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
+@media(max-width:640px){body{padding:16px}}
+.table-wrap{max-width:100%;overflow-x:auto;margin-bottom:16px}
+body{overflow-wrap:anywhere}
+h2,h3{scroll-margin-top:16px}
+h2:target,h3:target{border-left:3px solid var(--ac);padding-left:12px}
+table{overflow-wrap:normal;border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
 th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
 th{color:var(--mut);font-weight:normal}
 a{color:var(--ac)}
@@ -48,7 +52,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 </head>
 <body>
 <div class="topbar">
-<p class="top"><a href="index.html">← strona główna Talenta</a></p>
+<p class="top"><a href="index.html">← strona główna Talentu</a></p>
 <div class="theme-switch" role="group" aria-label="Wybierz motyw strony">
 <button class="theme-btn" data-theme-btn="dark">Ciemny</button>
 <button class="theme-btn" data-theme-btn="sepia">Sepia</button>
@@ -66,7 +70,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <p>Punktem odniesienia jest nominalny PKB na osobę. 417 badanych okien obejmuje m.in. Wielki Kryzys, II wojnę światową, stagflację oraz rok 2022. Testowana jednostka wartości (JW) to średnia geometryczna indeksu cen i indeksu dochodu:</p>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">J</mi><mi mathvariant="normal">W</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msqrt><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></msqrt><mo>&#x0002E;</mo></mrow></math>
 <p>Tutaj <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math> oznacza indeks CPI, a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math> indeks nominalnego PKB na osobę, znormalizowane do wspólnej bazy.</p>
-<table>
+<div class="table-wrap" role="region" aria-label="Tabela" tabindex="0"><table>
 <thead>
 <tr>
 <th>Kandydat</th>
@@ -106,10 +110,10 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <td><strong>383,6%</strong> (wierzyciel, 1965→1995)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>2. Lata 1939–2025: płace jako punkt odniesienia</h2>
 <p>W 367 oknach punktem odniesienia jest płaca godzinowa pracowników produkcyjnych w przemyśle. Wariant z PKB na osobę w tej tabeli oceniamy względem płac.</p>
-<table>
+<div class="table-wrap" role="region" aria-label="Tabela" tabindex="0"><table>
 <thead>
 <tr>
 <th>Kandydat</th>
@@ -163,7 +167,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <td>383,6% (wierzyciel, 1965→1995)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>Interpretacja</h2>
 <ul>
 <li><strong>1929–2025, CPI i PKB na osobę.</strong> Maksimum w badanych oknach to 19,7% (1929–1932). Jest to ocena względem PKB na osobę.</li>
@@ -173,17 +177,24 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 </ul>
 <h2>Ograniczenia</h2>
 <p>Płace w tej próbie dotyczą jednej grupy pracowników. Wyniki zależą od doboru serii, lat i horyzontów. Test używa rocznych danych historycznych i uproszczonego indeksu. Badanie skutków opóźnień, rewizji oraz dostępności danych w dniu publikacji wymaga innego schematu testu. Eksperyment nie jest publikacją kursu TLN dla USA. Miesięczna reguła rozliczeniowa TIP-0004 obowiązuje w polskim projekcie od stycznia 2027 r. i nie zmienia tych retrospektywnych wyników. <a href="whitepaper.html">Metoda i dowód</a> · <a href="regula_publikacyjna.html">Aktualna reguła publikacyjna</a></p>
-<p class="gen">Strona wygenerowana automatycznie z pliku <code>materialy/wyniki_test_stulecia_usa.md</code> w
-<a href="https://github.com/kurek0010/talent">repozytorium</a> —
-wersja markdown jest kanoniczna.</p>
+<p class="gen"><a href="index.html#metoda">Metoda i źródła</a> · <a href="kalkulator.html">Kalkulator</a> · <a id="source-text" href="https://github.com/kurek0010/talent/blob/main/materialy/wyniki_test_stulecia_usa.md">Tekst źródłowy w repozytorium</a></p>
 <script>function setTheme(t,persist=true){
  document.documentElement.setAttribute('data-theme',t);
  if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
- document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.themeBtn===t));
+ document.querySelectorAll('.theme-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.themeBtn===t);
+  b.setAttribute('aria-pressed',String(b.dataset.themeBtn===t));
+ });
 }
 document.querySelectorAll('.theme-btn').forEach(b=>{
  b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
 });
-setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);</script>
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);
+if(location.protocol==='file:'){
+ const source=document.getElementById('source-text');
+ source.href='materialy/wyniki_test_stulecia_usa.md';
+ source.textContent='Tekst źródłowy (Markdown)';
+}
+</script>
 </body>
 </html>

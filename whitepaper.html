@@ -14,11 +14,11 @@
 </script>
 <title>Talent — reguła waloryzacji dla umów rozliczanych w PLN — Talent (TLN)</title>
 <style>
-:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--border:#2a323c}
-:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--border:#ded0b0}
-:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#a8720b;--border:#e2ded4}
+:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#aab4be;--ac:#d4a017;--border:#2a323c}
+:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#695a44;--ac:#855311;--border:#ded0b0}
+:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#885709;--border:#e2ded4}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.65 Georgia,serif;padding:24px;max-width:900px;margin:0 auto;transition:background-color .2s,color .2s}
+body{background:var(--bg);color:var(--tx);font:17px/1.65 Georgia,serif;padding:24px;max-width:830px;margin:0 auto;transition:background-color .2s,color .2s}
 h1{font-size:1.6em;margin:0 0 14px}
 h2{font-size:1.2em;margin:28px 0 10px;color:var(--ac)}
 h3{font-size:1.05em;margin:18px 0 8px}
@@ -29,8 +29,12 @@ pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);pad
 pre code{background:none;padding:0}
 math{font-size:1.04em}
 math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
-@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}
-table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
+@media(max-width:640px){body{padding:16px}}
+.table-wrap{max-width:100%;overflow-x:auto;margin-bottom:16px}
+body{overflow-wrap:anywhere}
+h2,h3{scroll-margin-top:16px}
+h2:target,h3:target{border-left:3px solid var(--ac);padding-left:12px}
+table{overflow-wrap:normal;border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
 th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
 th{color:var(--mut);font-weight:normal}
 a{color:var(--ac)}
@@ -48,7 +52,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 </head>
 <body>
 <div class="topbar">
-<p class="top"><a href="index.html">← strona główna Talenta</a></p>
+<p class="top"><a href="index.html">← strona główna Talentu</a></p>
 <div class="theme-switch" role="group" aria-label="Wybierz motyw strony">
 <button class="theme-btn" data-theme-btn="dark">Ciemny</button>
 <button class="theme-btn" data-theme-btn="sepia">Sepia</button>
@@ -70,7 +74,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <p>Własności i przykłady poniżej dotyczą mnożników między miesiącami obserwacji użytych kotwic. Od stycznia 2027 r. w rzeczywistej umowie mnożnik między miesiącami rozliczenia <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mn>1</mn></msub></mrow></math> i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mn>2</mn></msub></mrow></math> wynosi:</p>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>B</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>B</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo></mrow></math>
 <p>gdzie <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></math> oznacza opublikowaną kotwicę wybraną zgodnie z <a href="https://github.com/kurek0010/talent/blob/main/TIP/TIP-0004-staly-kurs-miesieczny.md">TIP-0004</a>. Nie musi on odpowiadać zmianom cen i płac z samych miesięcy rozliczenia; odpowiada zmianom indeksów w miesiącach obserwacji przypisanych użytym kotwicom.</p>
-<h2>3. Dlaczego średnia geometryczna?</h2>
+<h2 id="srednia">3. Dlaczego średnia geometryczna?</h2>
 <p>Jeśli ceny rosną o 20%, ich mnożnik wynosi 1,20. Jeśli potem spadają o 10%, mnożymy przez 0,90. Po obu zmianach otrzymujemy 1,20 × 0,90 = 1,08, czyli wzrost o 8%. Tak samo mnożą się kolejne zmiany płac. Chcemy, żeby waloryzacja działała według tej samej zasady.</p>
 <p>Przyjmujemy trzy warunki.</p>
 <ol>
@@ -89,7 +93,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <li><strong>Jak łączyć ceny z płacami w praktyce.</strong> Szwajcarski system emerytalny AHV stosuje średnią arytmetyczną indeksu cen i indeksu płac. Pokazuje to inne zastosowanie koncepcji równych wag i daje punkt odniesienia do porównania z Talentem. <a href="https://www.bsv.admin.ch/dam/de/sd-web/ypOw79fQ2sDS/Aktualisierungspraxis%20BSV.pdf">Szwajcarski Federalny Urząd Ubezpieczeń Społecznych, s. 8</a></li>
 <li><strong>Jak wyznaczać wartości dzienne.</strong> Bank Centralny Chile rozkłada miesięczną zmianę CPI na równe dzienne mnożniki w jednostce <em>Unidad de Fomento</em>. Urugwaj powiązał dzienną <em>Unidad Previsional</em> ze zmianami płac nominalnych. Chilijska metoda rozkładania zmiany w czasie jest bliska interpolacji testowanej w TIP-0003. <a href="https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF_IVP.pdf">Bank Centralny Chile</a> · <a href="https://www.impo.com.uy/bases/leyes-originales/19608-2018">Urugwaj, ustawa 19.608</a></li>
 </ul>
-<h2>4. Jak formuła rozkłada odchylenia od cen i płac</h2>
+<h2 id="odchylenia">4. Jak formuła rozkłada odchylenia od cen i płac</h2>
 <p>Dla pojedynczej płatności definiujemy miarę odchylenia (żal, ang. <em>regret</em>) jako dodatnie odchylenie od przyjętego punktu odniesienia. Dłużnik porównuje spłatę z płacami, a wierzyciel ceny ze spłatą.</p>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>J</mi><mi>D</mi></msub><mo>&#x0003D;</mo><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mfrac><mrow><mi>R</mi></mrow><mrow><mi>W</mi></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>J</mi><mi>V</mi></msub><mo>&#x0003D;</mo><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mfrac><mrow><mi>C</mi></mrow><mrow><mi>R</mi></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002E;</mo></mrow></math>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>J</mi><mi>D</mi></msub><mo>&#x0002C;</mo><msub><mi>J</mi><mi>V</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
@@ -101,7 +105,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <p><strong>Przykład.</strong> Jeśli ceny wzrosną o 50%, a płace o 20%, mnożnik spłaty wyniesie <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>50</mn><mo>&#x000B7;</mo><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>20</mn></mrow></msqrt><mo>&#x02248;</mo><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>3416</mn></mrow></math>. Obciążenie względem przeciętnej płacy wzrośnie o 11,8%, a siła nabywcza spłaty spadnie o 10,6%. Zgodnie z definicją projektowy żal obu stron wyniesie 11,8%. Przy indeksacji samym CPI żal dłużnika wyniósłby 25%, a przy spłacie nominalnej żal wierzyciela wyniósłby 50%.</p>
 <h2>5. Wyniki historyczne i zakres prób</h2>
 <p>Testy obejmują wszystkie dostępne roczne daty startu dla wybranych horyzontów <strong>3, 5, 10, 20 i 30 lat</strong>. Symulują jedną płatność z prostą waloryzacją średnią geometryczną. Skrypty liczą żal w logarytmach i raportują go jako <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mo stretchy="false">&#x00028;</mo><msup><mi>e</mi><mi>j</mi></msup><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. Kategoria „zero” w tabelach obejmuje wyniki poniżej 0,02 w logarytmach, czyli poniżej około 2,02% w skali raportu. W tabelach testów rocznych mediana jest górną środkową obserwacją przy parzystej liczbie okien, a p95 jest statystyką pozycyjną, bez interpolacji.</p>
-<table>
+<div class="table-wrap" role="region" aria-label="Tabela" tabindex="0"><table>
 <thead>
 <tr>
 <th>Próba</th>
@@ -126,7 +130,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <td>19,7% w latach 1929–1932</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>W amerykańskiej próbie płacowej rozszerzenie obliczeń na wszystkie całkowite horyzonty od 3 do 30 lat daje 7,06% w latach 1978–1993. Wyniki zależą od punktów odniesienia, lat i horyzontów. <a href="wyniki_kruche_gospodarki.html">Raport polski</a> · <a href="wyniki_test_stulecia_usa.html">Raport USA</a></p>
 <p>Testy roczne nie odtwarzają operacyjnej ścieżki z opóźnieniami, pierwszymi odczytami i brakami danych. Interpolacja rocznych płac użyta do rekonstrukcji miesięcznej może korzystać z informacji dostępnej dopiero później. <a href="wyniki_talent_dwustronny.html">Eksperyment dwustronny PL–US</a> stanowi dalszy temat badawczy.</p>
 <h2>6. Miesięczne odczyty TLN-PLN</h2>
@@ -136,17 +140,24 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <p>Podział skutków zmian cen i płac może ograniczyć nadmierne obciążenie jednego kontrahenta w kryzysie, co mogłoby pomóc utrzymać współpracę. Sprawdzenie tej hipotezy wymaga danych o przepływach i modelu niewypłacalności. Sam dowód minimizacji żalu nie rozstrzyga, czy strony będą mogły zapłacić w terminie.</p>
 <p>W polskich próbach porównaliśmy kwotę nominalną, CPI, płace oraz cztery sposoby łączenia cen i płac na tych samych fakturach i pożyczkach. Średnie geometryczna i arytmetyczna 50/50 dały zbliżone wyniki w oknach, w których budżet dłużnika oparto na dochodach GUS. Najmniejsza skrajna luka gotówkowa zależała od rodzaju umowy, zakresu badania i założeń o budżecie. <a href="walidacja_wag_talenta.html">Wyniki i kod do ich odtworzenia</a></p>
 <p>Odtworzono kotwice z czerwca–września 2026 r. Regułę prospektywnych odczytów opisaną w TIP-0003 testowano niezależnie od obowiązującego mechanizmu publikacji. Wersje dla innych gospodarek i rozliczenia wielostronne pozostają poza bieżącym zakresem.</p>
-<p class="gen">Strona wygenerowana automatycznie z pliku <code>strona/metodologia/whitepaper.md</code> w
-<a href="https://github.com/kurek0010/talent">repozytorium</a> —
-wersja markdown jest kanoniczna.</p>
+<p class="gen"><a href="index.html#metoda">Metoda i źródła</a> · <a href="kalkulator.html">Kalkulator</a> · <a id="source-text" href="https://github.com/kurek0010/talent/blob/main/strona/metodologia/whitepaper.md">Tekst źródłowy w repozytorium</a></p>
 <script>function setTheme(t,persist=true){
  document.documentElement.setAttribute('data-theme',t);
  if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
- document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.themeBtn===t));
+ document.querySelectorAll('.theme-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.themeBtn===t);
+  b.setAttribute('aria-pressed',String(b.dataset.themeBtn===t));
+ });
 }
 document.querySelectorAll('.theme-btn').forEach(b=>{
  b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
 });
-setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);</script>
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);
+if(location.protocol==='file:'){
+ const source=document.getElementById('source-text');
+ source.href='strona/metodologia/whitepaper.md';
+ source.textContent='Tekst źródłowy (Markdown)';
+}
+</script>
 </body>
 </html>

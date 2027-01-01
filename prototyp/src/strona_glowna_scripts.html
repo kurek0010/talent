@@ -3,9 +3,40 @@
 <script type="application/json" id="talent-effective-data">__EFFECTIVE_DATA__</script>
 <script type="application/json" id="talent-anchors">__DATA__</script>
 <script>
+// Osobna ilustracja dydaktyczna. Nie używa ani nie modyfikuje rejestru kursów.
+(()=>{
+ const split=document.getElementById('family-split');
+ const choices=document.querySelectorAll('[data-share]');
+ const format=new Intl.NumberFormat('pl-PL',{useGrouping:'always'});
+ const money=new Intl.NumberFormat('pl-PL',{useGrouping:'always',minimumFractionDigits:2,maximumFractionDigits:2});
+ const inPLN=units=>{
+  const grosze=units*520;
+  return (grosze%100 ? money : format).format(grosze/100)+' zł';
+ };
+ const paid=(id,opening,units)=>{
+  const pln=inPLN(units);
+  document.getElementById(id+'-pln').textContent=pln;
+  document.getElementById(id+'-paid').textContent=format.format(units)+' TLN';
+  document.getElementById(id+'-left').textContent=format.format(opening-units)+' TLN';
+  document.getElementById(id+'-value').textContent=inPLN(opening-units);
+  return pln;
+ };
+ function update(){
+  const brother=Number(split.value);
+  document.getElementById('split-example').href='kalkulator-rodzinny.html#przyklad='+brother;
+  const forMother=paid('mother',12000,Number(split.max)-brother);
+  const forBrother=paid('brother',8000,brother);
+  split.setAttribute('aria-valuetext','Dla mamy '+forMother+', dla brata '+forBrother);
+  choices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.share===split.value)));
+ }
+ choices.forEach(button=>button.addEventListener('click',()=>{split.value=button.dataset.share;update()}));
+ split.addEventListener('input',update);
+ update();
+})();
+
 const anchorData=document.getElementById('talent-anchors').textContent.trim();
 const A=anchorData.startsWith('{')?JSON.parse(anchorData):{};
-const per=Object.keys(A),val=Object.values(A);
+const per=Object.keys(A).sort(),val=per.map(m=>A[m]);
 
 if(per.length){
  const C=TalentCalc;
@@ -22,6 +53,39 @@ if(per.length){
  const rateText=a=>(a/100000).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:5})+' zł';
  const latestPublication=m=>(registry.publications||[]).filter(p=>p.observationMonth===m&&p.publishedOn<=C.todayWarsaw().date).at(-1);
  const sourceText=q=>`odczyt za ${monthLabel(q.observationMonth)}, ogłoszony ${dateLabel(q.publishedOn)}`;
+ const wages=__WAGES__;
+ const byId=id=>document.getElementById(id);
+ const indexText=n=>n.toLocaleString('pl-PL',{minimumFractionDigits:3,maximumFractionDigits:3});
+ function renderRate(){
+  const {month}=C.todayWarsaw();
+  const effective=month>=registry.firstMonth;
+  const q=C.reading(rates,month,{asOf:month,preview:!effective});
+  byId('rateDetails').hidden=!q.anchor;
+  byId('rateSource').hidden=true;
+  if(!q.anchor){
+   byId('rateMonth').textContent=monthLabel(month);
+   byId('rateToday').textContent='Brak potwierdzonego kursu';
+   return;
+  }
+  const obs=q.observationMonth;
+  // Zachowaj źródło konkretnego kursu także po ogłoszeniu nowej obserwacji.
+  const publication=registry.publications.find(r=>r.observationMonth===obs&&r.anchor===q.anchor&&
+   (effective?r.publishedOn===q.publishedOn:r.publishedOn<=C.todayWarsaw().date));
+  const label=effective?'Kurs na '+monthLabel(month):'Odczyt historyczny za '+monthLabel(obs);
+  byId('rateMonth').textContent=label;
+  byId('rateToday').textContent='1 TLN = '+rateText(q.anchor);
+  byId('rateDate').textContent='Obserwacja za '+monthLabel(obs)+(publication?' · ogłoszenie '+dateLabel(publication.publishedOn):'');
+  byId('rateInputs').textContent=publication&&wages[obs]?
+   '√('+indexText(publication.price/1000)+' × '+indexText(wages[obs])+') ≈ '+indexText(q.anchor/1000)+' pkt':'';
+  byId('rateEquation').textContent='Kurs TLN · '+indexText(q.anchor/1000)+' ÷ 100 = '+rateText(q.anchor);
+  if(publication?.evidence?.startsWith('https://github.com/kurek0010/talent/commit/')){
+   byId('rateSource').href=publication.evidence;
+   byId('rateSource').hidden=false;
+  }
+ }
+ renderRate();
+ window.addEventListener('pageshow',renderRate);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderRate()});
  const picker=window.TalentMonthPicker('calcDate',firstMonth,C.latestMonth(rates,C.todayWarsaw().month)||lastMonth,calcRender);
  function calcRender(){
   outEl.textContent='—';unitEl.textContent='';
@@ -51,77 +115,84 @@ if(per.length){
  calcRender();
 }
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-function themeAxisColors(){
- const cs=getComputedStyle(document.documentElement);
- return {ticks:{color:cs.getPropertyValue('--mut').trim()},grid:{color:cs.getPropertyValue('--grid').trim()}};
+// Wykres korzysta wyłącznie z osadzonej serii obserwacji. Kurs umowny powyżej
+// jest niezależny od wybranego okresu, jednostki i miesiąca przelicznika.
+if(per.length){
+ const chart=document.getElementById('mchart');
+ const slider=document.getElementById('pointMonth');
+ const point=document.getElementById('pointValue');
+ const months={'1R':12,'5L':60,'10L':120};
+ let period='1R',unit='idx',start=0,coords=[];
+ const fmt=(n,digits)=>n.toLocaleString('pl-PL',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+ const label=k=>k.slice(5)+'.'+k.slice(0,4);
+ function svg(tag,attrs,text){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+  if(text!==undefined)node.textContent=text;
+  chart.append(node);
+  return node;
+ }
+ function selectPoint(i){
+  slider.value=i;
+  const [x,y]=coords[i];
+  const marker=chart.querySelector('circle');
+  marker.setAttribute('cx',x);
+  marker.setAttribute('cy',y);
+  const v=val[start+i];
+  point.textContent=label(per[start+i])+' · '+(unit==='PLN'?fmt(v/100,5)+' zł':fmt(v,3)+' pkt');
+  slider.setAttribute('aria-valuetext',point.textContent);
+ }
+ function draw(reset){
+  // Dwanaście zmian miesięcznych wymaga trzynastu obserwacji.
+  start=period==='Max'?0:Math.max(0,per.length-1-months[period]);
+  const pln=unit==='PLN';
+  const values=val.slice(start).map(v=>pln?v/100:v);
+  const last=values.at(-1),delta=(last/values[0]-1)*100;
+  const span=label(per[start])+' – '+label(per.at(-1));
+  document.getElementById('mname').textContent=pln?'1 TLN w złotych':'Indeks TLN';
+  document.getElementById('mvalue').textContent=fmt(last,pln?5:2);
+  document.getElementById('mchange').textContent=(delta>0?'+':'')+fmt(delta,1)+'% · '+span;
+  for(const btn of document.querySelectorAll('[data-series],[data-period]')){
+   const active=btn.dataset.series===unit||btn.dataset.period===period;
+   btn.classList.toggle('active',active);
+   btn.setAttribute('aria-pressed',String(active));
+  }
+  chart.replaceChildren();
+  chart.setAttribute('aria-label',(pln?'Odczyty w złotych':'Indeks TLN')+', '+span);
+  const w=chart.clientWidth,h=chart.clientHeight,left=48,right=w-8,top=14,bottom=h-27;
+  const lo=Math.min(...values),hi=Math.max(...values);
+  const x=i=>left+(right-left)*i/Math.max(1,values.length-1);
+  const y=v=>bottom-(bottom-top)*(v-lo)/(hi-lo||1);
+  coords=values.map((v,i)=>[x(i),y(v)]);
+  for(let i=0;i<=4;i++){
+   const tick=lo+(hi-lo)*i/4;
+   if(i&&lo===hi)break;
+   svg('line',{x1:left,x2:right,y1:y(tick),y2:y(tick),stroke:'var(--border)'});
+   svg('text',{x:left-6,y:y(tick)+4,'text-anchor':'end'},fmt(tick,pln?2:0));
+  }
+  const ticks=Math.min(w<360?2:4,values.length-1);
+  for(let j=0;j<=ticks;j++){
+   const i=Math.round(j*(values.length-1)/(ticks||1));
+   svg('text',{x:x(i),y:h-5,'text-anchor':j===ticks?'end':j===0?'start':'middle'},label(per[start+i]));
+  }
+  svg('polygon',{points:[[left,bottom],...coords,[right,bottom]].join(' '),fill:'var(--tint)'});
+  svg('polyline',{points:coords.join(' '),stroke:'var(--ac)','stroke-width':2,'stroke-linejoin':'round',fill:'none'});
+  svg('circle',{r:5,fill:'var(--ac)',stroke:'var(--card)','stroke-width':2});
+  slider.max=values.length-1;
+  selectPoint(reset?values.length-1:Number(slider.value));
+ }
+ slider.addEventListener('input',()=>selectPoint(Number(slider.value)));
+ function inspect(e){
+  const x=e.clientX-chart.getBoundingClientRect().left;
+  const pct=(x-coords[0][0])/(coords.at(-1)[0]-coords[0][0]||1);
+  selectPoint(Math.round(Math.min(1,Math.max(0,pct))*(coords.length-1)));
+ }
+ chart.addEventListener('pointermove',inspect);
+ chart.addEventListener('pointerdown',inspect);
+ document.querySelectorAll('[data-series]').forEach(btn=>btn.addEventListener('click',()=>{unit=btn.dataset.series;draw(false)}));
+ document.querySelectorAll('[data-period]').forEach(btn=>btn.addEventListener('click',()=>{period=btn.dataset.period;draw(true)}));
+ draw(true);
+ new ResizeObserver(()=>draw(false)).observe(chart);
 }
-const axis=themeAxisColors();
-
-const SERIES={
- idx:{name:'Ostatni odczyt indeksu TLN-PLN',values:val},
- PLN:{name:'Ostatni odczyt · 1 TLN w PLN',values:val.map(anchor=>anchor/100)},
-};
-
-let curSeries='idx', curPeriod='1R';
-
-function sliceWindow(key,period){
- const n=per.length;
- let start=0;
- if(period==='1R') start=Math.max(0,n-12);
- else if(period==='5L') start=Math.max(0,n-60);
- else if(period==='10L') start=Math.max(0,n-120);
- return {labels:per.slice(start),values:SERIES[key].values.slice(start)};
-}
-
-const mChart=per.length&&typeof Chart==='function'?new Chart(document.getElementById('mchart'),{type:'line',
- data:{labels:[],datasets:[{data:[],borderColor:'#d4a017',backgroundColor:'rgba(212,160,23,.12)',fill:true,pointRadius:0,borderWidth:2,tension:.25}]},
- options:{maintainAspectRatio:false,plugins:{legend:{display:false}},interaction:{intersect:false,mode:'index'},
- scales:{x:{...axis,ticks:{...axis.ticks,maxTicksLimit:10}},y:axis}}}):null;
-
-function renderMarket(){
- if(!per.length) return;
- const s=SERIES[curSeries];
- const {labels,values}=sliceWindow(curSeries,curPeriod);
- if(mChart){mChart.data.labels=labels;
- mChart.data.datasets[0].data=values;
- mChart.update();}
-
- const lastV=values[values.length-1], firstV=values[0];
- const chg=(lastV/firstV-1)*100;
- document.getElementById('mname').textContent=s.name;
- document.getElementById('mvalue').textContent=lastV.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
- const chgEl=document.getElementById('mchange');
- chgEl.textContent=(chg>=0?'+':'')+chg.toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+'% w widocznym okresie';
- chgEl.className='chg '+(chg>=0?'pos':'neg');
-
- document.querySelectorAll('.tab[data-series]').forEach(el=>el.classList.toggle('active',el.dataset.series===curSeries));
- document.querySelectorAll('.period').forEach(el=>el.classList.toggle('active',el.dataset.period===curPeriod));
-}
-
-document.querySelectorAll('.tab[data-series]').forEach(el=>{
- el.addEventListener('click',()=>{curSeries=el.dataset.series;renderMarket();});
-});
-document.querySelectorAll('.period').forEach(el=>{
- el.addEventListener('click',()=>{curPeriod=el.dataset.period;renderMarket();});
-});
-renderMarket();
-
-function setTheme(t,persist=true){
- document.documentElement.setAttribute('data-theme',t);
- if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
- document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.themeBtn===t));
- if(!mChart) return;
- const c=themeAxisColors();
- mChart.options.scales.x.ticks.color=c.ticks.color;
- mChart.options.scales.x.grid.color=c.grid.color;
- mChart.options.scales.y.ticks.color=c.ticks.color;
- mChart.options.scales.y.grid.color=c.grid.color;
- mChart.update();
-}
-document.querySelectorAll('.theme-btn').forEach(b=>{
- b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
-});
-setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);
 </script>

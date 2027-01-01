@@ -59,12 +59,12 @@ Z katalogu głównego repozytorium, po zainstalowaniu zależności:
 ```bash
 python prototyp/src/talent_effective.py verify
 python prototyp/src/build_strona.py
-node --test prototyp/tests/test_kalkulator_core.cjs prototyp/tests/test_kalkulator_umowy.cjs
+node --test prototyp/tests/test_kalkulator_core.cjs prototyp/tests/test_kalkulator_umowy.cjs prototyp/tests/test_rodzina.cjs
 python -m unittest discover -s prototyp/tests -p 'test_talent_effective.py'
 python -m unittest discover -s prototyp/tests -p 'test_strona.py'
 ```
 
-Dwa testy przeglądarkowe uruchamiają się przy ustawieniu `TALENT_QA_PLAYWRIGHT_MODULE` na ścieżkę zainstalowanego modułu Playwright dla Node; opcjonalnie `TALENT_QA_CHROME` wskazuje Chrome. Bez tych ustawień testy headless są pomijane. Sprawdzić również lokalny `index.html`, trzy zakładki, dzień graniczny, opóźnienie publikacji, poprawność podpisu i brak zmian historycznych danych.
+Testy przeglądarkowe uruchamiają się przy ustawieniu `TALENT_QA_PLAYWRIGHT_MODULE` na ścieżkę zainstalowanego modułu Playwright dla Node. Opcjonalnie `TALENT_QA_CHROME` wskazuje Chrome. Bez tych ustawień testy headless są pomijane. Sprawdź również lokalny `index.html`, trzy zakładki kalkulatora umowy, kalkulator rodzinny, dzień graniczny, opóźnienie publikacji, poprawność podpisu i brak zmian historycznych danych.
 
 ## Struktura
 

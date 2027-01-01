@@ -14,15 +14,15 @@
  }catch(e){document.documentElement.setAttribute('data-theme','sepia');}
 })();
 </script>
-<title>Talent (TLN) – wspólna miara wartości umów</title>
+<title>Talent (TLN) — Wspólna miara wartości</title>
 <meta name="description" content="Prototyp wspólnego standardu rozliczania umów w PLN oparty na zmianach cen i przeciętnych wynagrodzeń.">
-<meta property="og:title" content="Talent (TLN) – wspólna miara wartości umów">
-<meta property="og:description" content="Indeks Talenta dla Polski, przelicznik oraz metoda waloryzacji opartej na cenach i wynagrodzeniach.">
+<meta property="og:title" content="Talent (TLN) — Wspólna miara wartości">
+<meta property="og:description" content="Indeks Talentu dla Polski, przelicznik oraz metoda waloryzacji opartej na cenach i wynagrodzeniach.">
 <meta property="og:type" content="website">
 <style>
-:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--pos:#4c9f70;--neg:#c0504d;--grid:#232b34;--border:#2a323c;--border-hover:#3a4550;--tint:rgba(212,160,23,.08);--tint-border:rgba(212,160,23,.35)}
-:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--pos:#3f7d4f;--neg:#a1503d;--grid:#e9dfc4;--border:#ded0b0;--border-hover:#c9b98e;--tint:rgba(156,107,31,.10);--tint-border:rgba(156,107,31,.4)}
-:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#a8720b;--pos:#2e7d4f;--neg:#a83d3d;--grid:#eae7e0;--border:#e2ded4;--border-hover:#c9c2b2;--tint:rgba(168,114,11,.08);--tint-border:rgba(168,114,11,.4)}
+:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#aab4be;--ac:#d4a017;--pos:#4c9f70;--neg:#c0504d;--grid:#232b34;--border:#2a323c;--border-hover:#3a4550;--tint:rgba(212,160,23,.08);--tint-border:rgba(212,160,23,.35)}
+:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#695a44;--ac:#855311;--pos:#3f7d4f;--neg:#a1503d;--grid:#e9dfc4;--border:#ded0b0;--border-hover:#c9b98e;--tint:rgba(156,107,31,.10);--tint-border:rgba(156,107,31,.4)}
+:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#885709;--pos:#2e7d4f;--neg:#a83d3d;--grid:#eae7e0;--border:#e2ded4;--border-hover:#c9c2b2;--tint:rgba(168,114,11,.08);--tint-border:rgba(168,114,11,.4)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--tx);font:16px/1.6 Georgia,serif;padding:24px 32px 48px;max-width:1120px;margin:0 auto;transition:background-color .2s,color .2s}
 .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
@@ -44,8 +44,6 @@ a{color:var(--ac)}
 .panel-head .mname{font-size:1.05em;color:var(--tx)}
 .panel-head .mvalue{font-size:1.4em;color:var(--ac);font-variant-numeric:tabular-nums}
 .chg{font-size:.9em;font-variant-numeric:tabular-nums}
-.chg.pos{color:var(--pos)}
-.chg.neg{color:var(--neg)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .tab{background:var(--grid);color:var(--mut);border:none;border-radius:6px;padding:5px 10px;font:.8em/1.2 Georgia,serif;cursor:pointer}
 .tab:hover:not(.disabled){color:var(--tx)}
@@ -62,7 +60,6 @@ a{color:var(--ac)}
 .calc input{background:var(--bg);color:var(--tx);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font:1.05em/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
 .calc-in select{background:var(--bg);color:var(--tx);border:1px solid var(--border);border-radius:8px;padding:0 8px;font:.95em/1.2 Georgia,serif;cursor:pointer}
 .calc input:focus,.calc-in select:focus{outline:none;border-color:var(--ac)}
-.calc-date{display:grid;gap:4px;max-width:220px;margin:0 0 12px;font:bold .875rem/1.4 Arial,sans-serif}
 .calc-out{font-size:1.7em;color:var(--ac);font-variant-numeric:tabular-nums;line-height:1.1}
 .calc-out .calc-unit{font-size:.5em;color:var(--mut);letter-spacing:.06em;margin-left:2px}
 .calc-note{color:var(--mut);font-size:.72em;margin-top:10px}
@@ -70,67 +67,28 @@ a{color:var(--ac)}
 .topbar{align-items:center;border-bottom:1px solid var(--border);padding-bottom:16px}
 .brand{font-size:1.25rem;font-weight:bold;text-decoration:none;color:var(--tx)}
 .brand span{color:var(--ac)}
-.topbar nav,.actions{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.topbar nav,.actions,.calc,.tab,.period,.cap,.foot,.status{font-family:Arial,sans-serif}
+.topbar nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.topbar nav,.calc,.tab,.period,.cap,.foot,.status{font-family:Arial,sans-serif}
 .topbar nav a{color:var(--tx);font-size:.875rem;text-decoration:none}
 .topbar nav a:hover{text-decoration:underline}
-.hero{padding:50px 0 34px;max-width:770px}
-.hero h1{font-size:clamp(2rem,5vw,3.75rem);letter-spacing:-.04em;line-height:1.07;margin-bottom:16px;text-wrap:balance}
-.hero p{font-size:1.19rem;line-height:1.55;max-width:63ch}
-.status{color:var(--mut);font-size:.84rem;margin:0 0 12px}
-.actions{margin-top:22px}
-.actions a{font-size:.92rem;font-weight:600;padding:9px 14px;border-radius:6px;text-decoration:none;border:1px solid var(--border)}
-.actions .primary{background:var(--ac);color:var(--bg)}
-:root[data-theme="light"] .actions .primary,:root[data-theme="sepia"] .actions .primary{color:#fff}
 .section{border-top:1px solid var(--border);padding:20px 0 24px;scroll-margin-top:12px}
 .section h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin:0 0 12px}
 .section p{max-width:72ch;margin-bottom:12px}
-.panel,.read-card,.example{border:1px solid var(--border);background:var(--card)}
+.panel,.read-card{border:1px solid var(--border);background:var(--card)}
 .panel,.read-card{border-radius:10px}
 .panel h3,.read-card h3{font-size:1.16rem;line-height:1.25;margin:0 0 8px}
 .panel .cap{margin:12px 0 0}
-.read-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .read-card{padding:18px}
 .read-card p{font-size:.95rem}
 .read-card ul{padding-left:18px}
 .read-card li{margin:7px 0;font-size:.92rem}
-.example{border-radius:8px;overflow:hidden;margin:16px 0;width:min(100%,620px);border-spacing:0;font-variant-numeric:tabular-nums}
-.example th,.example td{padding:8px 14px;text-align:left;border-bottom:1px solid var(--border)}
-.example th:last-child,.example td:last-child{text-align:right;white-space:nowrap}
-.example tbody tr:last-child td{border-bottom:0;background:var(--tint)}
-.example caption{font-size:.85rem;text-align:left;padding:0 0 8px;color:var(--mut)}
-@media(max-width:820px){.read-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){body{padding:16px}.hero{padding:34px 0 24px}.read-grid{grid-template-columns:1fr}.topbar nav{order:3;width:100%;row-gap:5px}}
+@media(max-width:580px){body{padding:16px}}
 
 .chart-frame{position:relative;height:clamp(215px,29vw,305px)}
 .panel-head .mvalue{font-size:1.8rem;line-height:1.15}
 .panel .cap{line-height:1.5}
 @media(max-width:450px){.periods{gap:5px}.period{padding:5px 8px}.panel{padding:13px}.chart-frame{height:215px}}
 
-.split-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding:28px 0}
-.split-hero .hero{padding:0}
-.split-hero .hero h1{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15;text-wrap:balance}
-.split-hero .hero p:not(.status){font-size:1.04rem;line-height:1.6;margin-bottom:12px}
-#jak-dziala p{max-width:none}
-.split-hero .chart-frame{height:clamp(165px,17vw,190px)}
-.scenarios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.scenario{display:flex;flex-direction:column;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--card)}
-.scenario-note{margin-top:12px}
-.loan-example{margin-top:24px}
-.loan-example h3{margin:0 0 12px}
-.loan-example h4{margin:20px 0 10px}
-.loan-comparison{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px 20px;align-items:start}
-.loan-variant{min-width:0;overflow-x:auto}
-.loan-variant h5{font-size:1.04rem;margin:0 0 8px}
-.loan-example table{width:100%;margin:0 0 12px;border-spacing:0;border:1px solid var(--border);border-radius:8px;background:var(--card);font-size:.9rem;font-variant-numeric:tabular-nums}
-.loan-example th,.loan-example td{padding:7px 8px;border-bottom:1px solid var(--border)}
-.loan-example th:first-child,.loan-example td:first-child{text-align:left}
-.loan-example td{white-space:nowrap}
-.loan-example tbody tr:last-child td{border-bottom:0;background:var(--tint)}
-@media(max-width:960px){.loan-comparison{grid-template-columns:minmax(0,1fr)}}
-.scenario h3{font-size:1.13rem;margin-bottom:4px}
-.scenario .example{width:100%;margin:auto 0 0}
-.scenario .example th,.scenario .example td{padding:8px 10px}
 .contract-form{margin:16px 0}
 .contract-amount,.contract-loan-terms label{display:grid;max-width:16rem;gap:4px;font:bold .875rem/1.4 Arial,sans-serif}
 .contract-form input,.contract-form select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--tx);font:1rem Arial,sans-serif}
@@ -165,8 +123,7 @@ a{color:var(--ac)}
 #template-notice{margin:12px 0;padding:10px 12px;border:1px solid var(--tint-border);background:var(--tint)}
 @media(max-width:740px){.contract-date-fields:not([hidden]),.contract-comparison{grid-template-columns:1fr}}
 @media(max-width:450px){.contract-result{font-size:.875rem}.contract-result th,.contract-result td{padding:6px 4px}}
-@media(max-width:760px){.scenarios{grid-template-columns:1fr}}
-@media(max-width:780px){.split-hero{grid-template-columns:1fr;gap:16px}.split-hero .hero h1{margin-bottom:9px}.split-hero .hero p{font-size:1.05rem}.split-hero .actions{margin-top:12px}}
+
 
 /* Miesięczne formularze i czytelne statusy rozliczeń */
 [hidden]{display:none!important}
@@ -195,6 +152,7 @@ a{color:var(--ac)}
 .result-callout dd{margin:0;font-variant-numeric:tabular-nums;font-weight:bold;text-align:right}
 .result-warning{border-color:var(--ac);font-weight:bold}
 .payment-entry{padding:12px;background:var(--bg);border-radius:8px}
+.loan-variant{min-width:0;max-width:100%;overflow-x:auto}
 .ledger-table{max-width:none;min-width:620px}
 .ledger-table td,.ledger-table th{vertical-align:middle}
 .ledger-table td:first-child{text-align:left}
@@ -205,18 +163,181 @@ a{color:var(--ac)}
 .calc-note{font-size:.84rem;line-height:1.55}
 @media(max-width:740px){.contract-comparison,.invoice-comparison{grid-template-columns:1fr}.contract-modes button{flex:1 1 36%}}
 @media(max-width:440px){.contract-form{padding:12px}.contract-modes button{flex:1 1 100%;text-align:left}.contract-date-parts{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:4px}.month-picker select,.month-picker button{padding:7px 5px}.contract-loan-terms{grid-template-columns:1fr}.result-callout dl{grid-template-columns:1fr}.result-callout dd{text-align:left;margin-bottom:6px}.contract-form .contract-secondary{width:100%;margin-right:0}}
+/* Strona główna i wspólna nawigacja */
+a{text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.topbar{padding:0 0 16px}
+.brand{font-size:1.55rem;letter-spacing:-.04em}
+.topbar nav{gap:10px 15px}
+.topbar nav a{font:500 .88rem/1.4 Arial,sans-serif}
+.menu-button{display:none;min-height:44px;padding:0 12px;color:var(--tx);background:transparent;border:1px solid var(--border-hover);border-radius:8px;font:1rem Arial,sans-serif;cursor:pointer}
+.foot,.rate-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+.foot{margin:0}
+.theme-switch{align-items:center;gap:3px}
+.theme-btn{font:.82rem Arial,sans-serif;min-height:38px;padding:5px 9px;border-radius:20px;background:transparent;color:var(--tx)}
+.theme-btn.active{background:var(--card);border-color:var(--tint-border);font-weight:600}
+.theme-btn:hover{background:var(--tint)}
+.split-hero,.pair,.rate-proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,68px)}
+.split-hero{align-items:center;padding:clamp(26px,3vw,42px) 0}
+.hero{padding:0}
+.split-hero .hero .status,.illustration>p:first-child{font:600 .79rem/1.5 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.hero h1{font-size:clamp(1.95rem,3.45vw,2.68rem);line-height:1.08;letter-spacing:-.045em;text-wrap:balance;margin-bottom:18px}
+.hero p{font-size:1.08rem;line-height:1.54;margin:0 0 12px}
+.hero p:last-child{margin-bottom:0;color:var(--ac);font-weight:600}
+.illustration>p:last-child{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin:22px 0 0}
+.illustration>p:last-child a{display:inline-flex;align-items:center;min-height:46px;font:600 .96rem Arial,sans-serif}
+.illustration>p:last-child a:first-child{background:var(--ac);border-radius:7px;color:var(--bg);text-decoration:none;padding:10px 18px}
+:root:not([data-theme=dark]) .illustration>p:last-child a:first-child,:root:not([data-theme=dark]) .tab.active{color:#fff}
+.illustration>p:last-child a:first-child:hover{box-shadow:0 2px 6px var(--tint-border)}
+.illustration{padding:clamp(18px,2.4vw,32px);border-radius:14px}
+.illustration h2{font-size:clamp(1.55rem,2.55vw,2.05rem);letter-spacing:-.035em;line-height:1.12;text-wrap:balance;margin:0 0 12px}
+.illustration h2+p{font:1rem/1.4 Arial,sans-serif;margin:0 0 8px;color:var(--mut)}
+.illustration table{width:100%;border-spacing:0;font:1rem Arial,sans-serif}
+.illustration thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.illustration td{padding:15px 10px}
+.illustration td:last-child{font:1.28rem Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.illustration tr:nth-child(2) td{background:var(--tint);color:var(--ac);font-size:1.15rem;border-radius:6px 0 0 6px}
+.illustration tr:nth-child(2) td:last-child{font-size:clamp(1.45rem,2.5vw,2rem);border-radius:0 6px 6px 0;letter-spacing:-.03em}
+.illustration details{border-top:1px solid var(--border);padding-top:6px}
+details p{margin:4px 0 12px}
+summary{font:600 .94rem/1.45 Arial,sans-serif;color:var(--ac);padding:11px 0;cursor:pointer}
+summary:hover{text-decoration:underline;text-underline-offset:3px}
+.quotation{padding:16px 0 8px;border-top:1px solid var(--border)}
+.rate-bar{font:1rem Arial,sans-serif}
+.rate-bar p{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:baseline}
+.rate-bar strong{font:bold 1.4rem Georgia,serif;font-variant-numeric:tabular-nums}
+.rate-proof{font-size:.98rem}
+#rateInputs{font-variant-numeric:tabular-nums}
+#invoice-proof{margin-top:12px}
+#invoice-proof p,.contract-comparison strong{overflow-wrap:anywhere}
+#rateEquation{font-weight:bold}
+.section{padding:32px 0}
+.section h2{letter-spacing:-.03em;font-size:clamp(1.5rem,2.5vw,1.9rem)}
+.pair>article,.pair>section{min-width:0;scroll-margin-top:16px}
+.pair h3{line-height:1.3;margin-bottom:10px;font-size:1.35rem}
+.pair ul{padding-left:20px}
+.pair li{margin:8px 0}
+#waloryzacja li::marker,#metoda li::marker{color:var(--ac)}
+#waloryzacja a{font-weight:bold}
+#dane{gap:24px}
+#dane .panel h2{font-size:1.4rem}
+.calc{background:var(--card);border-color:var(--border);padding:20px}
+.calc-out{margin:18px 0 8px}
+.calc .calc-unit{margin-left:6px}
+.calc input,.calc-in select,.month-picker select{font-size:1rem;min-height:44px}
+.panel-head{gap:4px 10px}
+.panel-head .mname{font:1rem Arial,sans-serif}
+.chg{font:.85rem Arial,sans-serif;color:var(--mut)}
+.tab,.period{min-height:36px;font-size:.88rem}
+.periods{flex-wrap:wrap}
+.chart-frame{height:170px}
+#mchart{width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
+#mchart text{fill:var(--mut);font:11px Arial,sans-serif}
+.chart-reader{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;font:.88rem Arial,sans-serif;margin:8px 0}
+#pointMonth{flex:1;min-width:100px;height:30px;accent-color:var(--ac)}
+.findings details{border-top:1px solid var(--border)}
+.findings article>p:first-of-type{font-style:italic}
+#rodzina{align-items:center}
+#rodzina a[href="kalkulator-rodzinny.html"]{display:inline-flex;align-items:center;min-height:46px;font:600 .96rem Arial,sans-serif;text-decoration:none;background:var(--ac);color:var(--bg);border-radius:7px;padding:10px 16px}
+:root:not([data-theme=dark]) #rodzina a[href="kalkulator-rodzinny.html"]{color:white}
+#split-example{display:block;font:600 .88rem/1.4 Arial,sans-serif;text-align:center;margin-top:12px;padding:5px 0}
+#rodzina>div>p:last-child{margin-bottom:0}
+.family-tool{padding:21px 24px}
+.family-note,.family-ledger{font:.9rem/1.45 Arial,sans-serif;color:var(--mut)}
+.family-options,.family-ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.family-options button{background:transparent;color:var(--ac);border-radius:7px;min-height:44px;font:600 .85rem/1.25 Arial,sans-serif;border:1px solid var(--tint-border);cursor:pointer;padding:5px}
+.family-options button:hover{border-color:var(--ac)}
+.family-options button[aria-pressed=true]{background:var(--ac);color:var(--bg)}
+:root:not([data-theme=dark]) .family-options button[aria-pressed=true]{color:white}
+#family-split{display:block;width:100%;height:44px;cursor:pointer;accent-color:var(--ac)}
+.family-ledger{grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;gap:0;font-variant-numeric:tabular-nums}
+.family-ledger>div+div{border-left:1px solid var(--border)}
+.family-ledger h4{font-size:.95rem;color:var(--tx)}
+.family-ledger strong{font:bold clamp(1.16rem,2.1vw,1.55rem)/1.4 Georgia,serif;color:var(--ac)}
+.family-ledger span,.family-ledger b{display:block}
+.family-ledger span+span{font-size:.8rem;margin-top:8px}
+.family-ledger b{color:var(--tx);font-size:1rem}
+.family-value-note{color:var(--mut);font:.8rem/1.45 Arial,sans-serif;margin:12px 0 0;text-align:center}
+@media(max-width:370px){.family-ledger strong{font-size:1.04rem}.family-options button{font-size:.8rem}}
+#metoda ul{columns:2;column-gap:32px}
+#metoda li{margin:0 0 6px;break-inside:avoid}
+main>#waloryzacja{border-top:none;padding-top:16px}
+#contract-heading{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.25;letter-spacing:-.03em;margin-bottom:10px}
+#contract-help p{max-width:85ch;font-size:.96rem}
+.instructions summary{font-weight:500}
+.contract-form .contract-modes button{font-weight:600;line-height:1.3}
+#contract-loan-rows td:nth-child(3){white-space:normal;min-width:7rem}
+.ledger-table td:nth-child(3){min-width:10rem;white-space:normal}
+.contract-modes button[aria-selected=true]{background:var(--ac);color:var(--bg)}
+:root:not([data-theme=dark]) .contract-modes button[aria-selected=true]{color:white}
+.contract-fields{padding-top:6px}
+@media(max-width:900px){
+ .topbar nav{gap:12px 16px}
+ .split-hero,.pair,.rate-proof{gap:22px}
+ #metoda ul{columns:1}
+}
+@media(max-width:780px){
+ .split-hero,.pair,.rate-proof{grid-template-columns:1fr}
+}
+@media(max-width:1080px){
+ .topbar{padding-bottom:10px;gap:6px}
+ .menu-button{order:3}
+ .theme-switch{margin-left:auto;margin-right:8px}
+ .topbar nav{order:4}
+ .menu-button{display:block}
+ .menu-button[aria-expanded=false]+nav{display:none}
+ .topbar nav{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+ .topbar nav a{padding:12px 0}
+}
+@media(max-width:780px){
+ .split-hero{padding:22px 0;gap:16px}
+ .hero p{font-size:1.02rem;line-height:1.48;margin-bottom:8px}
+ .hero h1{margin-bottom:12px}
+ .split-hero .hero .status,.illustration>p:first-child{font-size:.71rem;margin-bottom:8px}
+ .illustration>p:last-child{margin-top:8px;gap:4px 14px}
+ .illustration>p:last-child a{font-size:.9rem}
+ .illustration>p:last-child a:first-child{padding:10px 12px}
+ .illustration{padding:15px 16px}
+ .illustration td{padding:10px 6px}
+ .illustration td:last-child{font-size:1.1rem}
+ .section{padding:22px 0}
+ .rate-bar a{padding:6px 0}
+ .rate-proof{gap:8px}
+ .calc,.panel:not(.illustration){padding:14px}
+ .tab,.period,.theme-btn{min-height:44px}
+ .contract-form .contract-modes{flex-wrap:nowrap;gap:4px}
+ .contract-form .contract-modes button{flex:1;min-width:0;text-align:center;font-size:.85rem;padding:6px 4px;overflow-wrap:anywhere}
+}
+@media(max-width:460px){
+ .brand{font-size:1.23rem}
+ .theme-btn{font-size:.77rem;padding:5px 6px}
+ .theme-switch{margin-right:0;gap:0}
+ .menu-button{padding:0 9px;font-size:.88rem}
+}
+@media(max-width:370px){
+ .brand span{display:none}
+ .illustration>p:last-child a{font-size:.83rem}
+ .illustration>p:last-child{gap:4px 10px}
+ .illustration tr:nth-child(2) td:last-child{font-size:1.27rem}
+ .illustration td{font-size:.9rem}
+ .contract-form .contract-modes button{font-size:.78rem}
+ .month-picker select{font-size:.93rem}
+}
 </style>
 </head>
 <body>
 <header class="topbar">
 <a class="brand" href="index.html#poczatek">Talent <span>TLN</span></a>
-<nav aria-label="Nawigacja główna">
-<a href="index.html#jak-dziala">Jak działa Talent</a>
+<button class="menu-button" aria-expanded="true" aria-controls="navigation">Menu</button>
+<nav id="navigation" aria-label="Nawigacja główna">
+<a href="index.html#rodzina">W rodzinie</a>
+<a href="index.html#jak-dziala">Jak to działa</a>
+<a href="kalkulator.html">Kalkulator</a>
 <a href="index.html#dane">Przelicznik</a>
-<a href="kalkulator.html">Kalkulator waloryzacji umowy</a>
-<a href="index.html#zastosowania">Zastosowania</a>
-<a href="index.html#badania">Badania</a>
-<a href="index.html#metoda">Metodologia</a>
+<a href="index.html#badania">Pożyczki</a>
+<a href="index.html#oszczednosci">Oszczędności</a>
+<a href="index.html#metoda">Metoda i źródła</a>
 <a href="faq.html">FAQ</a>
 </nav>
 <div class="theme-switch" role="group" aria-label="Motyw strony">
@@ -229,40 +350,125 @@ a{color:var(--ac)}
 <section class="split-hero" aria-label="Talent i jego wartość">
 <div class="hero" aria-labelledby="tytul">
 <p class="status">Projekt badawczy · Polska</p>
-<h1 id="tytul">Talent (TLN) – wspólna miara wartości umów</h1>
-<p>Talent to jednostka rozliczeniowa, która pozwala przeliczać kwotę zobowiązania wraz ze zmianami cen i przeciętnych wynagrodzeń. Strony dobrowolnie uzgadniają tę regułę, a płatność nadal odbywa się w złotych.</p>
-<p>Reguła, dane i obliczenia są publiczne.</p>
+<h1 id="tytul">Wspólna miara wartości</h1>
+<p>Kiedy ceny rosną szybciej niż wynagrodzenia, pożyczkodawca przyjmuje na siebie część skutków spadku płac realnych. Kiedy wynagrodzenia rosną szybciej niż ceny, uczestniczy we wzroście płac realnych.</p>
+<p>Pożyczkodawca i pożyczkobiorca korzystają z jednej, publicznie dostępnej miary wartości, która uwzględnia interesy obu stron w zmieniających się warunkach gospodarczych.</p>
+<p>Wartość Talentu wynika ze zmian cen i przeciętnych wynagrodzeń, obliczanych według jawnej reguły.</p>
 </div>
-<div class="panel">
-<h3>Wykres odczytów Talenta</h3>
-<div class="panel-head">
-<span class="mname" id="mname">—</span>
-<span class="mvalue" id="mvalue">—</span>
-<span class="chg" id="mchange">—</span>
+<article class="panel illustration">
+<p>Przykład · jedna spłata bez odsetek</p>
+<h2>Pożyczasz 10 000 zł. Ile oddasz za rok?</h2>
+<p>Ceny rosną o 4%, płace o 5%</p>
+<table>
+<thead>
+<tr>
+<th>Zasada</th>
+<th style="text-align: right;">Kwota spłaty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Według cen</td>
+<td style="text-align: right;">10 400 zł</td>
+</tr>
+<tr>
+<td><strong>Talent</strong></td>
+<td style="text-align: right;"><strong>10 449,88 zł</strong></td>
+</tr>
+<tr>
+<td>Według płac</td>
+<td style="text-align: right;">10 500 zł</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Skąd ta kwota?</summary>
+<p>W tym przykładzie po roku za koszyk zakupów wart 10 000 zł trzeba zapłacić 10 400 zł. Gdyby kwota spłaty rosła tak jak przeciętne wynagrodzenie, wyniosłaby 10 500 zł. Talent łączy obie zmiany za pomocą średniej geometrycznej.</p>
+<p><strong>10 000 zł × √(1,04 × 1,05) ≈ 10 449,88 zł</strong></p>
+<p>Pożyczkodawca odzyska <strong>o 49,88 zł więcej</strong>, niż potrzeba na ten sam koszyk. Pożyczkobiorca odda <strong>o 50,12 zł mniej</strong>, niż gdyby spłata rosła wraz z przeciętną płacą.</p>
+<p>To przykładowe zmiany cen i płac. Przy rozliczeniu w TLN kwotę pożyczki mnożymy przez <a href="regula_publikacyjna.html#kurs">stosunek kursu z miesiąca spłaty do kursu z miesiąca wypłaty</a>.</p>
+<p><a href="przyklady_waloryzacji.html#spadek-plac">Co się stanie, gdy płace spadną?</a> · <a href="whitepaper.html#srednia">Dlaczego średnia geometryczna?</a></p>
+</details>
+<p><a href="kalkulator.html#pozyczki-archiwalne">Porównaj pożyczki</a> <a href="kalkulator.html#faktura">Przelicz fakturę</a></p>
+</article>
+</section>
+<section class="section pair" id="rodzina" aria-label="Mieszkanie z pomocą rodziny">
+<div>
+<h2>Mieszkanie z pomocą rodziny</h2>
+<p>Oli brakuje 100 000 zł do zakupu mieszkania bez kredytu. Mama pożycza jej 60 000 zł, a brat 40 000 zł. Oboje korzystają z własnych oszczędności. Za kilka lat to Ola może pomóc im.</p>
+<p>Po roku brat potrzebuje pieniędzy na remont. Ola może oddać 10 400 zł. Obie pożyczki pozwalają na częściowe spłaty, więc cała kwota może trafić do brata.</p>
+<p>Przesuń suwak i sprawdź, ile zostanie do oddania.</p>
+<p><strong>Wdzięczność może zostać na całe życie. Dług ma konkretny koniec.</strong></p>
+<p><a href="kalkulator-rodzinny.html">Otwórz kalkulator rodzinny</a></p>
+<p><a href="mieszkanie-z-pomoca-rodziny.html">Jak rodzina rozliczyła się do ostatniej wpłaty?</a></p>
 </div>
-<div class="tabs">
-<button class="tab" data-series="idx">Indeks TLN-PLN</button>
-<button class="tab" data-series="PLN">w PLN</button>
+<div class="panel family-tool">
+<h3><label for="family-split">Jak podzielić 10 400 zł?</label></h3>
+<div class="family-note" id="family-note"><p>Początkowy dług to 12 000 TLN wobec mamy i 8 000 TLN wobec brata. W przykładzie kurs wzrósł z 5,00 do 5,20 zł za TLN. Ola spłaca 2 000 TLN bez odsetek.</p></div>
+<div class="family-options">
+<button type="button" data-share="0">Całość mamie</button>
+<button type="button" data-share="1000">Po połowie</button>
+<button type="button" data-share="2000">Całość bratu</button>
 </div>
-<div class="periods">
-<button class="period active" data-period="1R">1 rok</button>
-<button class="period" data-period="5L">5 lat</button>
-<button class="period" data-period="10L">10 lat</button>
-<button class="period" data-period="Max">Całość</button>
+<input id="family-split" type="range" min="0" max="2000" step="1" value="2000" aria-describedby="family-note">
+<div class="family-ledger" aria-live="polite" aria-atomic="true">
+<div><h4>Mama</h4>
+<strong id="mother-pln">0 zł</strong>
+<span id="mother-paid">0 TLN</span>
+<span>Pozostaje do spłaty</span><b id="mother-left">12 000 TLN</b>
+<span id="mother-value">62 400 zł</span></div>
+<div><h4>Brat</h4>
+<strong id="brother-pln">10 400 zł</strong>
+<span id="brother-paid">2 000 TLN</span>
+<span>Pozostaje do spłaty</span><b id="brother-left">6 000 TLN</b>
+<span id="brother-value">31 200 zł</span></div>
 </div>
-<div class="chart-frame"><canvas id="mchart" role="img" aria-label="Historia wartości Talenta"></canvas></div>
-<div class="cap"><p>Najnowszy odczyt: za 2026-11, ogłoszony 2026-12-25. Indeks przyjmuje wartość 100 w styczniu 1996 r. <a href="regula_publikacyjna.html">Zasady publikacji</a>.</p></div>
+<p class="family-value-note">Pozostały dług w złotych według kursu z miesiąca wpłaty.</p>
+<a id="split-example" href="kalkulator-rodzinny.html#przyklad">Sprawdź ten podział w kalkulatorze →</a>
 </div>
 </section>
-<section class="section" id="jak-dziala">
-<h2>Jak działa Talent</h2>
-<p>Gospodarkę można próbować zmieniać, można też mierzyć skutki tych zmian. Bank centralny podnosi lub obniża stopy procentowe, by wpływać na gospodarkę. Talent wychodzi z innego założenia: wykorzystuje informacje o tym, co się w niej już wydarzyło, aby stworzyć wspólną miarę rozliczeń. Jego wartość wynika ze zmian cen i wynagrodzeń, obliczanych według jawnej reguły na podstawie danych statystycznych zbieranych niezależnie od projektu.</p>
-<p>Kiedy zawieramy umowę, której skutki odczujemy dopiero za kilka lat, nie wiemy, czy gospodarka będzie się rozwijać, czy przejdzie przez kryzys. Talent pozwala obu stronom wcześniej uzgodnić, jak podzielą między siebie skutki tych zmian.</p>
+<section class="quotation" aria-label="Wartość Talentu">
+<div class="rate-bar">
+<p><span id="rateMonth">Kurs miesięczny</span> <strong id="rateToday">—</strong></p>
+<a href="#dane">Przelicz PLN i TLN ↓</a>
+</div>
+<details id="rateDetails">
+<summary>Sprawdź kurs i źródła</summary>
+<div class="rate-proof">
+<div>
+<p id="rateDate"></p>
+<p>Indeks TLN z cen i płac</p>
+<p id="rateInputs"></p>
+<p id="rateEquation"></p>
+<a id="rateSource" hidden>Potwierdzenie publikacji</a>
+</div>
+<div><p>Oba indeksy mają wspólną bazę (styczeń 1996 = 100). Z ich iloczynu wyciągamy pierwiastek, a opublikowany indeks TLN dzielimy przez 100. Wartości w tabeli źródłowej są zaokrąglone.</p>
+<p>Ceny opierają się na miesięcznym CPI GUS. Płace wyznaczamy z danych rocznych. Po ostatnim dostępnym punkcie płacowym przenosimy jego wartość do kolejnych miesięcy. <strong>W odczycie za listopad 2026 r. użyto szacunku płac.</strong></p>
+<p><a href="regula_publikacyjna.html#styczen-2027">Rachunek za styczeń 2027 krok po kroku</a> · <a href="regula_publikacyjna.html#dane">Źródła i ograniczenia danych</a> · <a href="prototyp/data/processed/talent_anchors.csv">Indeksy miesięczne (CSV)</a> · <a href="prototyp/data/processed/talent_effective.json">Rejestr publikacji (JSON)</a></p></div>
+</div>
+</details>
+</section>
+<div class="section pair">
+<section id="jak-dziala">
+<h2>Jak działa Talent?</h2>
+<p>Kwoty zapisujecie w Talentach (TLN), a pieniądze przekazujecie w złotych. Przy wypłacie pożyczki dzielicie jej kwotę przez kurs z miesiąca wypłaty. Tak powstaje saldo w TLN.</p>
+<p>Każdą spłatę przeliczacie po kursie z miesiąca wpłaty. Otrzymaną liczbę TLN odejmujecie od salda. <strong>Każde z Was może samodzielnie sprawdzić wynik.</strong></p>
 <p><a href="jak-dziala.html">Czytaj dalej</a></p>
 </section>
-
-<section class="section" id="dane">
-<h2>Przelicznik Talentu (TLN/PLN)</h2>
+<section id="waloryzacja">
+<h2>Sprawdź własne liczby</h2>
+<ul>
+<li><a href="kalkulator.html#pozyczki-archiwalne">Porównaj raty pożyczki</a> z ratami przy stałym oprocentowaniu.</li>
+<li><a href="kalkulator.html#rozliczenie-pozyczki">Oblicz saldo pożyczki</a> po swoich wpłatach.</li>
+<li><a href="kalkulator-rodzinny.html">Rozlicz pożyczki w rodzinie</a> dla kilku osób.</li>
+<li><a href="pozyczanie-i-oszczedzanie.html#porownanie">Porównaj oszczędności</a> z obligacjami i zmianą cen.</li>
+<li><a href="kalkulator.html#faktura">Przelicz fakturę</a> według cen i TLN.</li>
+</ul>
+</section>
+</div>
+<section class="section pair" id="dane" aria-label="Przelicznik i wykres">
+<div>
+<h2>Przelicznik PLN i TLN</h2>
 <div class="card calc">
 <div class="calc-in">
 <input id="calcAmt" type="number" min="0" step="any" value="1000" inputmode="decimal" aria-label="Kwota">
@@ -277,18 +483,64 @@ a{color:var(--ac)}
 <select aria-label="Miesiąc przeliczenia"><option value="">Miesiąc</option></select>
 <button type="button" class="month-today" data-today>Dziś</button></div>
 </fieldset>
-<div class="contract-meta" id="calcHelp"><p>Wybierz rok i miesiąc przeliczenia lub użyj przycisku „Dziś”. Od stycznia 2027 r. wartość Talentu ogłoszona w danym miesiącu obowiązuje przez cały następny miesiąc. Bez nowego ogłoszenia dotychczasowa wartość obowiązuje nadal. Wcześniejsze miesiące pokazują historyczne odczyty.</p></div>
+<div class="contract-meta" id="calcHelp"><p>Od stycznia 2027 r. przez cały miesiąc obowiązuje ostatni kurs ogłoszony przed jego rozpoczęciem. Wcześniejsze wartości to rekonstrukcja historyczna.</p></div>
 <div class="calc-out" aria-live="polite"><b id="calcOut">—</b><span class="calc-unit" id="calcUnit"></span></div>
 <div class="calc-note" id="calcNote" role="status"></div>
 </div>
+</div>
+<div class="panel">
+<h2>Historia odczytów</h2>
+<div class="panel-head" aria-live="polite">
+<span class="mname" id="mname">—</span>
+<span class="mvalue" id="mvalue">—</span>
+<span class="chg" id="mchange">—</span>
+</div>
+<div class="tabs">
+<button class="tab" data-series="idx">Indeks TLN-PLN</button>
+<button class="tab" data-series="PLN">w PLN</button>
+</div>
+<div class="periods">
+<button class="period active" data-period="1R">1 rok</button>
+<button class="period" data-period="5L">5 lat</button>
+<button class="period" data-period="10L">10 lat</button>
+<button class="period" data-period="Max">Całość</button>
+</div>
+<div class="chart-frame"><svg id="mchart" role="img" aria-label="Historia odczytów TLN"></svg></div>
+<label class="chart-reader"><output id="pointValue" for="pointMonth"></output>
+<input id="pointMonth" type="range" min="0" aria-label="Odczyt na wykresie"></label>
+<div class="cap"><p>Ostatnia obserwacja za 2026-11, ogłoszona 2026-12-25. Wykres pokazuje odczyty według miesięcy obserwacji. <a href="regula_publikacyjna.html#kurs">Jak ustalamy kurs na dany miesiąc?</a></p></div>
+</div>
 </section>
-<section class="section" id="waloryzacja">
-<h2>Kalkulator waloryzacji umowy</h2>
-<p>Porównaj rozliczenie faktury, sprawdź historyczną spłatę pożyczki przy różnych zasadach waloryzacji albo oblicz pozostałe saldo własnej pożyczki na podstawie dokonanych wpłat. Terminy rozliczeń wybierasz w skali miesięcy.</p>
-<p><a href="kalkulator.html#faktura"><strong>Faktura</strong></a> · <a href="kalkulator.html#pozyczki-archiwalne"><strong>Pożyczki archiwalne</strong></a> · <a href="kalkulator.html#rozliczenie-pozyczki"><strong>Pożyczka – rozliczenie spłat</strong></a></p>
+<section class="section pair findings" aria-label="Pożyczanie i oszczędzanie">
+<article id="badania">
+<h2>Biorę pożyczkę</h2>
+<p>Ile oddam w porównaniu z kredytem bankowym?</p>
+<p>W <strong>14 z 15</strong> symulacji siedmioletniej pożyczki na 50 000 zł suma spłat w TLN była niższa niż w modelu bankowym. Dla pożyczki ze stycznia 2019 r. była <strong>o 457 zł wyższa</strong>.</p>
+<p>Model bankowy uwzględnia odsetki, a podstawowy wariant TLN ich nie nalicza. Same sumy spłat nie wystarczą do porównania ofert.</p>
+<p><a href="kalkulator.html#pozyczki-archiwalne">Porównaj raty</a> · <a href="wyniki_finansowania.html#siedem-lat">Założenia badania</a></p>
+<details>
+<summary>Jak sprawdzić wynik 14 z 15?</summary>
+<p>W <a href="materialy/badanie-finansowania/dane/konsumpcyjne/results/cohorts.csv">danych o pożyczkach (CSV)</a> wybierz okres 7 lat (<code>horizon_years</code>). Dla każdego stycznia od 2005 do 2019 r. (<code>start</code>) porównaj kwoty <code>sum_pln</code> dla metod <code>tln_0</code> i <code>bank_fixed_gt5y_cap</code>. Dla 2019 r. różnica wynosi 66 056,84 zł − 65 599,85 zł = 456,99 zł.</p>
+</details>
+</article>
+<article id="oszczednosci">
+<h2>Pożyczam swoje oszczędności</h2>
+<p>Ile odzyskam w porównaniu z obligacjami skarbowymi?</p>
+<p>W <strong>13 z 13</strong> badanych okresów dziesięcioletnich spłata w TLN wystarczała na więcej zakupów niż pożyczona kwota na początku. W pięciu okresach więcej przyniosła pożyczka w TLN, w ośmiu obligacje EDO.</p>
+<p>Porównujemy kwoty brutto przy pełnej spłacie. Pożyczkobiorca może się spóźnić albo nie oddać pieniędzy. Sam indeks nie gwarantuje zwrotu.</p>
+<p><a href="pozyczanie-i-oszczedzanie.html#porownanie">Porównaj kwoty po 10 latach</a> · <a href="wyniki_finansowania.html#obligacje">Założenia badania</a></p>
+<details>
+<summary>Jak sprawdzić wynik 13 z 13?</summary>
+<p>W <a href="materialy/badanie-finansowania/dane/obligacje/wyniki_edo_10l.csv">danych o obligacjach (CSV)</a> wybierz <code>matched_basis = gross_bond</code>. Dla każdego października od 2004 do 2016 r. porównaj <code>sum_receipts</code> dla <code>TLN</code>, <code>CPI_GUS</code> i <code>EDO</code>. Okresy się nakładają. W krótszych okresach TLN bywał poniżej inflacji.</p>
+</details>
+</article>
 </section>
-<section class="section" aria-label="Zastosowania, badania i metodologia">
-<div class="read-grid">
+<section class="section pair" aria-label="Cel i zastosowania Talentu">
+<article id="cel">
+<h2>Po co powstał Talent?</h2>
+<p>Naszą ambicją jest stworzenie możliwie najlepszej wspólnej miary wartości do rozliczania pożyczek, faktur i innych zobowiązań. Każdy powinien móc z niej skorzystać i samodzielnie sprawdzić wynik. O jej użyteczności zdecyduje praktyka.</p>
+<p><a href="czym-jest-wartosc.html">Czym jest wartość?</a> · <a href="dlaczego-ceny-i-place.html">Dlaczego ceny i płace?</a></p>
+</article>
 <article class="read-card" id="zastosowania">
 <h3>Zastosowania</h3>
 <p>Talent można wykorzystać tam, gdzie ustalamy wartość zobowiązania dziś, a rozliczamy je po pewnym czasie.</p>
@@ -298,33 +550,52 @@ a{color:var(--ac)}
 <li><a href="faq.html">Najczęstsze pytania</a></li>
 </ul>
 </article>
-<article class="read-card" id="badania">
-<h3>Wyniki badań</h3>
-<p>Jak różne sposoby waloryzacji wypadają na danych historycznych? Zobacz wyniki dla konkretnych okresów i założenia użyte w obliczeniach.</p>
+</section>
+<section class="section pair" aria-label="Ograniczenia i metodologia">
+<article id="ryzyko">
+<h3>Jakie ryzyko ponoszą obie strony?</h3>
+<p>Twoja pensja może stać w miejscu, choć przeciętne płace rosną. Wtedy rata może zająć większą część Twoich dochodów. Gdy ceny rosną szybciej niż płace, pożyczkodawca kupi za zwrócone pieniądze mniej niż przed udzieleniem pożyczki.</p>
+<p>Sam przepis o waloryzacji nie przesądza, czy konkretna umowa jest zgodna z prawem.</p>
+<p><a href="wprowadzenie.html#ograniczenia">Co warto zapisać w umowie?</a> · <a href="https://eli.gov.pl/api/acts/DU/2026/795/text/I/D20260795.pdf#page=35">Art. 358¹ § 2 k.c.</a></p>
+</article>
+<article id="metoda">
+<h3>Metoda i źródła</h3>
 <ul>
-<li><a href="wyniki_finansowania.html">Talent wobec kredytów i obligacji – ciężar spłaty</a></li>
+<li><a href="whitepaper.html#odchylenia">Wzór i granice dowodu</a></li>
+<li><a href="regula_publikacyjna.html">Reguła publikacyjna</a></li>
+<li><a href="specyfikacja.html">Specyfikacja obliczeń</a></li>
+<li><a href="tip.html">Zmiany metody (TIP)</a></li>
+<li><a href="dla_agenta.html">Jak odtworzyć obliczenia</a></li>
+<li><a href="https://github.com/kurek0010/talent">Kod i dane</a></li>
+</ul>
+<details>
+<summary>Raporty i badania porównawcze</summary>
+<ul>
+<li><a href="wyniki_finansowania.html">Pełny raport o kredytach i obligacjach</a></li>
+<li><a href="dlaczego-ceny-i-place.html#pilot">Test metali, walut i akcji</a></li>
+<li><a href="walidacja_wag_talenta.html">Porównanie różnych wag cen i płac</a></li>
 <li><a href="wyniki_kruche_gospodarki.html">Polska w latach 1989–2024 i epizody kryzysowe</a></li>
 <li><a href="wyniki_test_stulecia_usa.html">Badanie porównawcze na danych z USA</a></li>
 <li><a href="wyniki_talent_dwustronny.html">Eksperyment PL–US</a></li>
 </ul>
+</details>
 </article>
-<article class="read-card" id="metoda">
-<h3>Metodologia i dane</h3>
-<p>Wzór, źródła danych, harmonogram publikacji oraz dokumentacja do sprawdzania obliczeń.</p>
-<ul>
-<li><a href="whitepaper.html">Metoda obliczeń i jej uzasadnienie</a></li>
-<li><a href="regula_publikacyjna.html">Reguła publikacyjna</a></li>
-<li><a href="specyfikacja.html">Specyfikacja obliczeń</a></li>
-<li><a href="tip.html">Propozycje zmian metody (TIP)</a></li>
-<li><a href="dla_agenta.html">Odtwórz obliczenia z pomocą agenta</a></li>
-<li><a href="https://github.com/kurek0010/talent">Kod i dane na GitHubie</a></li>
-</ul>
-</article>
-</div>
 </section>
 </main>
 
 <footer class="foot"><p>Talent (TLN) · <a href="https://github.com/kurek0010/talent">Kod i dane</a></p></footer>
+<script>
+(()=>{
+ const menu=document.querySelector('.menu-button'),nav=document.getElementById('navigation');
+ const close=()=>menu.setAttribute('aria-expanded','false');
+ close();
+ menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true')));
+ nav.addEventListener('click',close);
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}
+ });
+})();
+</script>
 <script>// Czysta matematyka kalkulatorów. Kwoty: BigInt groszy; kotwice: 1/1000 pkt
 // indeksu (PLN/TLN = kotwica / 100000). Ułamki TLN: { n, d } z d > 0.
 // Odczyty opisują miesiąc odniesienia, nie datę faktycznej publikacji.
@@ -1037,6 +1308,11 @@ a{color:var(--ac)}
       output('contract-invoice-meta',`${todayInfo()} Symulacja za ${monthLabel(a)} → ${monthLabel(b)}. ${periodInfo(a,b)} ${preview?[row.from,row.to].filter(r=>r?.status==='preview').map(r=>awaiting(r.requestedMonth)).join(' ')+' '+previewInfo([row.from,row.to].filter(r=>r?.status==='preview')):row.status!=='known'?'Brak pełnych odczytów.':''}`);
       output('contract-nominal',currency(row.nominal));output('contract-cpi',currency(row.cpi));output('contract-talent',currency(row.talent));
       output('contract-talent-readings',row.talent==null?'Brak odczytu potrzebnego do przeliczenia.':`Podstawa rozliczenia: ${rateInfo(row.from)} → ${rateInfo(row.to)}.`);
+      // Ten sam wynik w groszach co na karcie. Formatowanie nie przelicza płatności.
+      const equation=(key,scale,total)=>total==null?'Brak danych':
+        `${currency(row.nominal)} × ${rateFormat.format(row.to[key]/scale)} ÷ ${rateFormat.format(row.from[key]/scale)} ≈ ${currency(total)}`;
+      output('invoice-proof-tln','TLN · '+equation('anchor',100000,row.talent));
+      output('invoice-proof-cpi','CPI · '+equation('price',1000,row.cpi));
       const bond=C.bondValue(market,amount,a,b);
       output('contract-bond',currency(bond.total));
       output('contract-bond-details',bond.missing?`Brak stopy 3M za ${monthLabel(bond.missing)}.`:`${bond.days} dni. ${bond.annualRate==null?'':`Średnie roczne oprocentowanie ${Number(bond.annualRate).toLocaleString('pl-PL',{maximumFractionDigits:2})}%. `}Odsetki: ${currency(bond.interest)}.`);
@@ -1239,12 +1515,43 @@ a{color:var(--ac)}
   setMode(hashModes[location.hash]||'invoice');
   window.addEventListener('hashchange',()=>setMode(hashModes[location.hash]||'invoice'));
 })();</script>
-<script type="application/json" id="talent-effective-data">{"firstMonth":"2027-01","publications":[{"observationMonth":"2026-09","publishedOn":"2026-10-25","anchor":583698,"price":373044,"evidence":"https://github.com/kurek0010/talent/commit/f11da704cb8ffa8215e92e2f60ef1292728dd24f"},{"observationMonth":"2026-10","publishedOn":"2026-12-11","anchor":582530,"price":371552,"evidence":"https://github.com/kurek0010/talent/commit/01a924fae6758de7b531c6d21b0fffef16ebb3cf"},{"observationMonth":"2026-11","publishedOn":"2026-12-25","anchor":581947,"price":370809,"evidence":"https://github.com/kurek0010/talent/commit/df654e81ea707bebe6a613218964e56f886b8b7d"}],"values":{},"announced":{"month":"2027-01","observationMonth":"2026-11","publishedOn":"2026-12-25","anchor":581947,"price":370809,"evidence":"https://github.com/kurek0010/talent/commit/df654e81ea707bebe6a613218964e56f886b8b7d"}}</script>
+<script type="application/json" id="talent-effective-data">{"firstMonth":"2027-01","publications":[{"observationMonth":"2026-09","publishedOn":"2026-10-25","anchor":583698,"price":373044,"evidence":"https://github.com/kurek0010/talent/commit/f11da704cb8ffa8215e92e2f60ef1292728dd24f"},{"observationMonth":"2026-10","publishedOn":"2026-12-11","anchor":582530,"price":371552,"evidence":"https://github.com/kurek0010/talent/commit/01a924fae6758de7b531c6d21b0fffef16ebb3cf"},{"observationMonth":"2026-11","publishedOn":"2026-12-25","anchor":581947,"price":370809,"evidence":"https://github.com/kurek0010/talent/commit/df654e81ea707bebe6a613218964e56f886b8b7d"}],"values":{"2027-01":{"observationMonth":"2026-11","publishedOn":"2026-12-25","anchor":581947,"price":370809,"evidence":"https://github.com/kurek0010/talent/commit/df654e81ea707bebe6a613218964e56f886b8b7d"}},"announced":{"month":"2027-02","observationMonth":"2026-11","publishedOn":"2026-12-25","anchor":581947,"price":370809,"evidence":"https://github.com/kurek0010/talent/commit/df654e81ea707bebe6a613218964e56f886b8b7d"}}</script>
 <script type="application/json" id="talent-anchors">{"1996-01":100.0,"1996-02":101.187,"1996-03":102.378,"1996-04":103.976,"1996-05":105.177,"1996-06":106.223,"1996-07":106.634,"1996-08":107.358,"1996-09":108.883,"1996-10":110.166,"1996-11":111.369,"1996-12":112.574,"1997-01":115.139,"1997-02":116.76,"1997-03":118.229,"1997-04":119.784,"1997-05":121.105,"1997-06":122.995,"1997-07":123.841,"1997-08":124.918,"1997-09":126.808,"1997-10":128.448,"1997-11":130.166,"1997-12":131.796,"1998-01":134.821,"1998-02":136.935,"1998-03":138.306,"1998-04":139.751,"1998-05":140.94,"1998-06":142.12,"1998-07":142.787,"1998-08":143.261,"1998-09":144.729,"1998-10":146.012,"1998-11":147.192,"1998-12":148.269,"1999-01":150.185,"1999-02":151.399,"1999-03":152.938,"1999-04":154.288,"1999-05":155.533,"1999-06":156.414,"1999-07":156.842,"1999-08":157.975,"1999-09":159.816,"1999-10":161.412,"1999-11":162.85,"1999-12":164.303,"2000-01":166.55,"2000-02":168.034,"2000-03":169.621,"2000-04":170.792,"2000-05":172.237,"2000-06":173.7,"2000-07":175.178,"2000-08":175.759,"2000-09":177.451,"2000-10":178.942,"2000-11":180.058,"2000-12":180.972,"2001-01":182.387,"2001-02":183.159,"2001-03":184.256,"2001-04":185.591,"2001-05":187.252,"2001-06":187.737,"2001-07":188.013,"2001-08":188.266,"2001-09":189.031,"2001-10":189.864,"2001-11":190.408,"2001-12":191.019,"2002-01":192.236,"2002-02":192.714,"2002-03":193.26,"2002-04":194.053,"2002-05":194.196,"2002-06":194.134,"2002-07":193.957,"2002-08":193.868,"2002-09":194.412,"2002-10":194.955,"2002-11":195.134,"2002-12":195.493,"2003-01":196.125,"2003-02":196.482,"2003-03":197.021,"2003-04":197.467,"2003-05":197.73,"2003-06":197.9,"2003-07":197.793,"2003-08":197.69,"2003-09":198.421,"2003-10":199.249,"2003-11":199.808,"2003-12":200.282,"2004-01":200.945,"2004-02":201.339,"2004-03":201.923,"2004-04":203.065,"2004-05":204.394,"2004-06":205.637,"2004-07":205.882,"2004-08":205.761,"2004-09":206.372,"2004-10":207.351,"2004-11":207.964,"2004-12":208.395,"2005-01":208.826,"2005-02":209.074,"2005-03":209.506,"2005-04":210.307,"2005-05":210.925,"2005-06":211.082,"2005-07":211.239,"2005-08":211.49,"2005-09":212.298,"2005-10":213.108,"2005-11":213.271,"2005-12":213.434,"2006-01":213.982,"2006-02":214.334,"2006-03":214.58,"2006-04":215.584,"2006-05":216.59,"2006-06":216.625,"2006-07":217.094,"2006-08":217.814,"2006-09":218.352,"2006-10":218.706,"2006-11":219.312,"2006-12":219.734,"2007-01":220.738,"2007-02":221.668,"2007-03":222.854,"2007-04":224.076,"2007-05":225.335,"2007-06":226.081,"2007-07":226.53,"2007-08":226.874,"2007-09":228.561,"2007-10":230.038,"2007-11":231.636,"2007-12":232.801,"2008-01":234.423,"2008-02":235.721,"2008-03":237.031,"2008-04":238.352,"2008-05":240.134,"2008-06":241.254,"2008-07":242.158,"2008-08":242.579,"2008-09":243.765,"2008-10":245.038,"2008-11":246.055,"2008-12":246.7,"2009-01":248.004,"2009-02":249.853,"2009-03":251.445,"2009-04":253.008,"2009-05":254.314,"2009-06":255.133,"2009-07":255.808,"2009-08":255.897,"2009-09":256.433,"2009-10":257.073,"2009-11":257.933,"2009-12":258.436,"2010-01":259.737,"2010-02":260.449,"2010-03":261.266,"2010-04":262.303,"2010-05":263.098,"2010-06":263.882,"2010-07":264.074,"2010-08":263.93,"2010-09":265.197,"2010-10":266.362,"2010-11":266.96,"2010-12":268.038,"2011-01":270.178,"2011-02":270.939,"2011-03":272.758,"2011-04":274.014,"2011-05":275.4,"2011-06":275.412,"2011-07":275.552,"2011-08":276.141,"2011-09":276.831,"2011-10":278.325,"2011-11":279.803,"2011-12":280.916,"2012-01":282.364,"2012-02":283.447,"2012-03":284.631,"2012-04":285.916,"2012-05":286.603,"2012-06":287.275,"2012-07":286.998,"2012-08":286.952,"2012-09":287.493,"2012-10":288.505,"2012-11":289.049,"2012-12":289.594,"2013-01":290.141,"2013-02":290.572,"2013-03":291.24,"2013-04":292.263,"2013-05":292.58,"2013-06":293.017,"2013-07":293.928,"2013-08":293.892,"2013-09":294.45,"2013-10":295.128,"2013-11":295.331,"2013-12":295.891,"2014-01":296.453,"2014-02":297.016,"2014-03":297.58,"2014-04":298.025,"2014-05":298.351,"2014-06":298.797,"2014-07":299.004,"2014-08":298.841,"2014-09":299.277,"2014-10":299.707,"2014-11":299.889,"2014-12":299.821,"2015-01":299.99,"2015-02":300.276,"2015-03":300.923,"2015-04":301.933,"2015-05":302.326,"2015-06":302.713,"2015-07":302.972,"2015-08":302.746,"2015-09":302.649,"2015-10":303.177,"2015-11":303.465,"2015-12":303.636,"2016-01":303.315,"2016-02":303.624,"2016-03":304.191,"2016-04":305.141,"2016-05":305.724,"2016-06":306.44,"2016-07":306.412,"2016-08":306.653,"2016-09":307.164,"2016-10":308.451,"2016-11":309.128,"2016-12":310.835,"2017-01":312.057,"2017-02":313.174,"2017-03":313.68,"2017-04":314.837,"2017-05":315.51,"2017-06":315.948,"2017-07":316.404,"2017-08":317.007,"2017-09":318.398,"2017-10":319.94,"2017-11":321.505,"2017-12":322.709,"2018-01":324.064,"2018-02":324.542,"2018-03":325.298,"2018-04":326.979,"2018-05":328.296,"2018-06":329.378,"2018-07":329.961,"2018-08":330.935,"2018-09":332.304,"2018-10":333.939,"2018-11":334.923,"2018-12":335.909,"2019-01":336.5,"2019-02":338.152,"2019-03":339.675,"2019-04":342.528,"2019-05":343.93,"2019-06":345.469,"2019-07":346.48,"2019-08":347.468,"2019-09":348.433,"2019-10":349.778,"2019-11":350.833,"2019-12":353.076,"2020-01":355.564,"2020-02":357.629,"2020-03":358.87,"2020-04":359.552,"2020-05":359.94,"2020-06":361.786,"2020-07":362.127,"2020-08":362.793,"2020-09":364.057,"2020-10":365.107,"2020-11":366.214,"2020-12":367.379,"2021-01":370.785,"2021-02":372.889,"2021-03":376.007,"2021-04":378.779,"2021-05":380.663,"2021-06":382.2,"2021-07":384.481,"2021-08":386.529,"2021-09":389.442,"2021-10":393.222,"2021-11":396.771,"2021-12":400.228,"2022-01":405.778,"2022-02":407.009,"2022-03":415.504,"2022-04":421.579,"2022-05":427.156,"2022-06":432.376,"2022-07":435.507,"2022-08":439.336,"2022-09":444.934,"2022-10":451.092,"2022-11":454.88,"2022-12":457.363,"2023-01":465.346,"2023-02":470.426,"2023-03":475.405,"2023-04":479.489,"2023-05":481.874,"2023-06":484.28,"2023-07":486.169,"2023-08":488.632,"2023-09":490.177,"2023-10":493.395,"2023-11":497.757,"2023-12":500.655,"2024-01":504.286,"2024-02":507.687,"2024-03":510.993,"2024-04":516.582,"2024-05":519.707,"2024-06":522.876,"2024-07":529.476,"2024-08":532.462,"2024-09":535.206,"2024-10":538.279,"2024-11":541.541,"2024-12":543.279,"2025-01":547.49,"2025-02":549.602,"2025-03":551.182,"2025-04":554.568,"2025-05":555.968,"2025-06":558.209,"2025-07":561.019,"2025-08":562.338,"2025-09":563.661,"2025-10":565.269,"2025-11":566.881,"2025-12":568.215,"2026-01":571.541,"2026-02":573.744,"2026-03":578.248,"2026-04":581.344,"2026-05":581.836,"2026-06":582.329,"2026-07":583.698,"2026-08":583.698,"2026-09":583.698,"2026-10":582.53,"2026-11":581.947}</script>
 <script>
+// Osobna ilustracja dydaktyczna. Nie używa ani nie modyfikuje rejestru kursów.
+(()=>{
+ const split=document.getElementById('family-split');
+ const choices=document.querySelectorAll('[data-share]');
+ const format=new Intl.NumberFormat('pl-PL',{useGrouping:'always'});
+ const money=new Intl.NumberFormat('pl-PL',{useGrouping:'always',minimumFractionDigits:2,maximumFractionDigits:2});
+ const inPLN=units=>{
+  const grosze=units*520;
+  return (grosze%100 ? money : format).format(grosze/100)+' zł';
+ };
+ const paid=(id,opening,units)=>{
+  const pln=inPLN(units);
+  document.getElementById(id+'-pln').textContent=pln;
+  document.getElementById(id+'-paid').textContent=format.format(units)+' TLN';
+  document.getElementById(id+'-left').textContent=format.format(opening-units)+' TLN';
+  document.getElementById(id+'-value').textContent=inPLN(opening-units);
+  return pln;
+ };
+ function update(){
+  const brother=Number(split.value);
+  document.getElementById('split-example').href='kalkulator-rodzinny.html#przyklad='+brother;
+  const forMother=paid('mother',12000,Number(split.max)-brother);
+  const forBrother=paid('brother',8000,brother);
+  split.setAttribute('aria-valuetext','Dla mamy '+forMother+', dla brata '+forBrother);
+  choices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.share===split.value)));
+ }
+ choices.forEach(button=>button.addEventListener('click',()=>{split.value=button.dataset.share;update()}));
+ split.addEventListener('input',update);
+ update();
+})();
+
 const anchorData=document.getElementById('talent-anchors').textContent.trim();
 const A=anchorData.startsWith('{')?JSON.parse(anchorData):{};
-const per=Object.keys(A),val=Object.values(A);
+const per=Object.keys(A).sort(),val=per.map(m=>A[m]);
 
 if(per.length){
  const C=TalentCalc;
@@ -1261,6 +1568,39 @@ if(per.length){
  const rateText=a=>(a/100000).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:5})+' zł';
  const latestPublication=m=>(registry.publications||[]).filter(p=>p.observationMonth===m&&p.publishedOn<=C.todayWarsaw().date).at(-1);
  const sourceText=q=>`odczyt za ${monthLabel(q.observationMonth)}, ogłoszony ${dateLabel(q.publishedOn)}`;
+ const wages={"1996-01":100.0,"1996-02":100.91289771370108,"1996-03":101.83690719054458,"1996-04":102.77218058907798,"1996-05":103.71887229033187,"1996-06":104.67713893163484,"1996-07":105.64713944095774,"1996-08":106.60397839275312,"1996-09":107.55539837669616,"1996-10":108.50609465244422,"1996-11":109.4591010434088,"1996-12":110.41648289486334,"1997-01":112.32801940040812,"1997-02":114.25603311238194,"1997-03":116.20052162611488,"1997-04":118.16147750173434,"1997-05":120.13888809007796,"1997-06":122.13273535407522,"1997-07":124.14299568549356,"1997-08":126.1468880581794,"1997-09":128.14379600308112,"1997-10":130.13308626930876,"1997-11":132.1141084618706,"1997-12":134.0861946723313,"1998-01":136.0486591022606,"1998-02":138.00079767933946,"1998-03":139.9418876659872,"1998-04":141.87118726037272,"1998-05":143.78793518966793,"1998-06":145.69135029540124,"1998-07":147.5806311107648,"1998-08":149.43958179239806,"1998-09":151.2673259622411,"1998-10":153.0629716216771,"1998-11":154.82561091147332,"1998-12":156.55431986827904,"1999-01":158.2481581776324,"1999-02":159.90616892342837,"1999-03":161.5273783337981,"1999-04":163.11079552335173,"1999-05":164.6554122317326,"1999-06":166.1602025584335,"1999-07":167.62412269382256,"1999-08":169.1187652408837,"1999-09":170.64457959938326,"1999-10":172.2020209204857,"1999-11":173.79155017539372,"1999-12":175.4136342247733,"2000-01":177.0687458889721,"2000-02":178.75736401904092,"2000-03":180.47997356856584,"2000-04":182.237065666321,"2000-05":184.02913768975108,"2000-06":185.85669333929204,"2000-07":187.7202427135402,"2000-08":189.53252539965737,"2000-09":191.29262223727503,"2000-10":192.9996025035828,"2000-11":194.65252378380663,"2000-12":196.2504318403094,"2001-01":197.7923604802995,"2001-02":199.27733142213364,"2001-03":200.70435416019947,"2001-04":202.072425828362,"2001-05":203.38053106196023,"2001-06":204.62764185833927,"2001-07":205.81271743590045,"2001-08":206.9524028663384,"2001-09":208.0462869112208,"2001-10":209.09395552920924,"2001-11":210.09499185863004,"2001-12":211.0489761999412,"2002-01":211.95548599809445,"2002-02":212.8140958247911,"2002-03":213.6243773606328,"2002-04":214.3858993771644,"2002-05":215.09822771881008,"2002-06":215.76092528470107,"2002-07":216.3735520103949,"2002-08":216.9840514025172,"2002-09":217.5924072578789,"2002-10":218.19860330057327,"2002-11":218.8026231816997,"2002-12":219.40445047908565,"2003-01":220.00406869700817,"2003-02":220.60146126591465,"2003-03":221.19661154214185,"2003-04":221.7895028076344,"2003-05":222.38011826966223,"2003-06":222.96844106053743,"2003-07":223.5544542373292,"2003-08":224.15423586936416,"2003-09":224.76786219395044,"2003-10":225.395409779941,"2003-11":226.0369555290348,"2003-12":226.69257667708249,"2004-01":227.3623507953972,"2004-02":228.04635579207024,"2004-03":228.7446699132909,"2004-04":229.4573717446727,"2004-05":230.18454021258268,"2004-06":230.92625458547727,"2004-07":231.68259447524224,"2004-08":232.440786427172,"2004-09":233.20083447963228,"2004-10":233.9627426776388,"2004-11":234.72651507285784,"2004-12":235.49215572360728,"2005-01":236.259668694856,"2005-02":237.0290580582246,"2005-03":237.8003278919857,"2005-04":238.57348228106363,"2005-05":239.34852531703496,"2005-06":240.125461098128,"2005-07":240.904293729223,"2005-08":241.68746409987355,"2005-09":242.474992315844,"2005-10":243.26689856822475,"2005-11":244.0632031337766,"2005-12":244.8639263752752,"2006-01":245.6690887418578,"2006-02":246.4787107693712,"2006-03":247.29281308072075,"2006-04":248.11141638622067,"2006-05":248.9345414839464,"2006-06":249.76220926008736,"2006-07":250.594440689302,"2006-08":251.505801162459,"2006-09":252.4970829142944,"2006-10":253.56908447833152,"2006-11":254.7226107331988,"2006-12":255.95847294927648,"2007-01":257.2774888356756,"2007-02":258.680482587551,"2007-03":260.1682849337516,"2007-04":261.741733184809,"2007-05":263.4016712812678,"2007-06":265.14894984235974,"2007-07":266.98442621502414,"2007-08":268.84622378941225,"2007-09":270.7346270469133,"2007-10":272.6499232064842,"2007-11":274.59240224937093,"2007-12":276.5623569440448,"2008-01":278.56008287135484,"2008-02":280.5858784498983,"2008-03":282.6400449616115,"2008-04":284.7228865775818,"2008-05":286.8347103840836,"2008-06":288.97582640884013,"2008-07":291.14654764751265,"2008-08":293.25481145760426,"2008-09":295.29980248404735,"2008-10":297.280697725406,"2008-11":299.1966664697496,"2008-12":301.046870230017,"2009-01":302.8304626788639,"2009-02":304.5465895829922,"2009-03":306.19438873695606,"2009-04":307.7729898964405,"2009-05":309.28151471100915,"2009-06":310.7190766563166,"2009-07":312.0847809657808,"2009-08":313.425162045077,"2009-09":314.74000774159225,"2009-10":316.02910464556834,"2009-11":317.2922380835314,"2009-12":318.52919211168825,"2010-01":319.73974950929164,"2010-02":320.9236917719719,"2010-03":322.0807991050364,"2010-04":323.2108504167359,"2010-05":324.3136233114985,"2010-06":325.3888940831292,"2010-07":326.4364377079772,"2010-08":327.52009561074925,"2010-09":328.64012818434634,"2010-10":329.79679729441244,"2010-11":330.9903662868685,"2010-12":332.2210999954836,"2011-01":333.4892647494815,"2011-02":334.7951283811856,"2011-03":336.1389602336997,"2011-04":337.52103116862713,"2011-05":338.94161357382615,"2011-06":340.4009813712038,"2011-07":341.8994100245473,"2011-08":343.3619453630088,"2011-09":344.7883042087238,"2011-10":346.1782017685098,"2011-11":347.53135162566906,"2011-12":348.8474657317522,"2012-01":350.1262543982825,"2012-02":351.3674262884408,"2012-03":352.57068840870966,"2012-04":353.73574610047854,"2012-05":354.8623030316082,"2012-06":355.9500611879548,"2012-07":356.9987208648536,"2012-08":358.05175173266883,"2012-09":359.10917049978974,"2012-10":360.1709939352768,"2012-11":361.2372388690755,"2012-12":362.3079221922292,"2013-01":363.3830608570947,"2013-02":364.4626718775558,"2013-03":365.54677232924087,"2013-04":366.63537934973823,"2013-05":367.728510138814,"2013-06":368.82618195863046,"2013-07":369.9284121339642,"2013-08":371.03416425237066,"2013-09":372.1434495219896,"2013-10":373.25627918650207,"2013-11":374.37266452524256,"2013-12":375.4926168533116,"2014-01":376.6161475216887,"2014-02":377.7432679173462,"2014-03":378.8739894633627,"2014-04":380.0083236190371,"2014-05":381.1462818800034,"2014-06":382.2878757783452,"2014-07":383.4331168827111,"2014-08":384.5665508345015,"2014-09":385.68810376169085,"2014-10":386.7977014736748,"2014-11":387.8952694600693,"2014-12":388.9807328895065,"2015-01":390.0540166084267,"2015-02":391.1150451398647,"2015-03":392.163742682233,"2015-04":393.2000331081006,"2015-05":394.22383996296713,"2015-06":395.2350864640328,"2015-07":396.233695498964,"2015-08":397.2539266822646,"2015-09":398.29589379629607,"2015-10":399.35971109410167,"2015-11":400.4454933011634,"2015-12":401.55335561716464,"2016-01":402.68341371775847,"2016-02":403.8357837563446,"2016-03":405.0105823658489,"2016-04":406.2079266605125,"2016-05":407.4279342376856,"2016-06":408.6707231796278,"2016-07":409.936412055315,"2016-08":411.25494235939937,"2016-09":412.6266981419408,"2016-10":414.0520656353369,"2016-11":415.5314332655548,"2016-12":417.0651916634188,"2017-01":418.6537336759516,"2017-02":420.29745437777245,"2017-03":421.9967510825504,"2017-04":423.75202335451337,"2017-05":425.5636730200143,"2017-06":427.4321041791525,"2017-07":429.3577232174528,"2017-08":431.3438995892652,"2017-09":433.3912132479774,"2017-10":435.5002485779377,"2017-11":437.67159442518,"2017-12":439.9058441283517,"2018-01":442.2035955498449,"2018-02":444.5654511071318,"2018-03":446.9920178043073,"2018-04":449.4839072638373,"2018-05":452.041735758517,"2018-06":454.6661242436391,"2018-07":457.3576983893722,"2018-08":460.0629316855859,"2018-09":462.78189165857975,"2018-10":465.5146461562341,"2018-11":468.2612633494557,"2018-12":471.0218117336289,"2019-01":473.7963601300728,"2019-02":476.5849776875047,"2019-03":479.3877338835093,"2019-04":482.2046985260133,"2019-05":485.0359417547666,"2019-06":487.8815340428294,"2019-07":490.7415461980651,"2019-08":493.54515045496106,"2019-09":496.2917140064935,"2019-10":498.9805990885122,"2019-11":501.61116294552994,"2019-12":504.182757796291,"2020-01":506.6947307991149,"2020-02":509.1464240170169,"2020-03":511.5371743826017,"2020-04":513.8663136627304,"2020-05":516.133168422958,"2020-06":518.3370599917411,"2020-07":520.4773044244129,"2020-08":522.7827224780441,"2020-09":525.2551926228408,"2020-10":527.8966102419425,"2020-11":530.7088877713333,"2020-12":533.6939548408665,"2021-01":536.8537584164131,"2021-02":540.1902629431407,"2021-03":543.7054504899329,"2021-04":547.4013208949581,"2021-05":551.2798919123962,"2021-06":555.3431993603341,"2021-07":559.5932972698346,"2021-08":563.9678134856401,"2021-09":568.4685771526597,"2021-10":573.0974397835859,"2021-11":577.8562755099473,"2021-12":582.7469813358458,"2022-01":587.7714773944039,"2022-02":592.9317072069515,"2022-03":598.2296379449821,"2022-04":603.6672606949038,"2022-05":609.2465907256169,"2022-06":614.9696677589453,"2022-07":620.8385562429529,"2022-08":626.791202829107,"2022-09":632.8286858060161,"2022-10":638.9520965570406,"2022-11":645.1625397134518,"2022-12":651.4611333093351,"2023-01":657.8490089382575,"2023-02":664.327311911721,"2023-03":670.8972014194172,"2023-04":677.5598506913094,"2023-05":684.3164471615572,"2023-06":691.1681926343077,"2023-07":698.1163034513725,"2023-08":705.206660077451,"2023-09":712.441505594215,"2023-10":719.8231147648116,"2023-11":727.3537944549166,"2023-12":735.0358840591715,"2024-01":742.8717559330743,"2024-02":750.8638158303883,"2024-03":759.0145033461407,"2024-04":767.3262923652775,"2024-05":775.8016915170477,"2024-06":784.4432446351881,"2024-07":793.2535312239771,"2024-08":801.3738824933326,"2024-09":808.7965495998131,"2024-10":815.513696670695,"2024-11":821.5173998265263,"2024-12":826.7996461926982,"2025-01":831.3523328999189,"2025-02":835.167266073459,"2025-03":838.2361598110452,"2025-04":845.184,"2025-05":851.16,"2025-06":857.178,"2025-07":863.239,"2025-08":867.304,"2025-09":871.389,"2025-10":875.493,"2025-11":879.616,"2025-12":883.758,"2026-01":887.92,"2026-02":892.102,"2026-03":896.303,"2026-04":900.524,"2026-05":904.765,"2026-06":909.026,"2026-07":913.307,"2026-08":913.307,"2026-09":913.307,"2026-10":913.307,"2026-11":913.307};
+ const byId=id=>document.getElementById(id);
+ const indexText=n=>n.toLocaleString('pl-PL',{minimumFractionDigits:3,maximumFractionDigits:3});
+ function renderRate(){
+  const {month}=C.todayWarsaw();
+  const effective=month>=registry.firstMonth;
+  const q=C.reading(rates,month,{asOf:month,preview:!effective});
+  byId('rateDetails').hidden=!q.anchor;
+  byId('rateSource').hidden=true;
+  if(!q.anchor){
+   byId('rateMonth').textContent=monthLabel(month);
+   byId('rateToday').textContent='Brak potwierdzonego kursu';
+   return;
+  }
+  const obs=q.observationMonth;
+  // Zachowaj źródło konkretnego kursu także po ogłoszeniu nowej obserwacji.
+  const publication=registry.publications.find(r=>r.observationMonth===obs&&r.anchor===q.anchor&&
+   (effective?r.publishedOn===q.publishedOn:r.publishedOn<=C.todayWarsaw().date));
+  const label=effective?'Kurs na '+monthLabel(month):'Odczyt historyczny za '+monthLabel(obs);
+  byId('rateMonth').textContent=label;
+  byId('rateToday').textContent='1 TLN = '+rateText(q.anchor);
+  byId('rateDate').textContent='Obserwacja za '+monthLabel(obs)+(publication?' · ogłoszenie '+dateLabel(publication.publishedOn):'');
+  byId('rateInputs').textContent=publication&&wages[obs]?
+   '√('+indexText(publication.price/1000)+' × '+indexText(wages[obs])+') ≈ '+indexText(q.anchor/1000)+' pkt':'';
+  byId('rateEquation').textContent='Kurs TLN · '+indexText(q.anchor/1000)+' ÷ 100 = '+rateText(q.anchor);
+  if(publication?.evidence?.startsWith('https://github.com/kurek0010/talent/commit/')){
+   byId('rateSource').href=publication.evidence;
+   byId('rateSource').hidden=false;
+  }
+ }
+ renderRate();
+ window.addEventListener('pageshow',renderRate);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderRate()});
  const picker=window.TalentMonthPicker('calcDate',firstMonth,C.latestMonth(rates,C.todayWarsaw().month)||lastMonth,calcRender);
  function calcRender(){
   outEl.textContent='—';unitEl.textContent='';
@@ -1290,80 +1630,98 @@ if(per.length){
  calcRender();
 }
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-function themeAxisColors(){
- const cs=getComputedStyle(document.documentElement);
- return {ticks:{color:cs.getPropertyValue('--mut').trim()},grid:{color:cs.getPropertyValue('--grid').trim()}};
+// Wykres korzysta wyłącznie z osadzonej serii obserwacji. Kurs umowny powyżej
+// jest niezależny od wybranego okresu, jednostki i miesiąca przelicznika.
+if(per.length){
+ const chart=document.getElementById('mchart');
+ const slider=document.getElementById('pointMonth');
+ const point=document.getElementById('pointValue');
+ const months={'1R':12,'5L':60,'10L':120};
+ let period='1R',unit='idx',start=0,coords=[];
+ const fmt=(n,digits)=>n.toLocaleString('pl-PL',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+ const label=k=>k.slice(5)+'.'+k.slice(0,4);
+ function svg(tag,attrs,text){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+  if(text!==undefined)node.textContent=text;
+  chart.append(node);
+  return node;
+ }
+ function selectPoint(i){
+  slider.value=i;
+  const [x,y]=coords[i];
+  const marker=chart.querySelector('circle');
+  marker.setAttribute('cx',x);
+  marker.setAttribute('cy',y);
+  const v=val[start+i];
+  point.textContent=label(per[start+i])+' · '+(unit==='PLN'?fmt(v/100,5)+' zł':fmt(v,3)+' pkt');
+  slider.setAttribute('aria-valuetext',point.textContent);
+ }
+ function draw(reset){
+  // Dwanaście zmian miesięcznych wymaga trzynastu obserwacji.
+  start=period==='Max'?0:Math.max(0,per.length-1-months[period]);
+  const pln=unit==='PLN';
+  const values=val.slice(start).map(v=>pln?v/100:v);
+  const last=values.at(-1),delta=(last/values[0]-1)*100;
+  const span=label(per[start])+' – '+label(per.at(-1));
+  document.getElementById('mname').textContent=pln?'1 TLN w złotych':'Indeks TLN';
+  document.getElementById('mvalue').textContent=fmt(last,pln?5:2);
+  document.getElementById('mchange').textContent=(delta>0?'+':'')+fmt(delta,1)+'% · '+span;
+  for(const btn of document.querySelectorAll('[data-series],[data-period]')){
+   const active=btn.dataset.series===unit||btn.dataset.period===period;
+   btn.classList.toggle('active',active);
+   btn.setAttribute('aria-pressed',String(active));
+  }
+  chart.replaceChildren();
+  chart.setAttribute('aria-label',(pln?'Odczyty w złotych':'Indeks TLN')+', '+span);
+  const w=chart.clientWidth,h=chart.clientHeight,left=48,right=w-8,top=14,bottom=h-27;
+  const lo=Math.min(...values),hi=Math.max(...values);
+  const x=i=>left+(right-left)*i/Math.max(1,values.length-1);
+  const y=v=>bottom-(bottom-top)*(v-lo)/(hi-lo||1);
+  coords=values.map((v,i)=>[x(i),y(v)]);
+  for(let i=0;i<=4;i++){
+   const tick=lo+(hi-lo)*i/4;
+   if(i&&lo===hi)break;
+   svg('line',{x1:left,x2:right,y1:y(tick),y2:y(tick),stroke:'var(--border)'});
+   svg('text',{x:left-6,y:y(tick)+4,'text-anchor':'end'},fmt(tick,pln?2:0));
+  }
+  const ticks=Math.min(w<360?2:4,values.length-1);
+  for(let j=0;j<=ticks;j++){
+   const i=Math.round(j*(values.length-1)/(ticks||1));
+   svg('text',{x:x(i),y:h-5,'text-anchor':j===ticks?'end':j===0?'start':'middle'},label(per[start+i]));
+  }
+  svg('polygon',{points:[[left,bottom],...coords,[right,bottom]].join(' '),fill:'var(--tint)'});
+  svg('polyline',{points:coords.join(' '),stroke:'var(--ac)','stroke-width':2,'stroke-linejoin':'round',fill:'none'});
+  svg('circle',{r:5,fill:'var(--ac)',stroke:'var(--card)','stroke-width':2});
+  slider.max=values.length-1;
+  selectPoint(reset?values.length-1:Number(slider.value));
+ }
+ slider.addEventListener('input',()=>selectPoint(Number(slider.value)));
+ function inspect(e){
+  const x=e.clientX-chart.getBoundingClientRect().left;
+  const pct=(x-coords[0][0])/(coords.at(-1)[0]-coords[0][0]||1);
+  selectPoint(Math.round(Math.min(1,Math.max(0,pct))*(coords.length-1)));
+ }
+ chart.addEventListener('pointermove',inspect);
+ chart.addEventListener('pointerdown',inspect);
+ document.querySelectorAll('[data-series]').forEach(btn=>btn.addEventListener('click',()=>{unit=btn.dataset.series;draw(false)}));
+ document.querySelectorAll('[data-period]').forEach(btn=>btn.addEventListener('click',()=>{period=btn.dataset.period;draw(true)}));
+ draw(true);
+ new ResizeObserver(()=>draw(false)).observe(chart);
 }
-const axis=themeAxisColors();
-
-const SERIES={
- idx:{name:'Ostatni odczyt indeksu TLN-PLN',values:val},
- PLN:{name:'Ostatni odczyt · 1 TLN w PLN',values:val.map(anchor=>anchor/100)},
-};
-
-let curSeries='idx', curPeriod='1R';
-
-function sliceWindow(key,period){
- const n=per.length;
- let start=0;
- if(period==='1R') start=Math.max(0,n-12);
- else if(period==='5L') start=Math.max(0,n-60);
- else if(period==='10L') start=Math.max(0,n-120);
- return {labels:per.slice(start),values:SERIES[key].values.slice(start)};
-}
-
-const mChart=per.length&&typeof Chart==='function'?new Chart(document.getElementById('mchart'),{type:'line',
- data:{labels:[],datasets:[{data:[],borderColor:'#d4a017',backgroundColor:'rgba(212,160,23,.12)',fill:true,pointRadius:0,borderWidth:2,tension:.25}]},
- options:{maintainAspectRatio:false,plugins:{legend:{display:false}},interaction:{intersect:false,mode:'index'},
- scales:{x:{...axis,ticks:{...axis.ticks,maxTicksLimit:10}},y:axis}}}):null;
-
-function renderMarket(){
- if(!per.length) return;
- const s=SERIES[curSeries];
- const {labels,values}=sliceWindow(curSeries,curPeriod);
- if(mChart){mChart.data.labels=labels;
- mChart.data.datasets[0].data=values;
- mChart.update();}
-
- const lastV=values[values.length-1], firstV=values[0];
- const chg=(lastV/firstV-1)*100;
- document.getElementById('mname').textContent=s.name;
- document.getElementById('mvalue').textContent=lastV.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
- const chgEl=document.getElementById('mchange');
- chgEl.textContent=(chg>=0?'+':'')+chg.toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+'% w widocznym okresie';
- chgEl.className='chg '+(chg>=0?'pos':'neg');
-
- document.querySelectorAll('.tab[data-series]').forEach(el=>el.classList.toggle('active',el.dataset.series===curSeries));
- document.querySelectorAll('.period').forEach(el=>el.classList.toggle('active',el.dataset.period===curPeriod));
-}
-
-document.querySelectorAll('.tab[data-series]').forEach(el=>{
- el.addEventListener('click',()=>{curSeries=el.dataset.series;renderMarket();});
-});
-document.querySelectorAll('.period').forEach(el=>{
- el.addEventListener('click',()=>{curPeriod=el.dataset.period;renderMarket();});
-});
-renderMarket();
-
-function setTheme(t,persist=true){
+</script>
+<script>function setTheme(t,persist=true){
  document.documentElement.setAttribute('data-theme',t);
  if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
- document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.themeBtn===t));
- if(!mChart) return;
- const c=themeAxisColors();
- mChart.options.scales.x.ticks.color=c.ticks.color;
- mChart.options.scales.x.grid.color=c.grid.color;
- mChart.options.scales.y.ticks.color=c.ticks.color;
- mChart.options.scales.y.grid.color=c.grid.color;
- mChart.update();
+ document.querySelectorAll('.theme-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.themeBtn===t);
+  b.setAttribute('aria-pressed',String(b.dataset.themeBtn===t));
+ });
 }
 document.querySelectorAll('.theme-btn').forEach(b=>{
  b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
 });
-setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);
-</script>
-
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);</script>
 </body>
 </html>

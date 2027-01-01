@@ -1,0 +1,55 @@
+<section class="savings" aria-labelledby="porownanie" hidden>
+<div class="savings-fields">
+<label>Kwota początkowa w zł
+<input id="savings-amount" type="number" value="10000" inputmode="numeric" min="100" step="100" max="1000000000" required aria-describedby="savings-help savings-error"></label>
+<label>Okres od października do października
+<select id="savings-period"></select></label>
+</div>
+<p id="savings-help">Wpisz wielokrotność 100 zł. Zmień okres, aby sprawdzić inne emisje.</p>
+<p id="savings-error" role="alert"></p>
+<div aria-live="polite" aria-atomic="true">
+<div id="savings-result">
+<dl>
+<div><dt>Spłata pożyczki w TLN</dt><dd id="savings-tln"></dd></div>
+<div><dt>Wykup obligacji EDO brutto</dt><dd id="savings-edo"></dd></div>
+<div><dt>Ten sam koszyk zakupów według CPI</dt><dd id="savings-cpi"></dd></div>
+</dl>
+<p id="savings-difference"></p>
+</div>
+</div>
+</section>
+<script type="application/json" id="savings-data">__SAVINGS_DATA__</script>
+<script>
+(()=>{
+ const byId=id=>document.getElementById('savings-'+id);
+ const data=JSON.parse(byId('data').textContent);
+ const period=byId('period'), amount=byId('amount');
+ const formatter=new Intl.NumberFormat('pl-PL',{useGrouping:'always',minimumFractionDigits:2,maximumFractionDigits:2});
+ const zloty=grosze=>formatter.format(grosze/100)+' zł';
+ for(const start of Object.keys(data).sort().reverse()){
+  period.add(new Option(start+' – '+(Number(start)+10),start));
+ }
+ function comparison(diff,base){
+  if(diff===0)return 'tyle samo co '+base;
+  return 'o '+zloty(Math.abs(diff))+(diff>0?' więcej niż ':' mniej niż ')+base;
+ }
+ function update(){
+  const valid=amount.validity.valid;
+  amount.setAttribute('aria-invalid',String(!valid));
+  byId('error').textContent=valid?'':'Podaj wielokrotność 100 zł od 100 do 1 000 000 000 zł.';
+  byId('result').hidden=!valid;
+  if(!valid)return;
+  const row=data[period.value];
+  const cents=name=>Math.round(row[name]*amount.valueAsNumber*100/row.Nominal);
+  const tln=cents('TLN'),edo=cents('EDO'),cpi=cents('CPI_GUS');
+  byId('tln').textContent=zloty(tln);
+  byId('edo').textContent=zloty(edo);
+  byId('cpi').textContent=zloty(cpi);
+  byId('difference').textContent='Pożyczkodawca otrzymałby '+comparison(tln-edo,'z obligacji')+' i '+comparison(tln-cpi,'wyniósł koszt koszyka')+'.';
+ }
+ period.addEventListener('change',update);
+ amount.addEventListener('input',update);
+ update();
+ document.querySelector('.savings').hidden=false;
+})();
+</script>

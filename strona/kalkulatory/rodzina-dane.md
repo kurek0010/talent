@@ -1,0 +1,1 @@
+Wpisy zostają na tym urządzeniu. Bez zapisu znikną po odświeżeniu strony. Plik JSON zawiera nazwy osób, kwoty i historię przelewów w postaci jawnej. Na wspólnym komputerze możesz użyć pseudonimów i przechowywać plik we własnym folderze.

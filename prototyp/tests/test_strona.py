@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from collections import Counter
 from datetime import datetime
+from decimal import Decimal
 from zoneinfo import ZoneInfo
 from fnmatch import fnmatchcase
 from html.parser import HTMLParser
@@ -28,13 +29,14 @@ BUILDER = "prototyp/src/build_strona.py"
 ARTICLE = "strona/artykuly/jak-dziala-talent.md"
 MARKER = "<!-- czytaj-dalej -->"
 EXPECTED_PAGES = {
-    "index.html", "talent_strona.html", "jak-dziala.html", "kalkulator.html",
+    "index.html", "talent_strona.html", "jak-dziala.html", "kalkulator.html", "kalkulator-rodzinny.html",
     "specyfikacja.html", "dla_agenta.html", "faq.html", "wprowadzenie.html",
     "regula_publikacyjna.html", "whitepaper.html", "pozyczka_w_talentach.html",
     "przyklady_waloryzacji.html", "tip.html", "walidacja_wag_talenta.html",
     "wyniki_kruche_gospodarki.html", "wyniki_talent_dwustronny.html",
     "wyniki_test_stulecia_usa.html", "wyscig_kandydatow.html",
-    "wyniki_finansowania.html",
+    "wyniki_finansowania.html", "mieszkanie-z-pomoca-rodziny.html",
+    "czym-jest-wartosc.html", "dlaczego-ceny-i-place.html", "pozyczanie-i-oszczedzanie.html",
 }
 # Hash navigation for the calculator is routed by JS rather than static anchors.
 CALC_FRAGMENTS = {"faktura", "pozyczka", "pozyczki-archiwalne", "rozliczenie-pozyczki"}
@@ -140,6 +142,80 @@ print(render_md('strona/metodologia/specyfikacja.md', content=text))
         self.assertIn("<code>$$N=1$$</code>", rendered)
         self.assertIn("$$N=2$$", rendered)
         self.assertIn("&#x0003C;", rendered)
+
+    def test_homepage_examples_match_public_data(self):
+        html = (self.repo / "index.html").read_text(encoding="utf-8").replace("\u00a0", " ")
+        payment = (Decimal(10000) * (Decimal("1.04") * Decimal("1.05")).sqrt()).quantize(Decimal(".01"))
+        self.assertIn(f"{payment:,.2f}".replace(",", " ").replace(".", ",") + " zł", html)
+        self.assertIn("Ceny rosną o 4%, płace o 5%", html)
+        self.assertIn("10 400 zł", html)
+        self.assertIn("10 500 zł", html)
+        self.assertIn(f"{payment - 10400:.2f}".replace(".", ",") + " zł więcej", html)
+        self.assertIn(f"{10500 - payment:.2f}".replace(".", ",") + " zł mniej", html)
+        csv_path = "materialy/badanie-finansowania/dane/konsumpcyjne/results/cohorts.csv"
+        self.assertIn(csv_path, Page(self.repo / "index.html").links)
+        sums = {}
+        with (self.repo / csv_path).open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream):
+                if row["horizon_years"] == "7" and row["method"] in {"tln_0", "bank_fixed_gt5y_cap"}:
+                    sums.setdefault(row["start"], {})[row["method"]] = Decimal(row["sum_pln"])
+        diff = {m: v["tln_0"] - v["bank_fixed_gt5y_cap"] for m, v in sums.items()}
+        self.assertEqual(len(diff), 15)
+        self.assertEqual([m for m, d in diff.items() if d >= 0], ["2019-01"])
+        self.assertIn("14 z 15", html)
+        self.assertIn(f"o {round(diff['2019-01'])} zł wyższa", html)
+
+    def test_family_book_uses_shared_rate_table_and_theme_header(self):
+        def rates(filename):
+            html = (self.repo / filename).read_text(encoding="utf-8")
+            self.assertIn('data-theme-btn="sepia"', html.split("</header>")[0])
+            self.assertNotIn('data-theme-btn=', html.split("<footer")[1].split("</footer>")[0])
+            return json.loads(re.search(r'<script [^>]*id="contract-rates">(.*?)</script>', html, re.S)[1])
+        self.assertEqual(rates("kalkulator.html"), rates("kalkulator-rodzinny.html"))
+        for name in ("index.html", "kalkulator.html", "mieszkanie-z-pomoca-rodziny.html", "faq.html"):
+            self.assertIn("kalkulator-rodzinny.html", Page(self.repo / name).links)
+        home = (self.repo / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(home.count("Kiedy ceny rosną szybciej niż wynagrodzenia,"), 1)
+        self.assertIn("Wartość Talentu wynika ze zmian cen i przeciętnych wynagrodzeń, obliczanych według jawnej reguły.", home)
+        self.assertIn('id="przyklad"', (self.repo / "kalkulator-rodzinny.html").read_text(encoding="utf-8"))
+
+    def test_savings_series_matches_gross_bonds(self):
+        article = self.repo / "pozyczanie-i-oszczedzanie.html"
+        html = article.read_text(encoding="utf-8")
+        data = json.loads(re.search(r'<script [^>]*id="savings-data">(.*?)</script>', html, re.S)[1])
+        table = "materialy/badanie-finansowania/dane/obligacje/wyniki_edo_10l.csv"
+        expected = {}
+        with (self.repo / table).open(encoding="utf-8", newline="") as file:
+            for row in csv.DictReader(file):
+                scenario = row["scenario"]
+                if row["matched_basis"] == "gross_bond" and scenario in {"Nominal", "TLN", "EDO", "CPI_GUS"}:
+                    expected.setdefault(row["start"], {})[scenario] = float(row["sum_receipts"])
+        self.assertEqual(expected, data)
+        self.assertEqual(len(data), 13)
+        self.assertEqual(sum(r["TLN"] > r["CPI_GUS"] for r in data.values()), 13)
+        self.assertEqual(sum(r["TLN"] > r["EDO"] for r in data.values()), 5)
+        self.assertEqual(sum(r["TLN"] < r["EDO"] for r in data.values()), 8)
+        home = Page(self.repo / "index.html")
+        self.assertIn("pozyczanie-i-oszczedzanie.html#porownanie", home.links)
+        self.assertIn("mieszkanie-z-pomoca-rodziny.html", home.links)
+        self.assertIn(table, home.links)
+        self.assertIn(table, Page(article).links)
+
+    def test_pilot_reproduces_without_prototype(self):
+        pilot = self.repo / "materialy/pilot-skladnikow"
+        with tempfile.TemporaryDirectory() as working:
+            for name in ("analiza.py", "dane.csv"):
+                shutil.copyfile(pilot / name, Path(working) / name)
+            result = subprocess.run([sys.executable, "-I", "analiza.py"], cwd=working,
+                                    capture_output=True, text=True, check=True).stdout
+        self.assertEqual(result, (pilot / "wyniki.txt").read_text(encoding="utf-8"))
+        main = result.split("Roczne zmiany dochodu")[0]
+        self.assertIn("Dochód GUS 51", main)
+        self.assertIn("TLN | 1.13 | 0.06", main)
+        self.assertIn("CPI | 2.18 | 0.05", main)
+        variants = re.findall(r"^.+? (?:5|10|20)% [|] ([0-9.]+)", main, re.M)
+        self.assertEqual(len(variants), 24)
+        self.assertTrue(all(float(score) > 1.13 for score in variants))
 
     def test_internal_links_and_unique_ids(self):
         parsed = {name: Page(self.repo / name) for name in self.outputs}
@@ -266,6 +342,7 @@ print(render_md('strona/metodologia/specyfikacja.md', content=text))
         home = embedded('index.html')
         calc = embedded('kalkulator.html')
         self.assertEqual(home, calc)
+        self.assertEqual(home, embedded('kalkulator-rodzinny.html'))
         self.assertEqual(home['firstMonth'], '2027-01')
         self.assertEqual(home['publications'], registry['publications'])
         current_month = datetime.now(ZoneInfo('Europe/Warsaw')).strftime('%Y-%m')

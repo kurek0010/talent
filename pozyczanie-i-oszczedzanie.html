@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+ try{
+  var t=localStorage.getItem('tln-theme');
+  if(t!=='dark'&&t!=='sepia'&&t!=='light') t='sepia';
+  document.documentElement.setAttribute('data-theme',t);
+ }catch(e){document.documentElement.setAttribute('data-theme','sepia');}
+})();
+</script>
+<title>Pożyczanie i oszczędzanie — dwie strony tej samej umowy — Talent (TLN)</title>
+<style>
+:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#aab4be;--ac:#d4a017;--border:#2a323c}
+:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#695a44;--ac:#855311;--border:#ded0b0}
+:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#885709;--border:#e2ded4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:17px/1.65 Georgia,serif;padding:24px;max-width:830px;margin:0 auto;transition:background-color .2s,color .2s}
+h1{font-size:1.6em;margin:0 0 14px}
+h2{font-size:1.2em;margin:28px 0 10px;color:var(--ac)}
+h3{font-size:1.05em;margin:18px 0 8px}
+p,li{margin:0 0 10px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--card);border-radius:6px;padding:1px 6px}
+pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);padding:14px 16px;overflow-x:auto;margin:0 0 14px}
+pre code{background:none;padding:0}
+math{font-size:1.04em}
+math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
+@media(max-width:640px){body{padding:16px}}
+.table-wrap{max-width:100%;overflow-x:auto;margin-bottom:16px}
+body{overflow-wrap:anywhere}
+h2,h3{scroll-margin-top:16px}
+h2:target,h3:target{border-left:3px solid var(--ac);padding-left:12px}
+table{overflow-wrap:normal;border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:normal}
+a{color:var(--ac)}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+em{color:var(--mut)}
+blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut);margin:0 0 12px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.top{font-size:.9em;margin:0}
+.theme-switch{display:flex;gap:6px;flex-shrink:0}
+.theme-btn{background:var(--border);color:var(--mut);border:1px solid transparent;border-radius:6px;padding:5px 11px;font:.8em/1.2 Georgia,serif;cursor:pointer;white-space:nowrap}
+.theme-btn:hover{color:var(--tx)}
+.theme-btn.active{border-color:var(--ac);color:var(--ac)}
+.gen{color:var(--mut);font-size:.78em;border-top:1px solid var(--border);margin-top:30px;padding-top:12px}
+.savings{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:clamp(14px,3vw,24px);margin:16px 0;font:1rem/1.45 Arial,sans-serif}
+.savings-fields{display:grid;grid-template-columns:1fr 1.4fr;gap:12px 20px}
+.savings label{font-size:.875rem;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0;font-weight:600}
+.savings :is(input,select){min-height:44px;width:100%;border-radius:6px;border:1px solid var(--border);color:var(--tx);background:var(--bg);padding:10px;font:1rem Arial,sans-serif}
+.savings :focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+#savings-help{font-size:.85rem;color:var(--mut);margin:8px 0 0}
+#savings-error{font-weight:bold;margin:12px 0 0;color:var(--ac)}
+#savings-error:empty{display:none}
+.savings dl{margin:18px 0 14px}
+.savings dl div{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+.savings dl div:first-child{color:var(--ac);font-weight:bold;border-top:1px solid var(--border)}
+.savings dd{font:1.28rem Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.savings dl div:first-child dd{font-weight:bold}
+#savings-difference{margin:0;font:1.05rem/1.5 Georgia,serif}
+@media(max-width:620px){.savings-fields{grid-template-columns:1fr}.savings dl div{flex-direction:column;align-items:start}.savings dt{font-size:.94rem}}
+</style>
+</head>
+<body>
+<div class="topbar">
+<p class="top"><a href="index.html">← strona główna Talentu</a></p>
+<div class="theme-switch" role="group" aria-label="Wybierz motyw strony">
+<button class="theme-btn" data-theme-btn="dark">Ciemny</button>
+<button class="theme-btn" data-theme-btn="sepia">Sepia</button>
+<button class="theme-btn" data-theme-btn="light">Jasny</button>
+</div>
+</div>
+<h1>Pożyczanie i oszczędzanie — dwie strony tej samej umowy</h1>
+<p>Kiedy mama przekazuje Oli część oszczędności na mieszkanie, <strong>ta sama kwota jest długiem Oli i należnością mamy</strong>. Dla Oli liczy się to, czy udźwignie kolejne spłaty. Mama myśli o tym, na co wystarczy jej zwrot za kilka lat. Obie mogą sprawdzać ten sam zapis w TLN.</p>
+<p><a href="mieszkanie-z-pomoca-rodziny.html">Historia Oli, mamy i brata</a> · <a href="#porownanie">Przejdź do porównania z obligacjami</a></p>
+<h2>Biorę pożyczkę. Ile będę oddawać?</h2>
+<p>Dla Oli naturalnym punktem odniesienia jest kredyt bankowy. Przy porównaniu tej samej kwoty i czasu spłaty warto sprawdzić pierwszą ratę, najwyższą ratę, sumę wpłat i pozostały dług. Nawet przy niewielkiej pierwszej racie późniejsze przelewy mogą być wysokie.</p>
+<p>W badaniu 15 siedmioletnich pożyczek na 50 000 zł w 14 przypadkach suma rat w TLN była niższa niż w modelu bankowym. Przy starcie w styczniu 2019 r. była o 456,99 zł wyższa. Wariant TLN był bez dodatkowych odsetek, bankowy uwzględniał oprocentowanie. Na różnicę wpłynęły więc także warunki finansowania.</p>
+<p><a href="kalkulator.html#pozyczki-archiwalne">Porównaj raty dla własnej kwoty i oprocentowania</a> · <a href="wyniki_finansowania.html#siedem-lat">Założenia i wyniki badania</a></p>
+<h2>Pożyczam swoje oszczędności. Ile za nie kupię?</h2>
+<p>Mama mogłaby kupić dziesięcioletnie obligacje skarbowe EDO. Mogłaby też udzielić pożyczki rozliczanej według Talentu. W drugim przypadku jej oszczędności mają postać należności od konkretnej osoby. Samo przeliczenie pieniędzy na TLN nie przynosi dochodu.</p>
+<p>Porównajmy obie możliwości dla <strong>jednej wypłaty po dziesięciu latach</strong>. Zakładamy terminowy zwrot całej pożyczki bez odsetek i opłat oraz wykup obligacji w terminie. Pokazujemy kwoty brutto przed podatkiem. Trzeci wiersz mówi, ile na koniec kosztowałby ten sam koszyk zakupów według wskaźnika cen konsumpcyjnych GUS.</p>
+<h2 id="porownanie">Ile wróciłoby po 10 latach?</h2>
+<p>Porównaj jednorazową spłatę pożyczki w TLN z wykupem dziesięcioletnich obligacji skarbowych EDO. Obie kwoty podajemy przed podatkiem. W historii Oli spłat było kilka, więc tam każdą wpłatę liczymy osobno.</p>
+<section class="savings" aria-labelledby="porownanie" hidden>
+<div class="savings-fields">
+<label>Kwota początkowa w zł
+<input id="savings-amount" type="number" value="10000" inputmode="numeric" min="100" step="100" max="1000000000" required aria-describedby="savings-help savings-error"></label>
+<label>Okres od października do października
+<select id="savings-period"></select></label>
+</div>
+<p id="savings-help">Wpisz wielokrotność 100 zł. Zmień okres, aby sprawdzić inne emisje.</p>
+<p id="savings-error" role="alert"></p>
+<div aria-live="polite" aria-atomic="true">
+<div id="savings-result">
+<dl>
+<div><dt>Spłata pożyczki w TLN</dt><dd id="savings-tln"></dd></div>
+<div><dt>Wykup obligacji EDO brutto</dt><dd id="savings-edo"></dd></div>
+<div><dt>Ten sam koszyk zakupów według CPI</dt><dd id="savings-cpi"></dd></div>
+</dl>
+<p id="savings-difference"></p>
+</div>
+</div>
+</section>
+<script type="application/json" id="savings-data">{"2004": {"CPI_GUS": 12638.12678168, "EDO": 18408.0, "Nominal": 10000.0, "TLN": 14454.09252935}, "2005": {"CPI_GUS": 12352.02745493, "EDO": 15897.0, "Nominal": 10000.0, "TLN": 14226.43044008}, "2006": {"CPI_GUS": 12181.14960476, "EDO": 16145.0, "Nominal": 10000.0, "TLN": 14103.4602101}, "2007": {"CPI_GUS": 12074.71237521, "EDO": 16412.0, "Nominal": 10000.0, "TLN": 13908.17077056}, "2008": {"CPI_GUS": 11796.59999804, "EDO": 16029.0, "Nominal": 10000.0, "TLN": 13628.06401963}, "2009": {"CPI_GUS": 11727.94859165, "EDO": 15736.0, "Nominal": 10000.0, "TLN": 13606.17185416}, "2010": {"CPI_GUS": 11762.17412256, "EDO": 15988.0, "Nominal": 10000.0, "TLN": 13707.17948465}, "2011": {"CPI_GUS": 12044.10542943, "EDO": 15855.0, "Nominal": 10000.0, "TLN": 14128.1630623}, "2012": {"CPI_GUS": 13733.0757266, "EDO": 15436.0, "Nominal": 10000.0, "TLN": 15635.50881091}, "2013": {"CPI_GUS": 14523.2725442, "EDO": 15946.0, "Nominal": 10000.0, "TLN": 16718.01540399}, "2014": {"CPI_GUS": 15341.4850819, "EDO": 17415.0, "Nominal": 10000.0, "TLN": 17960.16336905}, "2015": {"CPI_GUS": 15882.22221973, "EDO": 18012.0, "Nominal": 10000.0, "TLN": 18644.86137702}, "2016": {"CPI_GUS": 16471.04208158, "EDO": 18527.0, "Nominal": 10000.0, "TLN": 18885.64181051}}</script>
+<script>
+(()=>{
+ const byId=id=>document.getElementById('savings-'+id);
+ const data=JSON.parse(byId('data').textContent);
+ const period=byId('period'), amount=byId('amount');
+ const formatter=new Intl.NumberFormat('pl-PL',{useGrouping:'always',minimumFractionDigits:2,maximumFractionDigits:2});
+ const zloty=grosze=>formatter.format(grosze/100)+' zł';
+ for(const start of Object.keys(data).sort().reverse()){
+  period.add(new Option(start+' – '+(Number(start)+10),start));
+ }
+ function comparison(diff,base){
+  if(diff===0)return 'tyle samo co '+base;
+  return 'o '+zloty(Math.abs(diff))+(diff>0?' więcej niż ':' mniej niż ')+base;
+ }
+ function update(){
+  const valid=amount.validity.valid;
+  amount.setAttribute('aria-invalid',String(!valid));
+  byId('error').textContent=valid?'':'Podaj wielokrotność 100 zł od 100 do 1 000 000 000 zł.';
+  byId('result').hidden=!valid;
+  if(!valid)return;
+  const row=data[period.value];
+  const cents=name=>Math.round(row[name]*amount.valueAsNumber*100/row.Nominal);
+  const tln=cents('TLN'),edo=cents('EDO'),cpi=cents('CPI_GUS');
+  byId('tln').textContent=zloty(tln);
+  byId('edo').textContent=zloty(edo);
+  byId('cpi').textContent=zloty(cpi);
+  byId('difference').textContent='Pożyczkodawca otrzymałby '+comparison(tln-edo,'z obligacji')+' i '+comparison(tln-cpi,'wyniósł koszt koszyka')+'.';
+ }
+ period.addEventListener('change',update);
+ amount.addEventListener('input',update);
+ update();
+ document.querySelector('.savings').hidden=false;
+})();
+</script>
+
+
+<p>Dla 10 000 zł od października 2016 do października 2026 r. spłata według TLN wyniosłaby około <strong>18 886 zł</strong>, a z obligacji wróciłoby <strong>18 527 zł</strong>. Dziesięć lat od października 2004 r. dało odwrotny wynik. Odpowiednie kwoty to <strong>14 454 zł</strong> i <strong>18 408 zł</strong>.</p>
+<p>W 8 z 13 okresów więcej przyniosły obligacje, w pozostałych 5 wyższa była spłata według TLN. We wszystkich 13 wystarczyłaby na więcej niż początkowy koszyk zakupów. Okresy zachodzą na siebie, a wynik w przyszłości może być inny. W szerszym badaniu krótkich okresów realna wartość należności w TLN spadła w 33 z 359 rocznych porównań.</p>
+<h2>Ile trzeba mieć pod ręką?</h2>
+<p>Gdy brat potrzebuje gotówki na remont, znaczenie ma również to, czy Ola może zapłacić już dziś. Nawet dokładnie policzona należność nie gwarantuje pieniędzy w terminie. Pożyczkobiorca może opóźnić spłatę lub nie oddać części kapitału. Z kolei przy wcześniejszym wykupie obligacji znaczenie mają warunki konkretnej emisji i opłaty. Kwoty w tabeli nie uwzględniają tych różnic ani indywidualnych podatków.</p>
+<h2>Jak sprawdzić wynik?</h2>
+<p>W <a href="materialy/badanie-finansowania/dane/obligacje/wyniki_edo_10l.csv">tabeli źródłowej EDO (CSV)</a> znajdź rok początkowy w kolumnie <code>start</code> i wybierz <code>matched_basis = gross_bond</code>. Dla wariantów <code>TLN</code>, <code>EDO</code> i <code>CPI_GUS</code> pomnóż wartość <code>sum_receipts</code> przez swoją kwotę podzieloną przez 10 000. Kalkulator zaokrągla każdy wynik do grosza. Wartości historyczne TLN są rekonstrukcją. Reguła kursu znanego przed początkiem miesiąca obowiązuje od stycznia 2027 r.</p>
+<p><a href="wyniki_finansowania.html#obligacje">Pełne badanie i wykres</a> · <a href="https://www.obligacjeskarbowe.pl/listy-emisyjne/">Listy emisyjne Ministerstwa Finansów</a> · <a href="https://www.obligacjeskarbowe.pl/oferta/obligacje-10-letnie-edo/">Jak działają obligacje EDO</a> · <a href="jak-dziala.html">Jak działa Talent</a></p>
+<p class="gen"><a href="index.html#metoda">Metoda i źródła</a> · <a href="kalkulator.html">Kalkulator</a> · <a id="source-text" href="https://github.com/kurek0010/talent/blob/main/strona/artykuly/pozyczanie-i-oszczedzanie.md">Tekst źródłowy w repozytorium</a></p>
+<script>function setTheme(t,persist=true){
+ document.documentElement.setAttribute('data-theme',t);
+ if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
+ document.querySelectorAll('.theme-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.themeBtn===t);
+  b.setAttribute('aria-pressed',String(b.dataset.themeBtn===t));
+ });
+}
+document.querySelectorAll('.theme-btn').forEach(b=>{
+ b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
+});
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);
+if(location.protocol==='file:'){
+ const source=document.getElementById('source-text');
+ source.href='strona/artykuly/pozyczanie-i-oszczedzanie.md';
+ source.textContent='Tekst źródłowy (Markdown)';
+}
+</script>
+</body>
+</html>

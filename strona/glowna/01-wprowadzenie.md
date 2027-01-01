@@ -1,5 +1,7 @@
-# Talent (TLN) – wspólna miara wartości umów
+# Wspólna miara wartości
 
-Talent to jednostka rozliczeniowa, która pozwala przeliczać kwotę zobowiązania wraz ze zmianami cen i przeciętnych wynagrodzeń. Strony dobrowolnie uzgadniają tę regułę, a płatność nadal odbywa się w złotych.
+Kiedy ceny rosną szybciej niż wynagrodzenia, pożyczkodawca przyjmuje na siebie część skutków spadku płac realnych. Kiedy wynagrodzenia rosną szybciej niż ceny, uczestniczy we wzroście płac realnych.
 
-Reguła, dane i obliczenia są publiczne.
+Pożyczkodawca i pożyczkobiorca korzystają z jednej, publicznie dostępnej miary wartości, która uwzględnia interesy obu stron w zmieniających się warunkach gospodarczych.
+
+Wartość Talentu wynika ze zmian cen i przeciętnych wynagrodzeń, obliczanych według jawnej reguły.

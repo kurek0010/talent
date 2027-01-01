@@ -1,5 +1,5 @@
-# Kalkulator waloryzacji umowy
+# Kalkulator umowy
 
-Wybierz rodzaj rozliczenia i wprowadź kwotę oraz miesiące. Możesz porównać dawne rozliczenia lub śledzić saldo pożyczki po rzeczywiście dokonanych wpłatach. Od stycznia 2027 r. wartość ogłoszona w danym miesiącu obowiązuje przez cały następny miesiąc.
+Do końca 2026 r. pokazujemy symulacje historyczne. Od stycznia 2027 r. stosujemy kurs ustalony przed początkiem miesiąca. [Jak ustalamy kurs?](../metodologia/regula_publikacyjna.md#kurs)
 
-Do grudnia 2026 r. włącznie korzystamy z dotychczasowych odczytów historycznych przypisanych do miesięcy obserwacji. To wyniki retrospektywne, które nie odtwarzają automatycznie wartości faktycznie znanych stronom w przeszłości.
+[Rozlicz pożyczki w rodzinie](rodzina.md) · [Porównaj oszczędności z obligacjami](../artykuly/pozyczanie-i-oszczedzanie.md#porownanie)

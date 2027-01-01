@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+ try{
+  var t=localStorage.getItem('tln-theme');
+  if(t!=='dark'&&t!=='sepia'&&t!=='light') t='sepia';
+  document.documentElement.setAttribute('data-theme',t);
+ }catch(e){document.documentElement.setAttribute('data-theme','sepia');}
+})();
+</script>
+<title>Mieszkanie z pomocą rodziny — Talent (TLN)</title>
+<style>
+:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#aab4be;--ac:#d4a017;--border:#2a323c}
+:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#695a44;--ac:#855311;--border:#ded0b0}
+:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#885709;--border:#e2ded4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:17px/1.65 Georgia,serif;padding:24px;max-width:830px;margin:0 auto;transition:background-color .2s,color .2s}
+h1{font-size:1.6em;margin:0 0 14px}
+h2{font-size:1.2em;margin:28px 0 10px;color:var(--ac)}
+h3{font-size:1.05em;margin:18px 0 8px}
+p,li{margin:0 0 10px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--card);border-radius:6px;padding:1px 6px}
+pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);padding:14px 16px;overflow-x:auto;margin:0 0 14px}
+pre code{background:none;padding:0}
+math{font-size:1.04em}
+math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
+@media(max-width:640px){body{padding:16px}}
+.table-wrap{max-width:100%;overflow-x:auto;margin-bottom:16px}
+body{overflow-wrap:anywhere}
+h2,h3{scroll-margin-top:16px}
+h2:target,h3:target{border-left:3px solid var(--ac);padding-left:12px}
+table{overflow-wrap:normal;border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:normal}
+a{color:var(--ac)}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+em{color:var(--mut)}
+blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut);margin:0 0 12px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.top{font-size:.9em;margin:0}
+.theme-switch{display:flex;gap:6px;flex-shrink:0}
+.theme-btn{background:var(--border);color:var(--mut);border:1px solid transparent;border-radius:6px;padding:5px 11px;font:.8em/1.2 Georgia,serif;cursor:pointer;white-space:nowrap}
+.theme-btn:hover{color:var(--tx)}
+.theme-btn.active{border-color:var(--ac);color:var(--ac)}
+.gen{color:var(--mut);font-size:.78em;border-top:1px solid var(--border);margin-top:30px;padding-top:12px}
+
+.family-history table{margin:0;font-variant-numeric:tabular-nums}
+.family-history td{vertical-align:middle}
+.family-history tr:last-child{background:var(--card)}
+@media(max-width:500px){
+ .family-history table{font: .85rem/1.45 Arial,sans-serif}
+ .family-history th,.family-history td{padding:8px 4px}
+ .family-history th{color:var(--tx);font-weight:bold}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+<p class="top"><a href="index.html">← strona główna Talentu</a></p>
+<div class="theme-switch" role="group" aria-label="Wybierz motyw strony">
+<button class="theme-btn" data-theme-btn="dark">Ciemny</button>
+<button class="theme-btn" data-theme-btn="sepia">Sepia</button>
+<button class="theme-btn" data-theme-btn="light">Jasny</button>
+</div>
+</div>
+<h1>Mieszkanie z pomocą rodziny</h1>
+<p>Oli brakuje 100 000 zł do zakupu mieszkania. Mama może pożyczyć jej 60 000 zł, a brat pozostałe 40 000 zł. Dzięki temu Ola kupi mieszkanie bez kredytu bankowego. Pieniądze od bliskich będzie musiała oddać.</p>
+<p>Mama odkładała na emeryturę. Brat z żoną planują remont, ale jeszcze nie wiedzą, kiedy ruszą z pracami. Każde z nich zastanawia się, ile będą warte zwrócone pieniądze. Ola z kolei chciałaby wiedzieć, po której wpłacie będzie mogła powiedzieć „jesteśmy rozliczeni”.</p>
+<h2>Jedno mieszkanie, dwie pożyczki</h2>
+<p><a href="kalkulator-rodzinny.html#przyklad">Wypróbuj przykład Oli w kalkulatorze</a> · <a href="kalkulator-rodzinny.html">Wpisz własne pożyczki</a></p>
+<p>Wszyscy korzystają z tego samego indeksu. Mama i brat przelewają złote. Ola dzieli kwotę każdego przelewu przez kurs z miesiąca wypłaty i zapisuje osobno, ile Talentów ma oddać każdemu z nich.</p>
+<p>W tym przykładzie 1 TLN odpowiada na początku 5,00 zł. Mama pożycza równowartość <strong>12 000 TLN</strong>, a brat <strong>8 000 TLN</strong>. Przyjmujemy przykładowe kursy, brak odsetek i opłat oraz możliwość wcześniejszych spłat w częściach.</p>
+<h2>Najpierw brat potrzebuje pieniędzy</h2>
+<p>Po roku brat dzwoni, że znalazł ekipę remontową. Ola ma do dyspozycji 10 400 zł. Przy kursie 5,20 zł za TLN to 2 000 TLN. Przelewa całość bratu. Zostaje jej do oddania 6 000 TLN bratu i nadal 12 000 TLN mamie.</p>
+<p>Rok później mama potrzebuje pieniędzy na wymianę pieca. Kurs spadł do 5,10 zł. Ola przelewa mamie 15 300 zł, czyli spłaca 3 000 TLN. W trzecim roku ma już środki na zamknięcie obu pożyczek.</p>
+<div class="family-history">
+<div class="table-wrap" role="region" aria-label="Tabela" tabindex="0"><table>
+<thead>
+<tr>
+<th>Wpłata Oli</th>
+<th style="text-align: right;">Dług wobec mamy</th>
+<th style="text-align: right;">Dług wobec brata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Przy zakupie</td>
+<td style="text-align: right;">12 000 TLN</td>
+<td style="text-align: right;">8 000 TLN</td>
+</tr>
+<tr>
+<td>Po roku<br>Bratu 10 400 zł</td>
+<td style="text-align: right;">12 000 TLN</td>
+<td style="text-align: right;">6 000 TLN</td>
+</tr>
+<tr>
+<td>Po dwóch latach<br>Mamie 15 300 zł</td>
+<td style="text-align: right;">9 000 TLN</td>
+<td style="text-align: right;">6 000 TLN</td>
+</tr>
+<tr>
+<td>Po trzech latach<br>Mamie 49 500 zł</td>
+<td style="text-align: right;"><strong>0 TLN</strong></td>
+<td style="text-align: right;">6 000 TLN</td>
+</tr>
+<tr>
+<td>W tym samym miesiącu<br>Bratu 33 000 zł</td>
+<td style="text-align: right;"><strong>0 TLN</strong></td>
+<td style="text-align: right;"><strong>0 TLN</strong></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Przy ostatnich przelewach 1 TLN odpowiada 5,50 zł. Mama otrzymała łącznie 64 800 zł, brat 43 400 zł. Ola oddała <strong>108 200 zł</strong>. Różnica względem pożyczonych 100 000 zł wynika ze zmian kursu i terminów wpłat.</p>
+<p><strong>Wdzięczność może zostać na całe życie. Dług ma konkretny koniec.</strong> W niedzielę mama wpada do Oli na obiad, bo Ola ją zaprosiła.</p>
+<h2>A gdy za kilka lat pomocy będzie potrzebował brat?</h2>
+<p>Wtedy to Ola może pożyczyć mu swoje oszczędności. Powstanie nowa pożyczka z własną datą, kwotą i saldem. Tak samo mogą sobie pomagać zaprzyjaźnione rodziny. Jedna wprowadza się do mieszkania, a pozostałe widzą, ile jej pożyczyły i co już do nich wróciło. Taki zapis może ułatwić pierwszą rozmowę o pieniądzach, zwłaszcza gdy dotąd nikt nie chciał o nie prosić.</p>
+<p>Ola może też pomóc komuś, zanim sama spłaci mieszkanie. <a href="kalkulator-rodzinny.html#przyklad-osoby">Zobacz, ile ma do oddania i do odzyskania, gdy pożyczy siostrze 5 200 zł</a>.</p>
+<p>Elastyczność wynika z warunków każdej pożyczki. Warto zapisać termin końcowy, ewentualne raty obowiązkowe, zasady wcześniejszych wpłat i sposób postępowania, gdy ktoś pilnie potrzebuje pieniędzy. Nawet jeśli Ola wpłaci całą dostępną kwotę bratu, nadal powinna dotrzymać terminu spłaty mamie. Samo saldo nie sprawi też, że Ola będzie miała gotówkę akurat w dniu rozpoczęcia remontu.</p>
+<h2>Jak prowadzić taki zapis?</h2>
+<ol>
+<li>Dla każdej osoby prowadź osobną historię. Zapisz datę wypłaty, kwotę w złotych, wersję indeksu, kurs i wynik przeliczenia na TLN.</li>
+<li>Przy każdej spłacie podziel wpłacone złote przez kurs z miesiąca wpłaty. Odejmij otrzymaną liczbę TLN od długu wobec odbiorcy przelewu.</li>
+<li>Zachowuj potwierdzenia przelewów i udostępniaj drugiej osobie aktualne saldo. Po ostatniej wpłacie potwierdźcie zamknięcie pożyczki.</li>
+</ol>
+<p><a href="kalkulator-rodzinny.html">Kalkulator rodzinny</a> prowadzi te rozliczenia dla wielu osób. Każda pożyczka ma swój numer. Po każdej wpłacie możesz sprawdzić, kto komu i ile jeszcze ma oddać. Twoje rozliczenia korzystają z <a href="regula_publikacyjna.html#kurs">kursów projektu</a>. Tylko w trybie „Przykład Oli” używamy kursów z tej opowieści.</p>
+<p>Indeks uwzględnia ceny i przeciętne płace. Gdy płace zostają w tyle za cenami, zwrócone pieniądze mogą wystarczyć na mniej zakupów. Istnieje też ryzyko opóźnienia lub braku spłaty. <a href="pozyczanie-i-oszczedzanie.html">Jak spojrzeć na pożyczkę z perspektywy oszczędzającego?</a></p>
+<p>Przed przekazaniem środków sprawdź <a href="wprowadzenie.html#ograniczenia">ograniczenia prawne waloryzacji</a> i <a href="https://podatki.gov.pl/poradniki-i-informatory/pozyczka-miedzy-czlonkami-najblizszej-rodziny-zwolnienie-od-podatku-pcc">warunki zwolnienia z PCC dla najbliższej rodziny opisane przez Ministerstwo Finansów</a>. Przy pożyczkach między znajomymi zasady podatkowe mogą być inne.</p>
+<p><a href="index.html#rodzina">Wróć do podziału wpłaty Oli</a></p>
+<p class="gen"><a href="index.html#metoda">Metoda i źródła</a> · <a href="kalkulator.html">Kalkulator</a> · <a id="source-text" href="https://github.com/kurek0010/talent/blob/main/strona/artykuly/mieszkanie-z-pomoca-rodziny.md">Tekst źródłowy w repozytorium</a></p>
+<script>function setTheme(t,persist=true){
+ document.documentElement.setAttribute('data-theme',t);
+ if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
+ document.querySelectorAll('.theme-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.themeBtn===t);
+  b.setAttribute('aria-pressed',String(b.dataset.themeBtn===t));
+ });
+}
+document.querySelectorAll('.theme-btn').forEach(b=>{
+ b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
+});
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);
+if(location.protocol==='file:'){
+ const source=document.getElementById('source-text');
+ source.href='strona/artykuly/mieszkanie-z-pomoca-rodziny.md';
+ source.textContent='Tekst źródłowy (Markdown)';
+}
+</script>
+</body>
+</html>

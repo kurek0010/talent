@@ -32,7 +32,7 @@ Ceny spadają o 4%, a przeciętne wynagrodzenia rosną o 6%.
 | Waloryzacja cenami | 9 600,00 zł |
 | Waloryzacja Talentem | 10 087,62 zł |
 
-## Płace spadają, ceny rosną
+## Płace spadają, ceny rosną {#spadek-plac}
 
 Przeciętne wynagrodzenia spadają o 8%, a ceny rosną o 3%.
 

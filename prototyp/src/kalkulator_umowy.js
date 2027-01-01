@@ -131,6 +131,11 @@
       output('contract-invoice-meta',`${todayInfo()} Symulacja za ${monthLabel(a)} → ${monthLabel(b)}. ${periodInfo(a,b)} ${preview?[row.from,row.to].filter(r=>r?.status==='preview').map(r=>awaiting(r.requestedMonth)).join(' ')+' '+previewInfo([row.from,row.to].filter(r=>r?.status==='preview')):row.status!=='known'?'Brak pełnych odczytów.':''}`);
       output('contract-nominal',currency(row.nominal));output('contract-cpi',currency(row.cpi));output('contract-talent',currency(row.talent));
       output('contract-talent-readings',row.talent==null?'Brak odczytu potrzebnego do przeliczenia.':`Podstawa rozliczenia: ${rateInfo(row.from)} → ${rateInfo(row.to)}.`);
+      // Ten sam wynik w groszach co na karcie. Formatowanie nie przelicza płatności.
+      const equation=(key,scale,total)=>total==null?'Brak danych':
+        `${currency(row.nominal)} × ${rateFormat.format(row.to[key]/scale)} ÷ ${rateFormat.format(row.from[key]/scale)} ≈ ${currency(total)}`;
+      output('invoice-proof-tln','TLN · '+equation('anchor',100000,row.talent));
+      output('invoice-proof-cpi','CPI · '+equation('price',1000,row.cpi));
       const bond=C.bondValue(market,amount,a,b);
       output('contract-bond',currency(bond.total));
       output('contract-bond-details',bond.missing?`Brak stopy 3M za ${monthLabel(bond.missing)}.`:`${bond.days} dni. ${bond.annualRate==null?'':`Średnie roczne oprocentowanie ${Number(bond.annualRate).toLocaleString('pl-PL',{maximumFractionDigits:2})}%. `}Odsetki: ${currency(bond.interest)}.`);

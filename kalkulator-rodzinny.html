@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="talent-anchor" content="2026-11">
+<meta name="talent-published-on" content="2026-12-25">
+<script>
+(function(){
+ try{
+  var t=localStorage.getItem('tln-theme');
+  if(t!=='dark'&&t!=='sepia'&&t!=='light') t='sepia';
+  document.documentElement.setAttribute('data-theme',t);
+ }catch(e){document.documentElement.setAttribute('data-theme','sepia');}
+})();
+</script>
+<title>Kalkulator rodzinny — Talent (TLN)</title>
+<meta name="description" content="Prototyp wspólnego standardu rozliczania umów w PLN oparty na zmianach cen i przeciętnych wynagrodzeń.">
+<meta property="og:title" content="Kalkulator rodzinny — Talent (TLN)">
+<meta property="og:description" content="Indeks Talentu dla Polski, przelicznik oraz metoda waloryzacji opartej na cenach i wynagrodzeniach.">
+<meta property="og:type" content="website">
+<style>
+:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#aab4be;--ac:#d4a017;--pos:#4c9f70;--neg:#c0504d;--grid:#232b34;--border:#2a323c;--border-hover:#3a4550;--tint:rgba(212,160,23,.08);--tint-border:rgba(212,160,23,.35)}
+:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#695a44;--ac:#855311;--pos:#3f7d4f;--neg:#a1503d;--grid:#e9dfc4;--border:#ded0b0;--border-hover:#c9b98e;--tint:rgba(156,107,31,.10);--tint-border:rgba(156,107,31,.4)}
+:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#885709;--pos:#2e7d4f;--neg:#a83d3d;--grid:#eae7e0;--border:#e2ded4;--border-hover:#c9c2b2;--tint:rgba(168,114,11,.08);--tint-border:rgba(168,114,11,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 Georgia,serif;padding:24px 32px 48px;max-width:1120px;margin:0 auto;transition:background-color .2s,color .2s}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.theme-switch{display:flex;gap:6px;flex-shrink:0}
+.theme-btn{background:var(--grid);color:var(--mut);border:1px solid transparent;border-radius:6px;padding:5px 11px;font:.8em/1.2 Georgia,serif;cursor:pointer;white-space:nowrap}
+.theme-btn:hover{color:var(--tx)}
+.theme-btn.active{border-color:var(--ac);color:var(--ac)}
+h1{font-size:1.9em;letter-spacing:.02em}
+h1 span{color:var(--ac)}
+h2{font-size:1.15em;margin:26px 0 10px;color:var(--tx)}
+.card{background:var(--card);border-radius:10px;padding:16px 18px}
+.cap{color:var(--mut);font-size:.8em;margin:0 4px 20px}
+.foot{color:var(--mut);font-size:.85em;border-top:1px solid var(--border);padding-top:14px;margin-top:16px}
+a{color:var(--ac)}
+
+/* --- sekcja rynkowa --- */
+.panel{background:var(--card);border-radius:10px;padding:18px;min-width:0}
+.panel-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.panel-head .mname{font-size:1.05em;color:var(--tx)}
+.panel-head .mvalue{font-size:1.4em;color:var(--ac);font-variant-numeric:tabular-nums}
+.chg{font-size:.9em;font-variant-numeric:tabular-nums}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{background:var(--grid);color:var(--mut);border:none;border-radius:6px;padding:5px 10px;font:.8em/1.2 Georgia,serif;cursor:pointer}
+.tab:hover:not(.disabled){color:var(--tx)}
+.tab.active{background:var(--ac);color:#1a1400}
+.periods{display:flex;gap:6px;margin-bottom:12px}
+.period{background:none;border:1px solid var(--border);color:var(--mut);border-radius:6px;padding:4px 12px;font:.85em/1.2 Georgia,serif;cursor:pointer}
+.period:hover{color:var(--tx)}
+.period.active{border-color:var(--ac);color:var(--ac)}
+
+/* --- przelicznik --- */
+.calc{max-width:620px;border:1px solid var(--tint-border);background:var(--tint)}
+.calc-in{display:flex;gap:8px;margin-bottom:12px}
+.calc-in input{flex:1;min-width:0}
+.calc input{background:var(--bg);color:var(--tx);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font:1.05em/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
+.calc-in select{background:var(--bg);color:var(--tx);border:1px solid var(--border);border-radius:8px;padding:0 8px;font:.95em/1.2 Georgia,serif;cursor:pointer}
+.calc input:focus,.calc-in select:focus{outline:none;border-color:var(--ac)}
+.calc-out{font-size:1.7em;color:var(--ac);font-variant-numeric:tabular-nums;line-height:1.1}
+.calc-out .calc-unit{font-size:.5em;color:var(--mut);letter-spacing:.06em;margin-left:2px}
+.calc-note{color:var(--mut);font-size:.72em;margin-top:10px}
+
+.topbar{align-items:center;border-bottom:1px solid var(--border);padding-bottom:16px}
+.brand{font-size:1.25rem;font-weight:bold;text-decoration:none;color:var(--tx)}
+.brand span{color:var(--ac)}
+.topbar nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.topbar nav,.calc,.tab,.period,.cap,.foot,.status{font-family:Arial,sans-serif}
+.topbar nav a{color:var(--tx);font-size:.875rem;text-decoration:none}
+.topbar nav a:hover{text-decoration:underline}
+.section{border-top:1px solid var(--border);padding:20px 0 24px;scroll-margin-top:12px}
+.section h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin:0 0 12px}
+.section p{max-width:72ch;margin-bottom:12px}
+.panel,.read-card{border:1px solid var(--border);background:var(--card)}
+.panel,.read-card{border-radius:10px}
+.panel h3,.read-card h3{font-size:1.16rem;line-height:1.25;margin:0 0 8px}
+.panel .cap{margin:12px 0 0}
+.read-card{padding:18px}
+.read-card p{font-size:.95rem}
+.read-card ul{padding-left:18px}
+.read-card li{margin:7px 0;font-size:.92rem}
+@media(max-width:580px){body{padding:16px}}
+
+.chart-frame{position:relative;height:clamp(215px,29vw,305px)}
+.panel-head .mvalue{font-size:1.8rem;line-height:1.15}
+.panel .cap{line-height:1.5}
+@media(max-width:450px){.periods{gap:5px}.period{padding:5px 8px}.panel{padding:13px}.chart-frame{height:215px}}
+
+.contract-form{margin:16px 0}
+.contract-amount,.contract-loan-terms label{display:grid;max-width:16rem;gap:4px;font:bold .875rem/1.4 Arial,sans-serif}
+.contract-form input,.contract-form select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--tx);font:1rem Arial,sans-serif}
+.contract-date-fields:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}
+.contract-loan-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.contract-date-fields fieldset{min-width:0;border:0}
+.contract-date-fields legend{margin-bottom:4px;font:bold .875rem/1.4 Arial,sans-serif}
+.contract-date-parts{display:grid;grid-template-columns:minmax(5rem,1fr) minmax(7rem,1.4fr) minmax(4rem,.8fr);gap:6px;max-width:22rem}
+.contract-date-parts select:disabled{opacity:.55}
+:root[data-theme="dark"] input[type="date"]{color-scheme:dark}
+.contract-form button{min-height:40px;padding:8px 12px;border:1px solid var(--border-hover);border-radius:6px;background:var(--card);color:var(--tx);font:.875rem Arial,sans-serif;cursor:pointer}
+.contract-form button:disabled{opacity:.55;cursor:default}
+.contract-form button[aria-pressed="true"]{background:var(--ac);color:var(--card);border-color:var(--ac);font-weight:bold}
+:root[data-theme="light"] .contract-form button[aria-pressed="true"],:root[data-theme="sepia"] .contract-form button[aria-pressed="true"]{color:#fff}
+.contract-form :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.contract-modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.contract-form .contract-calculate{margin-top:12px;background:var(--ac);color:var(--card);border-color:var(--ac);font-weight:bold}
+:root[data-theme="light"] .contract-form .contract-calculate,:root[data-theme="sepia"] .contract-form .contract-calculate{color:#fff}
+.contract-meta{color:var(--mut);font-size:.85rem}
+.contract-meta{margin-top:8px}
+.contract-invoice-amount{font-size:1.55rem;font-variant-numeric:tabular-nums;color:var(--ac)}
+.contract-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.contract-comparison .card{min-width:0;margin:0}
+.contract-comparison h3{margin:0 0 8px;font-size:1.12rem}
+.contract-result{width:100%;max-width:640px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.contract-result th,.contract-result td{padding:7px 6px;text-align:left;border-bottom:1px solid var(--border)}
+.contract-result tbody td:nth-child(n+3),.contract-result thead th:nth-child(n+3),.contract-result tfoot td{text-align:right}
+.contract-result td{white-space:nowrap}
+.contract-result tfoot{background:var(--tint);font-weight:bold}
+#contract-status{margin:0}
+#contract-status:not(:empty){margin-bottom:12px}
+#template-notice{margin:12px 0;padding:10px 12px;border:1px solid var(--tint-border);background:var(--tint)}
+@media(max-width:740px){.contract-date-fields:not([hidden]),.contract-comparison{grid-template-columns:1fr}}
+@media(max-width:450px){.contract-result{font-size:.875rem}.contract-result th,.contract-result td{padding:6px 4px}}
+
+
+/* Miesięczne formularze i czytelne statusy rozliczeń */
+[hidden]{display:none!important}
+.month-picker{min-width:0;border:0;margin:0 0 8px}
+.month-picker legend{margin-bottom:5px;font:bold .875rem/1.4 Arial,sans-serif}
+.contract-date-parts{grid-template-columns:minmax(5rem,1fr) minmax(7rem,1.4fr) auto;max-width:25rem;align-items:center}
+.month-picker select,.month-picker button{min-width:0;min-height:44px;padding:8px;border:1px solid var(--border-hover);border-radius:7px;background:var(--bg);color:var(--tx);font:.9rem Arial,sans-serif}
+.month-picker button{cursor:pointer}
+.month-picker select:focus-visible,.month-picker button:focus-visible,.calc input:focus-visible,.calc select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.contract-modes{padding-bottom:12px;border-bottom:1px solid var(--border)}
+.contract-modes [aria-selected="true"]{font-weight:bold;background:var(--tint);border-color:var(--ac);color:var(--tx)}
+.contract-modes button{min-height:44px;flex:1}
+.contract-fields{padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:16px}
+.contract-form button{min-height:44px;margin:6px 6px 6px 0}
+.contract-form .month-today,.contract-modes button{margin:0}
+.contract-form .contract-secondary{background:var(--bg)}
+.contract-form input,.contract-form select{min-height:44px}
+.contract-amount{max-width:21rem}
+.contract-comparison .card{border:1px solid var(--border);background:var(--bg)}
+.invoice-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}
+.contract-form h3{margin:12px 0 8px}
+.result-callout{border:1px solid var(--tint-border);background:var(--tint);border-radius:8px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+.result-callout:empty{display:none}
+.result-callout p{margin:4px 0 8px}
+.result-callout dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;max-width:40rem}
+.result-callout dd{margin:0;font-variant-numeric:tabular-nums;font-weight:bold;text-align:right}
+.result-warning{border-color:var(--ac);font-weight:bold}
+.payment-entry{padding:12px;background:var(--bg);border-radius:8px}
+.loan-variant{min-width:0;max-width:100%;overflow-x:auto}
+.ledger-table{max-width:none;min-width:620px}
+.ledger-table td,.ledger-table th{vertical-align:middle}
+.ledger-table td:first-child{text-align:left}
+.ledger-table button{margin:0 3px 4px 0;padding:5px 8px}
+.contract-result td.status-cell{white-space:normal;min-width:105px}
+.hash-anchor{scroll-margin:20px;display:block;height:0}
+.calc .month-picker{margin:0 0 12px}
+.calc-note{font-size:.84rem;line-height:1.55}
+@media(max-width:740px){.contract-comparison,.invoice-comparison{grid-template-columns:1fr}.contract-modes button{flex:1 1 36%}}
+@media(max-width:440px){.contract-form{padding:12px}.contract-modes button{flex:1 1 100%;text-align:left}.contract-date-parts{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:4px}.month-picker select,.month-picker button{padding:7px 5px}.contract-loan-terms{grid-template-columns:1fr}.result-callout dl{grid-template-columns:1fr}.result-callout dd{text-align:left;margin-bottom:6px}.contract-form .contract-secondary{width:100%;margin-right:0}}
+/* Strona główna i wspólna nawigacja */
+a{text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.topbar{padding:0 0 16px}
+.brand{font-size:1.55rem;letter-spacing:-.04em}
+.topbar nav{gap:10px 15px}
+.topbar nav a{font:500 .88rem/1.4 Arial,sans-serif}
+.menu-button{display:none;min-height:44px;padding:0 12px;color:var(--tx);background:transparent;border:1px solid var(--border-hover);border-radius:8px;font:1rem Arial,sans-serif;cursor:pointer}
+.foot,.rate-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+.foot{margin:0}
+.theme-switch{align-items:center;gap:3px}
+.theme-btn{font:.82rem Arial,sans-serif;min-height:38px;padding:5px 9px;border-radius:20px;background:transparent;color:var(--tx)}
+.theme-btn.active{background:var(--card);border-color:var(--tint-border);font-weight:600}
+.theme-btn:hover{background:var(--tint)}
+.split-hero,.pair,.rate-proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,68px)}
+.split-hero{align-items:center;padding:clamp(26px,3vw,42px) 0}
+.hero{padding:0}
+.split-hero .hero .status,.illustration>p:first-child{font:600 .79rem/1.5 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.hero h1{font-size:clamp(1.95rem,3.45vw,2.68rem);line-height:1.08;letter-spacing:-.045em;text-wrap:balance;margin-bottom:18px}
+.hero p{font-size:1.08rem;line-height:1.54;margin:0 0 12px}
+.hero p:last-child{margin-bottom:0;color:var(--ac);font-weight:600}
+.illustration>p:last-child{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin:22px 0 0}
+.illustration>p:last-child a{display:inline-flex;align-items:center;min-height:46px;font:600 .96rem Arial,sans-serif}
+.illustration>p:last-child a:first-child{background:var(--ac);border-radius:7px;color:var(--bg);text-decoration:none;padding:10px 18px}
+:root:not([data-theme=dark]) .illustration>p:last-child a:first-child,:root:not([data-theme=dark]) .tab.active{color:#fff}
+.illustration>p:last-child a:first-child:hover{box-shadow:0 2px 6px var(--tint-border)}
+.illustration{padding:clamp(18px,2.4vw,32px);border-radius:14px}
+.illustration h2{font-size:clamp(1.55rem,2.55vw,2.05rem);letter-spacing:-.035em;line-height:1.12;text-wrap:balance;margin:0 0 12px}
+.illustration h2+p{font:1rem/1.4 Arial,sans-serif;margin:0 0 8px;color:var(--mut)}
+.illustration table{width:100%;border-spacing:0;font:1rem Arial,sans-serif}
+.illustration thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.illustration td{padding:15px 10px}
+.illustration td:last-child{font:1.28rem Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.illustration tr:nth-child(2) td{background:var(--tint);color:var(--ac);font-size:1.15rem;border-radius:6px 0 0 6px}
+.illustration tr:nth-child(2) td:last-child{font-size:clamp(1.45rem,2.5vw,2rem);border-radius:0 6px 6px 0;letter-spacing:-.03em}
+.illustration details{border-top:1px solid var(--border);padding-top:6px}
+details p{margin:4px 0 12px}
+summary{font:600 .94rem/1.45 Arial,sans-serif;color:var(--ac);padding:11px 0;cursor:pointer}
+summary:hover{text-decoration:underline;text-underline-offset:3px}
+.quotation{padding:16px 0 8px;border-top:1px solid var(--border)}
+.rate-bar{font:1rem Arial,sans-serif}
+.rate-bar p{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:baseline}
+.rate-bar strong{font:bold 1.4rem Georgia,serif;font-variant-numeric:tabular-nums}
+.rate-proof{font-size:.98rem}
+#rateInputs{font-variant-numeric:tabular-nums}
+#invoice-proof{margin-top:12px}
+#invoice-proof p,.contract-comparison strong{overflow-wrap:anywhere}
+#rateEquation{font-weight:bold}
+.section{padding:32px 0}
+.section h2{letter-spacing:-.03em;font-size:clamp(1.5rem,2.5vw,1.9rem)}
+.pair>article,.pair>section{min-width:0;scroll-margin-top:16px}
+.pair h3{line-height:1.3;margin-bottom:10px;font-size:1.35rem}
+.pair ul{padding-left:20px}
+.pair li{margin:8px 0}
+#waloryzacja li::marker,#metoda li::marker{color:var(--ac)}
+#waloryzacja a{font-weight:bold}
+#dane{gap:24px}
+#dane .panel h2{font-size:1.4rem}
+.calc{background:var(--card);border-color:var(--border);padding:20px}
+.calc-out{margin:18px 0 8px}
+.calc .calc-unit{margin-left:6px}
+.calc input,.calc-in select,.month-picker select{font-size:1rem;min-height:44px}
+.panel-head{gap:4px 10px}
+.panel-head .mname{font:1rem Arial,sans-serif}
+.chg{font:.85rem Arial,sans-serif;color:var(--mut)}
+.tab,.period{min-height:36px;font-size:.88rem}
+.periods{flex-wrap:wrap}
+.chart-frame{height:170px}
+#mchart{width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
+#mchart text{fill:var(--mut);font:11px Arial,sans-serif}
+.chart-reader{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;font:.88rem Arial,sans-serif;margin:8px 0}
+#pointMonth{flex:1;min-width:100px;height:30px;accent-color:var(--ac)}
+.findings details{border-top:1px solid var(--border)}
+.findings article>p:first-of-type{font-style:italic}
+#rodzina{align-items:center}
+#rodzina a[href="kalkulator-rodzinny.html"]{display:inline-flex;align-items:center;min-height:46px;font:600 .96rem Arial,sans-serif;text-decoration:none;background:var(--ac);color:var(--bg);border-radius:7px;padding:10px 16px}
+:root:not([data-theme=dark]) #rodzina a[href="kalkulator-rodzinny.html"]{color:white}
+#split-example{display:block;font:600 .88rem/1.4 Arial,sans-serif;text-align:center;margin-top:12px;padding:5px 0}
+#rodzina>div>p:last-child{margin-bottom:0}
+.family-tool{padding:21px 24px}
+.family-note,.family-ledger{font:.9rem/1.45 Arial,sans-serif;color:var(--mut)}
+.family-options,.family-ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.family-options button{background:transparent;color:var(--ac);border-radius:7px;min-height:44px;font:600 .85rem/1.25 Arial,sans-serif;border:1px solid var(--tint-border);cursor:pointer;padding:5px}
+.family-options button:hover{border-color:var(--ac)}
+.family-options button[aria-pressed=true]{background:var(--ac);color:var(--bg)}
+:root:not([data-theme=dark]) .family-options button[aria-pressed=true]{color:white}
+#family-split{display:block;width:100%;height:44px;cursor:pointer;accent-color:var(--ac)}
+.family-ledger{grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;gap:0;font-variant-numeric:tabular-nums}
+.family-ledger>div+div{border-left:1px solid var(--border)}
+.family-ledger h4{font-size:.95rem;color:var(--tx)}
+.family-ledger strong{font:bold clamp(1.16rem,2.1vw,1.55rem)/1.4 Georgia,serif;color:var(--ac)}
+.family-ledger span,.family-ledger b{display:block}
+.family-ledger span+span{font-size:.8rem;margin-top:8px}
+.family-ledger b{color:var(--tx);font-size:1rem}
+.family-value-note{color:var(--mut);font:.8rem/1.45 Arial,sans-serif;margin:12px 0 0;text-align:center}
+@media(max-width:370px){.family-ledger strong{font-size:1.04rem}.family-options button{font-size:.8rem}}
+#metoda ul{columns:2;column-gap:32px}
+#metoda li{margin:0 0 6px;break-inside:avoid}
+main>#waloryzacja{border-top:none;padding-top:16px}
+#contract-heading{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.25;letter-spacing:-.03em;margin-bottom:10px}
+#contract-help p{max-width:85ch;font-size:.96rem}
+.instructions summary{font-weight:500}
+.contract-form .contract-modes button{font-weight:600;line-height:1.3}
+#contract-loan-rows td:nth-child(3){white-space:normal;min-width:7rem}
+.ledger-table td:nth-child(3){min-width:10rem;white-space:normal}
+.contract-modes button[aria-selected=true]{background:var(--ac);color:var(--bg)}
+:root:not([data-theme=dark]) .contract-modes button[aria-selected=true]{color:white}
+.contract-fields{padding-top:6px}
+@media(max-width:900px){
+ .topbar nav{gap:12px 16px}
+ .split-hero,.pair,.rate-proof{gap:22px}
+ #metoda ul{columns:1}
+}
+@media(max-width:780px){
+ .split-hero,.pair,.rate-proof{grid-template-columns:1fr}
+}
+@media(max-width:1080px){
+ .topbar{padding-bottom:10px;gap:6px}
+ .menu-button{order:3}
+ .theme-switch{margin-left:auto;margin-right:8px}
+ .topbar nav{order:4}
+ .menu-button{display:block}
+ .menu-button[aria-expanded=false]+nav{display:none}
+ .topbar nav{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+ .topbar nav a{padding:12px 0}
+}
+@media(max-width:780px){
+ .split-hero{padding:22px 0;gap:16px}
+ .hero p{font-size:1.02rem;line-height:1.48;margin-bottom:8px}
+ .hero h1{margin-bottom:12px}
+ .split-hero .hero .status,.illustration>p:first-child{font-size:.71rem;margin-bottom:8px}
+ .illustration>p:last-child{margin-top:8px;gap:4px 14px}
+ .illustration>p:last-child a{font-size:.9rem}
+ .illustration>p:last-child a:first-child{padding:10px 12px}
+ .illustration{padding:15px 16px}
+ .illustration td{padding:10px 6px}
+ .illustration td:last-child{font-size:1.1rem}
+ .section{padding:22px 0}
+ .rate-bar a{padding:6px 0}
+ .rate-proof{gap:8px}
+ .calc,.panel:not(.illustration){padding:14px}
+ .tab,.period,.theme-btn{min-height:44px}
+ .contract-form .contract-modes{flex-wrap:nowrap;gap:4px}
+ .contract-form .contract-modes button{flex:1;min-width:0;text-align:center;font-size:.85rem;padding:6px 4px;overflow-wrap:anywhere}
+}
+@media(max-width:460px){
+ .brand{font-size:1.23rem}
+ .theme-btn{font-size:.77rem;padding:5px 6px}
+ .theme-switch{margin-right:0;gap:0}
+ .menu-button{padding:0 9px;font-size:.88rem}
+}
+@media(max-width:370px){
+ .brand span{display:none}
+ .illustration>p:last-child a{font-size:.83rem}
+ .illustration>p:last-child{gap:4px 10px}
+ .illustration tr:nth-child(2) td:last-child{font-size:1.27rem}
+ .illustration td{font-size:.9rem}
+ .contract-form .contract-modes button{font-size:.78rem}
+ .month-picker select{font-size:.93rem}
+}
+/* Arkusz rodzinnych rozliczeń. Korzysta z trzech motywów wspólnych dla strony. */
+.book{padding:30px 0 0;overflow-wrap:anywhere;--paper-ink:var(--card)}
+:root:not([data-theme=dark]) .book{--paper-ink:#fff}
+.book h1{font-size:clamp(2rem,4vw,2.7rem);line-height:1.13;letter-spacing:-.04em;margin-bottom:10px}
+.book h2{font-size:clamp(1.45rem,3vw,1.8rem);line-height:1.2;letter-spacing:-.03em;margin:0 0 14px}
+.book h3{margin-bottom:8px}
+.book-heading,.book-filebar,.book-history-head,.book-feedback,.book-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.book-heading{margin-bottom:26px;scroll-margin-top:120px}
+.book-heading>div:first-child{max-width:65ch;flex:1 1 370px;font-size:1.06rem;line-height:1.48}
+.book button,.book input,.book select{font:1rem/1.35 Arial,sans-serif;min-height:44px;background:var(--card);border:1px solid var(--border-hover);border-radius:8px;color:var(--tx);min-width:0}
+.book button{font-size:.875rem;cursor:pointer;padding:8px 13px;font-weight:600}
+.book button:hover:not(:disabled){background:var(--tint);border-color:var(--ac)}
+.book button:disabled{opacity:.55;cursor:default}
+.book .book-primary,.book-toggle button[aria-pressed=true],.book .book-primary:hover:not(:disabled),.book-toggle button[aria-pressed=true]:hover:not(:disabled){background:var(--ac);color:var(--paper-ink);border-color:var(--ac)}
+.book button:focus-visible,.book select:focus-visible,.book input:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.book-toggle{display:flex;gap:4px;padding:4px;border:1px solid var(--border-hover);border-radius:12px;background:var(--card)}
+.book-toggle button{flex:1 1 0;white-space:nowrap;border-color:transparent;background:transparent}
+.book-heading .book-toggle button{flex-basis:auto}
+.book-entry .book-toggle{margin-bottom:18px;background:var(--bg)}
+.book-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.18fr);gap:clamp(24px,4vw,56px);align-items:start}
+.book-entry{padding:clamp(16px,2.3vw,26px);border-radius:14px}
+.book-entry h2,.book-results{scroll-margin-top:18px}
+.book-results:focus{outline:none}
+.book label,.book legend{display:grid;min-width:0;font:600 .85rem/1.4 Arial,sans-serif;gap:6px}
+.book input:not([type=checkbox]),.book select{width:100%;padding:10px 11px;background:var(--bg)}
+.book input::placeholder{color:var(--mut);opacity:.85}
+.book .contract-date-parts{max-width:none;grid-template-columns:minmax(5rem,1fr) minmax(7.5rem,1.5fr) auto}
+.book .month-picker{margin:14px 0}
+#book-parties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#book-parties label{align-content:space-between}
+#book-stage-label{margin:14px 0}
+#book-loan-info{margin-top:5px}
+.book-money{display:flex;align-items:end;gap:10px}
+.book-money label{flex:1}
+.book-money button{color:var(--ac)}
+.book input#book-amount{font-weight:bold;font-variant-numeric:tabular-nums}
+.book-entry summary{font-weight:500;font-size:.86rem}
+.book-preview{border-top:1px solid var(--border);padding:12px 0 14px;font: .92rem/1.5 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.book-preview strong,.book-preview div+div{display:block;margin-top:6px}
+.book-preview strong{color:var(--ac)}
+.book-error,.book-caution{color:var(--ac);font:600 .93rem/1.5 Arial,sans-serif}
+.book-error:not(:empty){padding:8px 0 12px}
+.book-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#book-submit{flex:1;min-height:46px;font-size:1rem}
+.book-results{min-width:0;padding:12px 0 0}
+.book-at,.book-minor,.book-explain,.book-key,.book-names span,.book-names small,.book-values span,.book-values small,#book-storage-info{font: .88rem/1.48 Arial,sans-serif;color:var(--mut)}
+.book-at{margin:-5px 0 16px}
+#book-current{margin-bottom:10px;color:var(--ac)}
+.book-total,.book-pair-head,.book-subloan{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.book-total{background:var(--tint);border:1px solid var(--tint-border);padding:16px 18px;border-radius:12px;margin:0 0 20px;font:bold 1rem Georgia,serif}
+.book-values,.book-names{display:flex;flex-direction:column;min-width:0;gap:2px}
+.book-names{flex:1 1 135px}
+.book-names strong,.book-values strong{font:bold 1.18rem/1.27 Georgia,serif;letter-spacing:-.01em}
+.book-values{text-align:right;font-variant-numeric:tabular-nums}
+.book-total .book-values strong{font-size:clamp(1.42rem,2.25vw,1.8rem);color:var(--ac);letter-spacing:-.035em}
+.book-values span{font-size:.93rem}
+.book-key{display:flex;align-items:center;justify-content:space-between;gap:0 10px;flex-wrap:wrap;font-size:.83rem;padding-bottom:4px;border-bottom:1px solid var(--border-hover)}
+.book-pair{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border-bottom:1px solid var(--border);padding:16px 0}
+.book-pair-head{flex:1 1 255px}
+.book .book-repay{color:var(--ac);border-color:var(--tint-border);font-size:.85rem}
+.book-paid{color:var(--ac);background:var(--tint);padding:5px 10px;border-radius:18px;font:600 .82rem Arial,sans-serif}
+.book-multiple{flex:1 0 100%;min-width:0}
+.book-multiple summary{padding:4px 0}
+.book-subloan{padding:12px;background:var(--card);margin-top:6px;border-radius:8px;font:.9rem/1.45 Arial,sans-serif}
+.book-subloan span{flex-basis:100%}
+.book-empty{padding:28px 20px;border:1px dashed var(--border-hover);border-radius:14px;text-align:center;background:var(--tint)}
+.book-empty button{margin-top:14px;color:var(--ac)}
+.book-empty p{max-width:39ch;margin:auto}
+#book-warning:not(:empty){margin-top:12px}
+.book-explain{margin-top:6px}
+.book-explain p{margin:0 0 4px}
+.book-feedback{margin:12px 0;font:600 .92rem/1.5 Arial,sans-serif;color:var(--ac)}
+.book-feedback p:empty,.book-error:empty{display:none}
+.book-feedback p{flex:1 1 270px}
+.book-files{border-block:1px solid var(--border);padding:14px 0}
+.book .book-remember{display:flex;align-items:center;gap:10px;cursor:pointer}
+.book-remember input{width:19px;height:19px;accent-color:var(--ac)}
+.book .book-link{border:none;background:none;min-height:36px;color:var(--ac);padding:6px 5px;text-decoration:underline;text-underline-offset:.2em}
+#book-privacy,#book-storage-info:not(:empty){margin:8px 0 0}
+.book-banner{border:1px solid var(--tint-border);background:var(--tint);padding:14px 18px;border-radius:12px;margin-bottom:20px}
+.book-banner>div:first-child{max-width:72ch;flex:1 1 350px}
+.book-banner .book-actions{flex:1 1 320px;justify-content:flex-end}
+.book-banner .book-actions button{flex:1 1 auto}
+.book-persons{margin:26px 0;scroll-margin-top:20px}
+.book-persons:focus{outline:none}
+.book-persons-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin-bottom:10px;scroll-margin-top:20px}
+.book-persons-head h2{margin:0 auto 0 0}
+.book-persons .book-at{margin:0 0 6px}
+#book-persons-table{margin-top:16px;width:100%;border-spacing:0;table-layout:fixed;font-variant-numeric:tabular-nums}
+#book-persons-table th,#book-persons-table td{padding:10px 18px;text-align:right;vertical-align:middle;border-bottom:1px solid var(--border)}
+#book-persons-table th:first-child{text-align:left}
+#book-persons-table thead th{font:600 .91rem/1.45 Arial,sans-serif;background:var(--tint);border-bottom-color:var(--border-hover)}
+#book-persons-table thead th:first-child{border-top-left-radius:10px}
+#book-persons-table thead th:last-child{border-top-right-radius:10px}
+.book-person-row th{font:bold 1.15rem/1.35 Georgia,serif}
+.book-person-row .book-paid{display:inline-block;margin-left:10px}
+.book-person-row th>span{display:inline-block;max-width:100%}
+.book-expandable{cursor:pointer}
+.book-expandable:hover,.book-open{background:var(--card)}
+.book .book-person-name{display:inline-flex;align-items:center;text-align:left;gap:12px;font:inherit;color:var(--ac);background:none;border:0;padding:4px 0;max-width:100%;overflow-wrap:anywhere}
+.book-person-name:before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none;margin:0 2px}
+.book-person-name[aria-expanded=true]:before{transform:rotate(45deg);margin-top:-4px}
+.book-person-row .book-zero strong{color:var(--mut);font-weight:normal}
+.book-mobile-label{display:none}
+.book-person-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 48px;text-align:left;padding:6px 0 10px}
+.book-person-side h3{font:600 .89rem/1.4 Arial,sans-serif;color:var(--mut)}
+.book-person-side ul{list-style:none}
+.book-person-side li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;justify-content:space-between;padding:8px 0}
+.book-person-side li+li{border-top:1px solid var(--border)}
+.book-person-side li>span{font-weight:bold;flex:1 1 90px}
+.book-person-side .book-values strong{font-size:1.04rem}
+.book-person-side .book-values span{font-size:.86rem}
+.book-history{margin-top:24px}
+.book-history-head{margin-bottom:8px}
+.book-history-head h2{margin-bottom:0}
+.book-history-head label{display:flex;align-items:center;max-width:100%;flex-wrap:wrap}
+.book-history-head select{width:auto;max-width:min(100%,25rem);background:var(--card)}
+#book-lines{list-style:none;padding:0;margin:18px 0 8px}
+.book-line{display:grid;grid-template-columns:minmax(170px,1.5fr) repeat(2,minmax(130px,1fr)) minmax(180px,1.2fr);gap:8px 22px;align-items:center;border-top:1px solid var(--border);padding:15px 0;break-inside:avoid}
+.book-line:last-child{border-bottom:1px solid var(--border)}
+.book-line small{font-size:.82rem}
+.book-line strong{font-size:1.06rem}
+.book-line details{grid-column:1/4;grid-row:2;font:.86rem/1.5 Arial,sans-serif;color:var(--mut)}
+.book-line summary{padding:4px 0;font-size:.86rem;font-weight:500}
+.book-line-actions{grid-row:1/3;grid-column:4;display:flex;flex-wrap:wrap;justify-content:end;align-content:center}
+.book-line-actions button:first-child{flex-basis:100%;text-align:right}
+.book-help{padding:8px 0 16px}
+.book-help p,.book-help ul{margin:8px 0;max-width:80ch}
+.book-help ul{padding-left:22px}
+.book-help li{margin-bottom:8px}
+@media(min-width:781px) and (max-width:999px){
+ #book-parties{grid-template-columns:1fr}
+ .book .book-repay{width:100%}
+}
+@media(max-width:780px){
+ .book{padding-top:20px}
+ .book-heading{margin-bottom:16px}
+ .book-heading>div:first-child{flex-basis:100%}
+ .book-heading>.book-toggle{width:100%}
+ .book-grid{grid-template-columns:1fr;gap:22px}
+ #book-sample:not([hidden])+.book-grid .book-results{order:-1}
+ .book-results{padding-top:0}
+ .book-banner .book-actions{justify-content:flex-start}
+ .book-person-sides{gap:14px 22px}
+ .book-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .book-line .book-names{grid-column:1/-1}
+ .book-line .book-values{text-align:left}
+ .book-line-actions,.book-line details{grid-column:1/-1;grid-row:auto}
+ .book-line-actions{justify-content:start;gap:0 12px}
+ .book-line-actions button:first-child{flex-basis:auto}
+ .book-line-actions .book-link{min-height:44px}
+ .book-pair-head{flex-basis:100%}
+ .book-filebar button{font-size:.82rem;padding:8px}
+ .book .contract-date-parts{grid-template-columns:minmax(4.5rem,1fr) minmax(6.7rem,1.45fr) auto}
+ .book .contract-date-parts>*{padding-inline:7px}
+}
+@media screen and (max-width:620px){
+ .book-banner .book-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .book-banner .book-actions button{padding-inline:6px}
+ #book-sister-demo{grid-column:1/-1}
+ .book-persons-head{margin-bottom:4px}
+ .book-persons-head h2{flex-basis:100%}
+ .book-persons-head .book-link{padding-inline:0}
+ #book-persons-table,#book-persons-table tbody{display:block}
+ #book-persons-table thead{position:absolute;height:1px;width:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #book-persons-table tbody{border-top:1px solid var(--border-hover);padding:4px 10px 12px}
+ #book-persons-table th,#book-persons-table td{padding:0;text-align:left;border:0}
+ .book-person-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+ .book-person-row th{grid-column:1/-1;min-height:44px;display:flex;align-items:center;flex-wrap:wrap}
+ .book-person-row .book-values{text-align:left;gap:1px}
+ .book-person-row .book-values strong{font-size:clamp(.97rem,4.35vw,1.14rem)}
+ .book-person-row .book-values span{font-size:.85rem}
+ .book-mobile-label{display:block;color:var(--mut);font:600 .82rem/1.45 Arial,sans-serif;margin-bottom:3px}
+ .book-person-details,.book-person-details td{display:block}
+ .book-person-sides{grid-template-columns:minmax(0,1fr);margin-top:12px;padding:12px 0 0;border-top:1px solid var(--border)}
+ .book-person-side h3{margin:0 0 3px}
+ .book-person-side li{padding:5px 0}
+}
+@media(max-width:430px){
+ .book-entry{padding:16px}
+ #book-parties{grid-template-columns:1fr}
+ .book-money button{padding:6px 8px}
+ .book .book-toggle button{padding:7px 5px;font-size:.84rem}
+ .book-total{padding:13px}
+ .book-total .book-values{text-align:left}
+ .book-total>span{flex-basis:100%}
+ .book-pair-head{gap:6px}
+ .book .book-pair-head strong{font-size:1.06rem}
+}
+#book-print-filter{display:none}
+@media print{
+ #book-print-filter{display:block;font-weight:bold}
+ :root body{background:white;color:black;--bg:white;--card:white;--tx:black;--mut:#333;--ac:#573909;--border:#bbb;--border-hover:#999;padding:0}
+ .topbar,.foot,.book-toggle,.book-entry,.book-files,.book-feedback,.book button,.book-history label,.book-help,.book-explain{display:none}
+ .book-grid{display:block}
+ .book-pair,.book-total{break-inside:avoid}
+ .book-persons-head,.book-persons .book-at,#book-persons-table thead{break-after:avoid}
+ #book-persons-table tbody{break-inside:avoid}
+ #book-persons-table tbody .book-person-name{display:inline;font:inherit;color:black}
+ .book-person-name:before,#book-persons-help{display:none}
+ .book-persons{margin:16px 0}
+ .book-heading{margin-bottom:8px}
+ .book-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .book-line>.book-names{grid-column:1}
+ .book-line details{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="index.html#poczatek">Talent <span>TLN</span></a>
+<button class="menu-button" aria-expanded="true" aria-controls="navigation">Menu</button>
+<nav id="navigation" aria-label="Nawigacja główna">
+<a href="index.html#rodzina">W rodzinie</a>
+<a href="index.html#jak-dziala">Jak to działa</a>
+<a href="kalkulator.html">Kalkulator</a>
+<a href="index.html#dane">Przelicznik</a>
+<a href="index.html#badania">Pożyczki</a>
+<a href="index.html#oszczednosci">Oszczędności</a>
+<a href="index.html#metoda">Metoda i źródła</a>
+<a href="faq.html">FAQ</a>
+</nav>
+<div class="theme-switch" role="group" aria-label="Motyw strony">
+<button class="theme-btn" data-theme-btn="dark">Ciemny</button>
+<button class="theme-btn" data-theme-btn="sepia">Sepia</button>
+<button class="theme-btn" data-theme-btn="light">Jasny</button>
+</div>
+</header>
+<main id="family-app" class="book">
+<div class="book-heading" id="przyklad">
+<div><h1>Kalkulator rodzinny</h1>
+<p>Wpisz, kto komu pożyczył pieniądze. Po każdej spłacie zobaczysz, ile każda osoba ma jeszcze do oddania i ile do odzyskania w Talentach i złotych.</p></div>
+<div class="book-toggle" role="group" aria-label="Wybór historii">
+<button type="button" id="book-own" aria-pressed="true">Moje rozliczenia</button>
+<button type="button" id="book-demo" aria-pressed="false">Przykład Oli</button>
+</div>
+</div>
+<noscript>Włącz JavaScript, aby prowadzić rozliczenia w przeglądarce.</noscript>
+<section id="book-sample" class="book-banner" aria-label="Przykładowe dane" hidden>
+<div><p>Mama pożyczyła Oli 60 000 zł, a brat 40 000 zł. Wybierz wariant i dopisz kolejne spłaty. To ćwiczenie z przykładowymi kursami nie zmieni Twoich rozliczeń.</p></div>
+<div class="book-actions">
+<button id="book-reset-demo" type="button">Pierwsza spłata</button>
+<button id="book-finish-demo" type="button">Cała historia Oli</button>
+<button id="book-sister-demo" type="button">Ola pożycza siostrze</button>
+</div>
+</section>
+<div class="book-grid">
+<section class="panel book-entry" aria-labelledby="book-form-title">
+<h2 id="book-form-title">Nowy wpis</h2>
+<form id="book-form" novalidate autocomplete="off">
+<div class="book-toggle" role="group" aria-label="Rodzaj wpisu">
+<button id="book-new-loan" type="button" aria-pressed="true">Pożyczka</button>
+<button id="book-new-payment" type="button" aria-pressed="false">Spłata</button>
+</div>
+<datalist id="book-people"></datalist>
+<div id="book-parties">
+<label>Kto udzielił pożyczki?<input id="book-lender" list="book-people" maxlength="60" placeholder="np. Mama" required></label>
+<label>Kto ją otrzymał?<input id="book-borrower" list="book-people" maxlength="60" placeholder="np. Ola" required></label>
+</div>
+<div id="book-target" hidden>
+<label>Kto komu oddaje pieniądze?<select id="book-loan-id" required></select></label>
+<p id="book-loan-info" class="book-minor"></p>
+</div>
+<fieldset id="book-period" class="month-picker">
+<legend>Miesiąc przelewu</legend>
+<div class="contract-date-parts">
+<select aria-label="Rok przelewu"><option>Rok</option></select>
+<select aria-label="Miesiąc przelewu"><option>Miesiąc</option></select>
+<button type="button" data-today>Dziś</button>
+</div>
+</fieldset>
+<label id="book-stage-label" hidden>Moment przelewu
+<select id="book-stage"><option>Przy zakupie</option><option>Po roku</option><option>Po dwóch latach</option><option>Po trzech latach</option></select>
+</label>
+<div class="book-money">
+<label>Kwota w złotych<input id="book-amount" type="text" inputmode="decimal" maxlength="28" placeholder="0,00" required></label>
+<button id="book-pay-all" type="button" hidden>Wpisz całość</button>
+</div>
+<details id="book-note-box"><summary>Notatka do przelewu</summary>
+<label>Notatka (opcjonalna)<input id="book-note" maxlength="100" placeholder="np. 12 stycznia, remont"></label>
+</details>
+<div id="book-preview" class="book-preview" aria-live="polite"></div>
+<p role="alert" id="book-error" class="book-error"></p>
+<div class="book-actions">
+<button id="book-submit" class="book-primary" type="submit">Dodaj pożyczkę</button>
+<button id="book-cancel" type="button" hidden>Anuluj</button>
+</div>
+</form>
+</section>
+<section class="book-results" id="book-balances" aria-labelledby="book-balance-title" tabindex="-1">
+<h2 id="book-balance-title">Kto komu jest winien?</h2>
+<div id="book-at" class="book-at"></div>
+<button type="button" id="book-current" hidden>Wróć do aktualnych sald</button>
+<div id="book-total" class="book-total"></div>
+<div id="book-pair-key" class="book-key" hidden>
+<span>Kto oddaje → komu</span>
+<button type="button" id="book-to-persons" class="book-link">Salda według osób ↓</button>
+</div>
+<div id="book-pairs"></div>
+<p id="book-warning" class="book-minor"></p>
+<details class="book-explain"><summary>Skąd ten kurs?</summary>
+<p id="book-proof"></p>
+<a href="regula_publikacyjna.html#kurs">Sprawdź regułę kursu</a>
+</details>
+</section>
+</div>
+<div class="book-feedback">
+<p id="book-status" role="status" aria-live="polite"></p>
+<button type="button" id="book-undo" hidden>Cofnij ostatnią zmianę</button>
+</div>
+<section class="book-files" id="book-files" aria-label="Zachowywanie historii">
+<div class="book-filebar">
+<label class="book-remember"><input id="book-remember" type="checkbox"> Zapamiętaj w tej przeglądarce</label>
+<div class="book-actions">
+<button id="book-download" type="button">Pobierz plik</button>
+<button id="book-upload" type="button">Wczytaj plik</button>
+<input type="file" id="book-file" accept=".json,application/json" hidden aria-label="Plik rozliczeń">
+<button id="book-print" type="button">Drukuj</button>
+<button id="book-clear" type="button" class="book-link">Wyczyść</button>
+</div>
+</div>
+<div class="book-minor" id="book-privacy"><p>Wpisy zostają na tym urządzeniu. Bez zapisu znikną po odświeżeniu strony. Plik JSON zawiera nazwy osób, kwoty i historię przelewów w postaci jawnej. Na wspólnym komputerze możesz użyć pseudonimów i przechowywać plik we własnym folderze.</p></div>
+<p id="book-storage-info" role="status"></p>
+</section>
+<section class="book-persons" id="book-persons" aria-labelledby="book-persons-title" tabindex="-1" hidden>
+<div class="book-persons-head" id="przyklad-osoby">
+<h2 id="book-persons-title">Salda według osób</h2>
+<button type="button" id="book-persons-current" class="book-link" hidden>Pokaż aktualne salda</button>
+<button type="button" id="book-to-loans" class="book-link">Wróć do pożyczek ↑</button>
+</div>
+<div id="book-persons-at" class="book-at"></div>
+<div class="book-minor" id="book-persons-help"><p>Każda pożyczka jest długiem jednej osoby i należnością drugiej. Wybierz imię, żeby zobaczyć szczegóły.</p></div>
+<table id="book-persons-table" aria-labelledby="book-persons-title" aria-describedby="book-persons-at">
+<thead><tr>
+<th scope="col">Osoba</th>
+<th scope="col" id="book-payable-label">Do oddania</th>
+<th scope="col" id="book-receivable-label">Do odzyskania</th>
+</tr></thead>
+</table>
+</section>
+<section class="book-history" aria-labelledby="book-history-title">
+<div class="book-history-head">
+<h2 id="book-history-title">Historia przelewów</h2>
+<label id="book-filter-label" hidden>Pokaż wpisy
+<select id="book-filter"><option value="">Wszystkie pożyczki</option></select></label>
+</div>
+<p id="book-history-help" class="book-minor"></p>
+<p id="book-print-filter"></p>
+<ol id="book-lines" aria-label="Wpisy od najnowszego"></ol>
+<button id="book-more" type="button" hidden>Pokaż starsze wpisy</button>
+</section>
+<details class="book-help"><summary>Jak sprawdzić obliczenia i zasady spłat?</summary>
+<h3>Jak czytać salda?</h3>
+<p>Strzałka <strong>Ola → Mama</strong> przy saldzie oznacza, że Ola ma oddać pieniądze mamie. W historii strzałka pokazuje kierunek konkretnego przelewu. Przy wypłacie pożyczki mama przekazuje pieniądze Oli, a przy spłacie Ola przelewa je mamie.</p>
+<ul>
+<li><strong>Salda według osób</strong> pokazują osobno długi i należności. Jeśli Ola spłaca mamę i brata, a jednocześnie pożyczyła pieniądze siostrze, zwrot od siostry zmniejszy tylko kwotę, którą Ola ma do odzyskania. Obie kolumny obejmują te same pożyczki, więc nie dodawaj ich do siebie.</li>
+<li><strong>Każda pożyczka ma własny numer.</strong> Jeśli te same osoby mają kilka pożyczek, rozwiń ich wspólne saldo i wybierz, którą spłacasz. Dwa przelewy do różnych osób zapisz jako dwie spłaty. Wzajemne pożyczki nie znoszą się automatycznie.</li>
+<li><strong>Kwoty przeliczamy według miesiąca przelewu.</strong> Złote dzielimy przez kurs, żeby otrzymać TLN. Spłatę w TLN odejmujemy od długu. Pozostałe TLN mnożymy przez kurs z miesiąca wyceny. Bez dodatkowych odsetek i opłat.</li>
+<li><strong>W historii</strong> przy każdej wpłacie widać saldo tej pożyczki według ówczesnego kursu. Wybierz „Salda po wpisie”, żeby zobaczyć wszystkie długi w tamtym momencie. Wpisy z tego samego miesiąca liczą się w kolejności dodania. Po korekcie przeliczamy również późniejsze salda.</li>
+<li><strong>Pełna spłata</strong> uwzględnia zaokrąglenie do grosza. Kalkulator liczy na dokładnych ułamkach TLN. Łączna kwota w złotych jest sumą kwot potrzebnych do spłaty poszczególnych pożyczek.</li>
+<li><strong>Przed styczniem 2027 r.</strong> korzystamy z rekonstrukcji historycznej. Od stycznia 2027 r. obowiązuje ostatni kurs ogłoszony przed początkiem danego miesiąca. Jeżeli brakuje odczytu, wpis może czekać na dane. Przy ponownym otwarciu historii w nowszej wersji kalkulatora sprawdzamy zapisane kursy.</li>
+</ul>
+<p><a href="regula_publikacyjna.html#kurs">Reguła publikacji kursów</a> · <a href="prototyp/data/processed/talent_effective.json">Rejestr kursów (JSON)</a> · <a href="prototyp/data/processed/talent_anchors.csv">Odczyty historyczne (CSV)</a> · <a href="mieszkanie-z-pomoca-rodziny.html">Historia mieszkania Oli</a></p>
+</details>
+</main>
+<footer class="foot"><p>Talent (TLN) · <a href="https://github.com/kurek0010/talent">Kod i dane</a></p></footer>
+<script>
+(()=>{
+ const menu=document.querySelector('.menu-button'),nav=document.getElementById('navigation');
+ const close=()=>menu.setAttribute('aria-expanded','false');
+ close();
+ menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true')));
+ nav.addEventListener('click',close);
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}
+ });
+})();
+</script>
+
+<script type="application/json" id="talent-effective-data">{"firstMonth":"2027-01","publications":[{"observationMonth":"2026-09","publishedOn":"2026-10-25","anchor":583698,"price":373044,"evidence":"https://github.com/kurek0010/talent/commit/f11da704cb8ffa8215e92e2f60ef1292728dd24f"},{"observationMonth":"2026-10","publishedOn":"2026-12-11","anchor":582530,"price":371552,"evidence":"https://github.com/kurek0010/talent/commit/01a924fae6758de7b531c6d21b0fffef16ebb3cf"},{"observationMonth":"2026-11","publishedOn":"2026-12-25","anchor":581947,"price":370809,"evidence":"https://github.com/kurek0010/talent/commit/df654e81ea707bebe6a613218964e56f886b8b7d"}],"values":{"2027-01":{"observationMonth":"2026-11","publishedOn":"2026-12-25","anchor":581947,"price":370809,"evidence":"https://github.com/kurek0010/talent/commit/df654e81ea707bebe6a613218964e56f886b8b7d"}},"announced":{"month":"2027-02","observationMonth":"2026-11","publishedOn":"2026-12-25","anchor":581947,"price":370809,"evidence":"https://github.com/kurek0010/talent/commit/df654e81ea707bebe6a613218964e56f886b8b7d"}}</script>
+<script type="application/json" id="contract-rates">{"1996-01":[100000,100000],"1996-02":[101461,101187],"1996-03":[102922,102378],"1996-04":[105195,103976],"1996-05":[106656,105177],"1996-06":[107792,106223],"1996-07":[107630,106634],"1996-08":[108117,107358],"1996-09":[110227,108883],"1996-10":[111851,110166],"1996-11":[113312,111369],"1996-12":[114773,112574],"1997-01":[118019,115139],"1997-02":[119318,116760],"1997-03":[120292,118229],"1997-04":[121429,119784],"1997-05":[122078,121105],"1997-06":[123864,122995],"1997-07":[123539,123841],"1997-08":[123701,124918],"1997-09":[125487,126808],"1997-10":[126786,128448],"1997-11":[128247,130166],"1997-12":[129545,131796],"1998-01":[133604,134821],"1998-02":[135877,136935],"1998-03":[136688,138306],"1998-04":[137662,139751],"1998-05":[138149,140940],"1998-06":[138636,142120],"1998-07":[138149,142787],"1998-08":[137338,143261],"1998-09":[138474,144729],"1998-10":[139286,146012],"1998-11":[139935,147192],"1998-12":[140422,148269],"1999-01":[142532,150185],"1999-02":[143344,151399],"1999-03":[144805,152938],"1999-04":[145942,154288],"1999-05":[146916,155533],"1999-06":[147240,156414],"1999-07":[146753,156842],"1999-08":[147565,157975],"1999-09":[149675,159816],"1999-10":[151299,161412],"1999-11":[152597,162850],"1999-12":[153896,164303],"2000-01":[156656,166550],"2000-02":[157955,168034],"2000-03":[159416,169621],"2000-04":[160065,170792],"2000-05":[161201,172237],"2000-06":[162338,173700],"2000-07":[163474,175178],"2000-08":[162987,175759],"2000-09":[164610,177451],"2000-10":[165909,178942],"2000-11":[166558,180058],"2000-12":[166883,180972],"2001-01":[168182,182387],"2001-02":[168344,183159],"2001-03":[169156,184256],"2001-04":[170455,185591],"2001-05":[172403,187252],"2001-06":[172240,187737],"2001-07":[171753,188013],"2001-08":[171266,188266],"2001-09":[171753,189031],"2001-10":[172403,189864],"2001-11":[172565,190408],"2001-12":[172890,191019],"2002-01":[174351,192236],"2002-02":[174513,192714],"2002-03":[174838,193260],"2002-04":[175649,194053],"2002-05":[175325,194196],"2002-06":[174675,194134],"2002-07":[173864,193957],"2002-08":[173214,193868],"2002-09":[173701,194412],"2002-10":[174188,194955],"2002-11":[174026,195134],"2002-12":[174188,195493],"2003-01":[174838,196125],"2003-02":[175000,196482],"2003-03":[175487,197021],"2003-04":[175812,197467],"2003-05":[175812,197730],"2003-06":[175649,197900],"2003-07":[175000,197793],"2003-08":[174351,197690],"2003-09":[175162,198421],"2003-10":[176136,199249],"2003-11":[176623,199808],"2003-12":[176948,200282],"2004-01":[177597,200945],"2004-02":[177760,201339],"2004-03":[178247,201923],"2004-04":[179708,203065],"2004-05":[181494,204394],"2004-06":[183117,205637],"2004-07":[182955,205882],"2004-08":[182143,205761],"2004-09":[182630,206372],"2004-10":[183766,207351],"2004-11":[184253,207964],"2004-12":[184416,208395],"2005-01":[184578,208826],"2005-02":[184416,209074],"2005-03":[184578,209506],"2005-04":[185390,210307],"2005-05":[185877,210925],"2005-06":[185552,211082],"2005-07":[185227,211239],"2005-08":[185065,211490],"2005-09":[185877,212298],"2005-10":[186688,213108],"2005-11":[186364,213271],"2005-12":[186039,213434],"2006-01":[186382,213982],"2006-02":[186382,214334],"2006-03":[186194,214580],"2006-04":[187321,215584],"2006-05":[188448,216590],"2006-06":[187885,216625],"2006-07":[188073,217094],"2006-08":[188636,217814],"2006-09":[188824,218352],"2006-10":[188636,218706],"2006-11":[188824,219312],"2006-12":[188636,219734],"2007-01":[189388,220738],"2007-02":[189952,221668],"2007-03":[190891,222854],"2007-04":[191830,224076],"2007-05":[192770,225335],"2007-06":[192770,226081],"2007-07":[192206,226530],"2007-08":[191455,226874],"2007-09":[192958,228561],"2007-10":[194085,230038],"2007-11":[195400,231636],"2007-12":[195964,232801],"2008-01":[197279,234423],"2008-02":[198031,235721],"2008-03":[198782,237031],"2008-04":[199534,238352],"2008-05":[201037,240134],"2008-06":[201413,241254],"2008-07":[201413,242158],"2008-08":[200661,242579],"2008-09":[201225,243765],"2008-10":[201976,245038],"2008-11":[202352,246055],"2008-12":[202164,246700],"2009-01":[203103,248004],"2009-02":[204982,249853],"2009-03":[206485,251445],"2009-04":[207988,253008],"2009-05":[209116,254314],"2009-06":[209492,255133],"2009-07":[209679,255808],"2009-08":[208928,255897],"2009-09":[208928,256433],"2009-10":[209116,257073],"2009-11":[209679,257933],"2009-12":[209679,258436],"2010-01":[210995,259737],"2010-02":[211370,260449],"2010-03":[211934,261266],"2010-04":[212874,262303],"2010-05":[213437,263098],"2010-06":[214001,263882],"2010-07":[213625,264074],"2010-08":[212686,263930],"2010-09":[214001,265197],"2010-10":[215128,266362],"2010-11":[215316,266960],"2010-12":[216255,268038],"2011-01":[218886,270178],"2011-02":[219262,270939],"2011-03":[221328,272758],"2011-04":[222456,274014],"2011-05":[223771,275400],"2011-06":[222831,275412],"2011-07":[222080,275552],"2011-08":[222080,276141],"2011-09":[222268,276831],"2011-10":[223771,278325],"2011-11":[225274,279803],"2011-12":[226213,280916],"2012-01":[227716,282364],"2012-02":[228656,283447],"2012-03":[229783,284631],"2012-04":[231098,285916],"2012-05":[231474,286603],"2012-06":[231850,287275],"2012-07":[230723,286998],"2012-08":[229971,286952],"2012-09":[230159,287493],"2012-10":[231098,288505],"2012-11":[231286,289049],"2012-12":[231474,289594],"2013-01":[231662,290141],"2013-02":[231662,290572],"2013-03":[232038,291240],"2013-04":[232977,292263],"2013-05":[232789,292580],"2013-06":[232789,293017],"2013-07":[233541,293928],"2013-08":[232789,293892],"2013-09":[232977,294450],"2013-10":[233353,295128],"2013-11":[232977,295331],"2013-12":[233165,295891],"2014-01":[233353,296453],"2014-02":[233541,297016],"2014-03":[233729,297580],"2014-04":[233729,298025],"2014-05":[233541,298351],"2014-06":[233541,298797],"2014-07":[233165,299004],"2014-08":[232226,298841],"2014-09":[232226,299277],"2014-10":[232226,299707],"2014-11":[231850,299889],"2014-12":[231098,299821],"2015-01":[230723,299990],"2015-02":[230535,300276],"2015-03":[230910,300923],"2015-04":[231850,301933],"2015-05":[231850,302326],"2015-06":[231850,302713],"2015-07":[231662,302972],"2015-08":[230723,302746],"2015-09":[229971,302649],"2015-10":[230159,303177],"2015-11":[229971,303465],"2015-12":[229595,303636],"2016-01":[228468,303315],"2016-02":[228280,303624],"2016-03":[228468,304191],"2016-04":[229219,305141],"2016-05":[229407,305724],"2016-06":[229783,306440],"2016-07":[229032,306412],"2016-08":[228656,306653],"2016-09":[228656,307164],"2016-10":[229783,308451],"2016-11":[229971,309128],"2016-12":[231662,310835],"2017-01":[232601,312057],"2017-02":[233353,313174],"2017-03":[233165,313680],"2017-04":[233917,314837],"2017-05":[233917,315510],"2017-06":[233541,315948],"2017-07":[233165,316404],"2017-08":[232977,317007],"2017-09":[233917,318398],"2017-10":[235044,319940],"2017-11":[236171,321505],"2017-12":[236735,322709],"2018-01":[237486,324064],"2018-02":[236923,324542],"2018-03":[236735,325298],"2018-04":[237862,326979],"2018-05":[238426,328296],"2018-06":[238614,329378],"2018-07":[238050,329961],"2018-08":[238050,330935],"2018-09":[238614,332304],"2018-10":[239553,333939],"2018-11":[239553,334923],"2018-12":[239553,335909],"2019-01":[238989,336500],"2019-02":[239929,338152],"2019-03":[240680,339675],"2019-04":[243311,342528],"2019-05":[243874,343930],"2019-06":[244626,345469],"2019-07":[244626,346480],"2019-08":[244626,347468],"2019-09":[244626,348433],"2019-10":[245190,349778],"2019-11":[245378,350833],"2019-12":[247256,353076],"2020-01":[249511,355564],"2020-02":[251202,357629],"2020-03":[251766,358870],"2020-04":[251578,359552],"2020-05":[251014,359940],"2020-06":[252517,361786],"2020-07":[251954,362127],"2020-08":[251766,362793],"2020-09":[252329,364057],"2020-10":[252517,365107],"2020-11":[252705,366214],"2020-12":[252893,367379],"2021-01":[256087,370785],"2021-02":[257402,372889],"2021-03":[260033,376007],"2021-04":[262099,378779],"2021-05":[262851,380663],"2021-06":[263039,382200],"2021-07":[264166,384481],"2021-08":[264918,386529],"2021-09":[266796,389442],"2021-10":[269803,393222],"2021-11":[272433,396771],"2021-12":[274875,400228],"2022-01":[280136,405778],"2022-02":[279385,407009],"2022-03":[288591,415504],"2022-04":[294415,421579],"2022-05":[299488,427156],"2022-06":[303998,432376],"2022-07":[305501,435507],"2022-08":[307943,439336],"2022-09":[312828,444934],"2022-10":[318465,451092],"2022-11":[320719,454880],"2022-12":[321095,457363],"2023-01":[329174,465346],"2023-02":[333120,470426],"2023-03":[336877,475405],"2023-04":[339320,479489],"2023-05":[339320,481874],"2023-06":[339320,484280],"2023-07":[338569,486169],"2023-08":[338569,488632],"2023-09":[337253,490177],"2023-10":[338193,493395],"2023-11":[340635,497757],"2023-12":[341011,500655],"2024-01":[342326,504286],"2024-02":[343265,507687],"2024-03":[344017,510993],"2024-04":[347775,516582],"2024-05":[348151,519707],"2024-06":[348526,522876],"2024-07":[353411,529476],"2024-08":[353787,532462],"2024-09":[354163,535206],"2024-10":[355290,538279],"2024-11":[356981,541541],"2024-12":[356981,543279],"2025-01":[360551,547490],"2025-02":[361678,549602],"2025-03":[362430,551182],"2025-04":[363880,554568],"2025-05":[363152,555968],"2025-06":[363515,558209],"2025-07":[364606,561019],"2025-08":[364606,562338],"2025-09":[364606,563661],"2025-10":[364970,565269],"2025-11":[365335,566881],"2025-12":[365335,568215],"2026-01":[367892,571541],"2026-02":[368996,573744],"2026-03":[373055,578248],"2026-04":[375293,581344],"2026-05":[374167,581836],"2026-06":[373044,582329],"2026-07":[373044,583698],"2026-08":[373044,583698],"2026-09":[373044,583698],"2026-10":[371552,582530],"2026-11":[370809,581947]}</script>
+<script id="contract-core">// Czysta matematyka kalkulatorów. Kwoty: BigInt groszy; kotwice: 1/1000 pkt
+// indeksu (PLN/TLN = kotwica / 100000). Ułamki TLN: { n, d } z d > 0.
+// Odczyty opisują miesiąc odniesienia, nie datę faktycznej publikacji.
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.TalentCalc = api;
+})(globalThis, function () {
+  'use strict';
+
+  const DAY_MS = 86400000;
+  const MAX_INSTALLMENTS = 1200;
+
+  function parseAmount(value) {
+    const parts = String(value).trim().match(/^(\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.](\d{1,2}))?$/);
+    if (!parts) throw new Error('Wpisz kwotę w PLN, np. 10 000,00.');
+    const amount = BigInt(parts[1].replace(/\D/g, '')) * 100n + BigInt((parts[2] || '').padEnd(2, '0'));
+    requireAmount(amount);
+    return amount;
+  }
+
+  function requireAmount(amount, allowZero = false) {
+    if (typeof amount !== 'bigint' || amount < 0n || (!allowZero && amount === 0n)) {
+      throw new Error(allowZero ? 'Kwota nie może być ujemna.' : 'Kwota musi być większa od zera.');
+    }
+  }
+
+  function parseRate(value) {
+    const parts = String(value).trim().match(/^(\d+)(?:[,.](\d{1,2}))?$/);
+    if (!parts) throw new Error('Wpisz nominalne oprocentowanie roczne w procentach, np. 10 lub 7,25.');
+    return BigInt(parts[1]) * 100n + BigInt((parts[2] || '').padEnd(2, '0'));
+  }
+
+  function monthIndex(month) {
+    if (typeof month !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || month.startsWith('0000-')) {
+      throw new Error('Wybierz prawidłowy rok i miesiąc.');
+    }
+    const [year, part] = month.split('-').map(Number);
+    return year * 12 + part - 1;
+  }
+
+  function monthFromIndex(index) {
+    if (!Number.isSafeInteger(index) || index < 12 || index >= 120000) {
+      throw new Error('Miesiąc poza obsługiwanym zakresem.');
+    }
+    return String(Math.floor(index / 12)).padStart(4, '0') + '-' + String(index % 12 + 1).padStart(2, '0');
+  }
+
+  function addMonths(month, count) {
+    if (!Number.isSafeInteger(count)) throw new Error('Nieprawidłowa liczba miesięcy.');
+    return monthFromIndex(monthIndex(month) + count);
+  }
+
+  function monthDistance(start, end) {
+    const count = monthIndex(end) - monthIndex(start);
+    if (count < 0) throw new Error('Miesiąc rozliczenia nie może poprzedzać miesiąca początkowego.');
+    return count;
+  }
+
+  function todayWarsaw(date = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).formatToParts(date);
+    const iso = ['year', 'month', 'day'].map(type => parts.find(part => part.type === type).value).join('-');
+    return { date: iso, month: iso.slice(0, 7) };
+  }
+
+  function cutoffMonth(asOf) {
+    const month = asOf === undefined ? todayWarsaw().month : asOf;
+    monthIndex(month);
+    return month;
+  }
+
+  function validPair(pair) {
+    return Array.isArray(pair) && Number.isSafeInteger(pair[0]) && pair[0] > 0 &&
+      Number.isSafeInteger(pair[1]) && pair[1] > 0;
+  }
+
+  // Od I 2027 odróżniamy miesiąc obserwacji od miesiąca obowiązywania.
+  // W zamrożonym rejestrze nie ma jeszcze przyszłych miesięcy; informacje
+  // o zapowiedzi wynikają osobno z jawnej historii faktycznych publikacji.
+  const EFFECTIVE_BOOK = Symbol('talent-effective-book');
+
+  function validISODate(date) {
+    if (typeof date !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(date) || date.startsWith('0000-')) return false;
+    const parsed = new Date(date + 'T00:00:00Z');
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
+  }
+
+  function publication(value) {
+    if (!value || !validPair([value.price, value.anchor]) || !validISODate(value.publishedOn)) {
+      throw new Error('Nieprawidłowy wpis rejestru publikacji TLN.');
+    }
+    monthIndex(value.observationMonth);
+    return Object.freeze({
+      anchor: value.anchor, price: value.price, observationMonth: value.observationMonth, publishedOn: value.publishedOn,
+    });
+  }
+
+  // Adapter zwraca dotychczasową mapę kluczy YYYY-MM, lecz obcina
+  // odczyty badawcze od granicy nowej reguły. Obiekty wejściowe nie
+  // są modyfikowane. Wszystkie kalkulatory korzystają z jednego resolvera.
+  function withEffectiveRates(historicRates, effectiveData) {
+    if (!effectiveData || !Array.isArray(effectiveData.publications) || !effectiveData.values ||
+        typeof effectiveData.values !== 'object' || Array.isArray(effectiveData.values)) {
+      throw new Error('Brak prawidłowego rejestru wartości obowiązujących TLN.');
+    }
+    const firstMonth = effectiveData.firstMonth;
+    monthIndex(firstMonth);
+    const publications = effectiveData.publications.map(publication).sort((a, b) =>
+      a.publishedOn.localeCompare(b.publishedOn) || a.observationMonth.localeCompare(b.observationMonth));
+    // Dwa różne odczyty z identycznym znacznikiem publikacji nie mają
+    // deterministycznego tie-breaku i powinny zostać wyjaśnione u źródła.
+    for (let i = 1; i < publications.length; i++) {
+      const prev = publications[i - 1], next = publications[i];
+      if (prev.publishedOn === next.publishedOn && prev.observationMonth === next.observationMonth &&
+          (prev.anchor !== next.anchor || prev.price !== next.price)) {
+        throw new Error('Sprzeczne publikacje dla tego samego odczytu TLN.');
+      }
+    }
+    const values = Object.create(null);
+    for (const [month, entry] of Object.entries(effectiveData.values)) {
+      monthIndex(month);
+      const frozen = publication(entry);
+      if (month < firstMonth || frozen.publishedOn >= month + '-01') {
+        throw new Error('Nieprawidłowa data zamrożonej wartości TLN.');
+      }
+      values[month] = frozen;
+    }
+    const book = Object.fromEntries(Object.entries(historicRates)
+      .filter(([month, pair]) => month < firstMonth && validPair(pair))
+      .map(([month, pair]) => [month, Object.freeze([pair[0], pair[1]])]));
+    Object.defineProperty(book, EFFECTIVE_BOOK, {
+      value: Object.freeze({ firstMonth, publications: Object.freeze(publications), values: Object.freeze(values) }),
+    });
+    return Object.freeze(book);
+  }
+
+  function effectivePublication(book, month, { frozen = true, asOfDate } = {}) {
+    const boundary = month + '-01';
+    if (frozen && book.values[month]) return book.values[month];
+    // Najnowsza faktyczna publikacja SPRZED początku miesiąca. Przy
+    // tym samym dniu publikacji wygrywa nowszy miesiąc obserwacji.
+    for (let i = book.publications.length - 1; i >= 0; i--) {
+      const item = book.publications[i];
+      if (item.publishedOn < boundary && (asOfDate === undefined || item.publishedOn <= asOfDate)) return item;
+    }
+    return null;
+  }
+
+  function emptyQuote(month, book) {
+    const empty = { requestedMonth: month, month: null, anchor: null, price: null };
+    return book ? { ...empty, basis: month < book.firstMonth ? 'historical' : 'effective',
+      observationMonth: null, publishedOn: null } : empty;
+  }
+
+  function effectiveQuote(month, item, status, book) {
+    return item
+      ? { requestedMonth: month, month, ...item, basis: 'effective', status }
+      : { ...emptyQuote(month, book), status: 'missing' };
+  }
+
+  function historicalQuote(quote, book) {
+    if (!book) return quote;
+    const published = book.publications.find(item => item.observationMonth === quote.month &&
+      item.anchor === quote.anchor && item.price === quote.price);
+    return { ...quote, basis: 'historical', observationMonth: quote.month, publishedOn: published?.publishedOn ?? null };
+  }
+
+  function latestMonth(rates, through) {
+    const book = rates[EFFECTIVE_BOOK];
+    const cutoff = book && through === undefined ? todayWarsaw().month : through;
+    if (cutoff !== undefined) monthIndex(cutoff);
+    if (book && cutoff >= book.firstMonth && effectivePublication(book, cutoff)) return cutoff;
+    const historic = Object.keys(rates).filter(month => /^\d{4}-(0[1-9]|1[0-2])$/.test(month) &&
+      !month.startsWith('0000-') && (cutoff === undefined || month <= cutoff) && validPair(rates[month]));
+    const frozen = book ? Object.keys(book.values).filter(month => month <= cutoff) : [];
+    return [...historic, ...frozen].sort().at(-1) || null;
+  }
+
+  // Historyczna symulacja nie staje się ostatecznym rozliczeniem tylko
+  // dlatego, że znamy dzisiaj odczyt. Po zmianie reguły każdy miesiąc
+  // ma znany od początku kurs; jeśli nie ma żadnej publikacji uprawnionej
+  // do użycia, nie wstawiamy starszej surowej kotwicy jako zastępczej.
+  function reading(rates, month, { asOf, preview = false } = {}) {
+    monthIndex(month);
+    const cutoff = cutoffMonth(asOf);
+    const book = rates[EFFECTIVE_BOOK];
+    const empty = emptyQuote(month, book);
+    if (month > cutoff) return { ...empty, status: 'future' };
+    if (book && month >= book.firstMonth) {
+      return effectiveQuote(month, effectivePublication(book, month), 'known', book);
+    }
+    if (validPair(rates[month])) {
+      return historicalQuote({ requestedMonth: month, month, price: rates[month][0], anchor: rates[month][1], status: 'known' }, book);
+    }
+    const previous = preview ? latestMonth(rates, month) : null;
+    return previous
+      ? historicalQuote({ requestedMonth: month, month: previous, price: rates[previous][0],
+        anchor: rates[previous][1], status: 'preview' }, book)
+      : { ...empty, status: 'missing' };
+  }
+
+  // Zapowiedziany następny miesiąc można wyświetlić jeszcze przed jego
+  // początkiem, ale nigdy zaksięgować w reading/ledger/invoice. Do dnia
+  // dzisiejszego włącznie; kolejna publikacja przed granicą zmieni zapowiedź.
+  function announcedRate(rates, month, { asOfDate = todayWarsaw().date } = {}) {
+    monthIndex(month);
+    if (!validISODate(asOfDate)) throw new Error('Nieprawidłowa data zapowiedzi TLN.');
+    const asOf = asOfDate.slice(0, 7);
+    if (month <= asOf) return reading(rates, month, { asOf });
+    const book = rates[EFFECTIVE_BOOK];
+    if (!book || month < book.firstMonth || month !== addMonths(asOf, 1)) {
+      return { ...emptyQuote(month, book), status: 'future' };
+    }
+    return effectiveQuote(month, effectivePublication(book, month, { frozen: false, asOfDate }), 'announced', book);
+  }
+
+  function roundRatio(n, d) {
+    if (d <= 0n) throw new Error('Nieprawidłowy mianownik.');
+    if (n < 0n) return -roundRatio(-n, d);
+    return (2n * n + d) / (2n * d);
+  }
+
+  function gcd(a, b) {
+    a = a < 0n ? -a : a;
+    b = b < 0n ? -b : b;
+    while (b) [a, b] = [b, a % b];
+    return a;
+  }
+
+  function ratio(n, d = 1n) {
+    if (!d) throw new Error('Dzielenie przez zero.');
+    if (d < 0n) [n, d] = [-n, -d];
+    const factor = gcd(n, d);
+    return { n: n / factor, d: d / factor };
+  }
+
+  const subtract = (a, b) => ratio(a.n * b.d - b.n * a.d, a.d * b.d);
+  const tlnFor = (cents, anchor) => ratio(cents * 1000n, BigInt(anchor));
+  const centsFor = (tln, anchor) => roundRatio(tln.n * BigInt(anchor), tln.d * 1000n);
+  const settlementCents = (tln, anchor) => {
+    const cents = centsFor(tln, anchor);
+    return cents === 0n && tln.n > 0n ? 1n : cents;
+  };
+
+  function formatTLN(value, precision = 2) {
+    if (value == null) return '—';
+    if (!Number.isInteger(precision) || precision < 0 || precision > 12) throw new Error('Nieprawidłowa precyzja.');
+    const scale = 10n ** BigInt(precision);
+    const rounded = roundRatio(value.n * scale, value.d);
+    const negative = rounded < 0n;
+    const abs = negative ? -rounded : rounded;
+    const intPart = (abs / scale).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    return (negative ? '−' : '') + intPart + (precision ? ',' + (abs % scale).toString().padStart(precision, '0') : '');
+  }
+
+  function indexedAmount(amount, from, to) {
+    return roundRatio(amount * BigInt(to), BigInt(from));
+  }
+
+  function calculateInvoice(rates, amount, start, end, { asOf, preview = false } = {}) {
+    requireAmount(amount);
+    monthDistance(start, end);
+    const from = reading(rates, start, { asOf, preview });
+    const to = reading(rates, end, { asOf, preview });
+    const status = from.status === 'future' || to.status === 'future' ? 'future'
+      : !from.anchor || !to.anchor ? 'missing'
+      : from.status === 'preview' || to.status === 'preview' ? 'preview' : 'known';
+    return {
+      nominal: amount,
+      cpi: from.price && to.price ? indexedAmount(amount, from.price, to.price) : null,
+      talent: from.anchor && to.anchor ? indexedAmount(amount, from.anchor, to.anchor) : null,
+      from, to, startMonth: start, endMonth: end, status,
+    };
+  }
+
+  // Konwencja benchmarku obligacji: ACT/365 pomiędzy OSTATNIMI dniami
+  // wybranych miesięcy; nie dotyczy kotwicy TLN ani CPI.
+  function monthEndMillis(month) {
+    const index = monthIndex(month);
+    const date = new Date(0);
+    date.setUTCFullYear(Math.floor(index / 12), index % 12 + 1, 0);
+    return date.getTime();
+  }
+
+  function bondValue(market, amount, start, end) {
+    requireAmount(amount);
+    monthDistance(start, end);
+    let cursor = monthEndMillis(start);
+    const finish = monthEndMillis(end);
+    const days = (finish - cursor) / DAY_MS;
+    let weightedRate = 0n;
+    while (cursor < finish) {
+      const current = new Date(cursor);
+      const month = String(current.getUTCFullYear()).padStart(4, '0') + '-' +
+        String(current.getUTCMonth() + 1).padStart(2, '0');
+      if (!Number.isSafeInteger(market[month])) return { missing: month };
+      current.setUTCDate(1);
+      current.setUTCMonth(current.getUTCMonth() + 1);
+      const next = Math.min(finish, current.getTime());
+      weightedRate += (BigInt(market[month]) + 100n) * BigInt((next - cursor) / DAY_MS);
+      cursor = next;
+    }
+    const interest = roundRatio(amount * weightedRate, 365n * 10000n);
+    return { days, interest, total: amount + interest, annualRate: days ? Number(weightedRate) / days / 100 : null };
+  }
+
+  function scheduleMonths(start, end, count) {
+    const months = monthDistance(start, end);
+    if (!Number.isSafeInteger(count) || count < 1 || count > months || count > MAX_INSTALLMENTS) {
+      throw new Error('Liczba rat musi wynosić od 1 do liczby miesięcy spłaty (maks. ' + MAX_INSTALLMENTS + ').');
+    }
+    return Array.from({ length: count }, (_, i) => addMonths(start, Math.ceil((i + 1) * months / count)));
+  }
+
+  // Równa nominalna rata przy oprocentowaniu okresowym q * odstęp_miesięcy/12.
+  // q podany w bps (10% = 1000). Odsetki od salda; ostatnia rata wyrównuje grosze.
+  function fixedLoanSchedule(amount, annualRate, start, months) {
+    requireAmount(amount);
+    if (typeof annualRate !== 'bigint' || annualRate < 0n) throw new Error('Nieprawidłowe oprocentowanie.');
+    if (!Array.isArray(months) || months.length < 1 || months.length > MAX_INSTALLMENTS) throw new Error('Brak harmonogramu rat.');
+    let last = start;
+    const gaps = months.map(month => {
+      const delta = monthDistance(last, month);
+      if (!delta) throw new Error('Terminy rat muszą być ściśle rosnące.');
+      last = month;
+      return BigInt(delta);
+    });
+
+    const denominator = 120000n;
+    let growth = 1n;
+    let weight = 0n;
+    let scale = 1n;
+    for (const gap of gaps) {
+      const factor = denominator + annualRate * gap;
+      growth *= factor;
+      scale *= denominator;
+      weight = weight * factor + scale;
+    }
+    const equalPayment = roundRatio(amount * growth, weight);
+    let balance = amount;
+    return months.map((month, i) => {
+      const interest = roundRatio(balance * annualRate * gaps[i], denominator);
+      const due = balance + interest;
+      const installment = i === months.length - 1 || equalPayment > due ? due : equalPayment;
+      balance = due - installment;
+      return { month, interest, installment, balance };
+    });
+  }
+
+  // Rozwiąż P=Σ p_i/(1+r)^(d_i/12) w skali log(1+r).
+  // Nie konwertujemy olbrzymich wartości BigInt na Number przed logarytmem.
+  function logBigInt(value) {
+    const s = value.toString();
+    const prefix = s.slice(0, 15);
+    return Math.log(Number(prefix)) + (s.length - prefix.length) * Math.LN10;
+  }
+
+  function effectiveAnnualRate(amount, start, flows) {
+    requireAmount(amount);
+    monthIndex(start);
+    if (!Array.isArray(flows) || !flows.length) return null;
+    const positive = [];
+    let sum = 0n;
+    const logPrincipal = logBigInt(amount);
+    for (const row of flows) {
+      const delta = monthDistance(start, row.month);
+      if (!delta || typeof row.installment !== 'bigint' || row.installment < 0n) return null;
+      sum += row.installment;
+      if (row.installment) positive.push({ fraction: logBigInt(row.installment) - logPrincipal, t: delta / 12 });
+    }
+    if (!positive.length) return null;
+    if (sum === amount) return 0;
+    const present = x => {
+      const terms = positive.map(row => row.fraction - x * row.t);
+      const max = Math.max(...terms);
+      return max + Math.log(terms.reduce((total, term) => total + Math.exp(term - max), 0));
+    };
+    let lo = -1;
+    let hi = 1;
+    while (present(lo) < 0 && lo > -2048) lo *= 2;
+    while (present(hi) > 0 && hi < 2048) hi *= 2;
+    if (present(lo) < 0 || present(hi) > 0) return null;
+    for (let i = 0; i < 100; i++) {
+      const mid = (lo + hi) / 2;
+      if (present(mid) > 0) lo = mid;
+      else hi = mid;
+    }
+    const rate = Math.expm1((lo + hi) / 2);
+    return Number.isFinite(rate) && rate > -1 ? rate : null;
+  }
+
+  function applyPayment(balance, amount, anchor) {
+    requireAmount(amount, true);
+    const beforePLN = centsFor(balance, anchor);
+    const fullRepaymentPLN = settlementCents(balance, anchor);
+    const paymentTLN = tlnFor(amount, anchor);
+    let appliedTLN = paymentTLN;
+    let afterTLN = subtract(balance, paymentTLN);
+    let overpaidPLN = 0n;
+    // Jeśli groszowa kwota pełnej spłaty pokryta, wyrównaj resztę
+    // mniejszą niż pół grosza; nie utrzymujemy fantomowego długu ułamka grosza.
+    if (amount > 0n && amount >= fullRepaymentPLN) {
+      overpaidPLN = amount - fullRepaymentPLN;
+      appliedTLN = balance;
+      afterTLN = ratio(0n);
+    }
+    return {
+      beforePLN, fullRepaymentPLN, paymentTLN, appliedTLN, afterTLN,
+      afterPLN: centsFor(afterTLN, anchor), overpaidPLN,
+    };
+  }
+
+  function archivalLoan(rates, amount, start, end, count, annualRate, { asOf } = {}) {
+    requireAmount(amount);
+    const months = scheduleMonths(start, end, count);
+    const opening = reading(rates, start, { asOf });
+    const share = opening.anchor ? ratio(amount * 1000n, BigInt(opening.anchor) * BigInt(count)) : null;
+    let running = opening.anchor ? tlnFor(amount, opening.anchor) : null;
+    const rows = months.map((month, i) => {
+      const quote = reading(rates, month, { asOf });
+      const base = { month, anchor: quote.anchor, reading: quote, installment: null, plannedTLN: share };
+      if (quote.status !== 'known') {
+        running = null;
+        return { ...base, status: quote.status };
+      }
+      if (!share || (i === count - 1 && !running)) {
+        return { ...base, status: 'blocked' };
+      }
+
+      // Dla wcześniejszych rat z nieznanym saldem nadal znamy ich
+      // planowaną równą część TLN. Ostatecznej raty nie wyznaczamy z luką.
+      let installment = centsFor(share, quote.anchor);
+      if (running) {
+        const due = settlementCents(running, quote.anchor);
+        installment = i === count - 1 || installment > due ? due : installment;
+        if (i !== count - 1) running = applyPayment(running, installment, quote.anchor).afterTLN;
+        else running = ratio(0n);
+      }
+      return { ...base, installment, status: 'known' };
+    });
+
+    const fixedRows = fixedLoanSchedule(amount, annualRate, start, months);
+    let talentKnownTotal = 0n;
+    let comparableFixedTotal = 0n;
+    let knownCount = 0;
+    for (const [i, row] of rows.entries()) {
+      if (row.status !== 'known') continue;
+      talentKnownTotal += row.installment;
+      comparableFixedTotal += fixedRows[i].installment;
+      knownCount++;
+    }
+    const complete = knownCount === count;
+    const fixedTotal = fixedRows.reduce((total, row) => total + row.installment, 0n);
+    return {
+      months, opening, rows, fixedRows, complete, knownCount, talentKnownTotal, comparableFixedTotal,
+      talentTotal: complete ? talentKnownTotal : null,
+      fixedTotal,
+      difference: complete ? talentKnownTotal - fixedTotal : null,
+      talentIRR: complete ? effectiveAnnualRate(amount, start, rows) : null,
+      fixedIRR: effectiveAnnualRate(amount, start, fixedRows),
+    };
+  }
+
+  function validatePayments(amount, start, payments, valuationMonth, asOf) {
+    requireAmount(amount);
+    monthDistance(start, valuationMonth);
+    const cutoff = cutoffMonth(asOf);
+    if (start > cutoff) throw new Error('Miesiąc wypłaty pożyczki nie może być przyszły.');
+    if (!Array.isArray(payments)) throw new Error('Nieprawidłowy rejestr wpłat.');
+    return payments.map((payment, inputIndex) => {
+      requireAmount(payment.amount);
+      monthDistance(start, payment.month);
+      monthDistance(payment.month, valuationMonth);
+      if (payment.month > cutoff) throw new Error('Nie można zapisać przyszłej wpłaty.');
+      return { month: payment.month, amount: payment.amount, inputIndex };
+    }).sort((a, b) => a.month.localeCompare(b.month) || a.inputIndex - b.inputIndex);
+  }
+
+  function computeLedger(rates, amount, start, payments, valuationMonth, { asOf, preview }) {
+    const substitutions = [];
+    function getReading(month) {
+      const quote = reading(rates, month, { asOf, preview });
+      if (quote.status === 'preview' && !substitutions.some(item => item.requestedMonth === month)) substitutions.push(quote);
+      return quote;
+    }
+    const opening = getReading(start);
+    const initialTLN = opening.anchor ? tlnFor(amount, opening.anchor) : null;
+    let balance = initialTLN;
+    let knownBalanceTLN = opening.status === 'known' ? balance : null;
+    let knownBalanceMonth = knownBalanceTLN ? start : null;
+    let knownBalancePLN = knownBalanceTLN ? amount : null;
+    let knownPaymentsCount = 0;
+    let paymentsTotal = 0n;
+    let pendingCount = 0;
+    let approximate = opening.status === 'preview';
+    const rows = payments.map(payment => {
+      paymentsTotal += payment.amount;
+      const quote = getReading(payment.month);
+      const base = { ...payment, anchor: quote.anchor, reading: quote, paymentTLN: null,
+        appliedTLN: null, balanceTLN: null, balancePLN: null, overpaidPLN: null, beforePLN: null };
+      if (!quote.anchor) {
+        pendingCount++;
+        balance = null;
+        return { ...base, status: quote.status };
+      }
+      if (!balance) {
+        pendingCount++;
+        return { ...base, paymentTLN: tlnFor(payment.amount, quote.anchor), status: 'blocked' };
+      }
+      approximate ||= quote.status === 'preview';
+      const applied = applyPayment(balance, payment.amount, quote.anchor);
+      balance = applied.afterTLN;
+      if (!approximate) {
+        knownBalanceTLN = balance;
+        knownBalanceMonth = payment.month;
+        knownBalancePLN = applied.afterPLN;
+        knownPaymentsCount++;
+      }
+      return {
+        ...base, status: approximate ? 'preview' : 'known', paymentTLN: applied.paymentTLN,
+        appliedTLN: applied.appliedTLN, beforePLN: applied.beforePLN,
+        balanceTLN: balance, balancePLN: applied.afterPLN, overpaidPLN: applied.overpaidPLN,
+      };
+    });
+    const valuationReading = getReading(valuationMonth);
+    const balancePLN = balance && valuationReading.anchor ? centsFor(balance, valuationReading.anchor) : null;
+    const complete = Boolean(initialTLN && pendingCount === 0 && balancePLN !== null);
+    return {
+      opening, initialTLN, rows, knownBalanceTLN, knownBalanceMonth, knownBalancePLN,
+      knownPaymentsCount, paymentsTotal, pendingCount, balanceTLN: balance, balancePLN,
+      valuationReading, complete, approximate: substitutions.length > 0, substitutions,
+    };
+  }
+
+  // Strict zawsze używa kotwicy ZA miesiąc. Oczekująca wpłata blokuje
+  // dalsze saldo. Preview opcjonalnie daje osobny, niewiążący scenariusz.
+  function ledger(rates, amount, start, payments, valuationMonth, { asOf, preview = false } = {}) {
+    const ordered = validatePayments(amount, start, payments, valuationMonth, asOf);
+    const strict = computeLedger(rates, amount, start, ordered, valuationMonth, { asOf, preview: false });
+    let estimate = null;
+    if (preview && !strict.complete && strict.valuationReading.status !== 'future') {
+      const candidate = computeLedger(rates, amount, start, ordered, valuationMonth, { asOf, preview: true });
+      if (candidate.approximate) estimate = candidate;
+    }
+    return { ...strict, preview: estimate };
+  }
+
+  // Pola przed/po są poglądowe, gdy status=preview. Nie modyfikuje payments.
+  function previewPayment(rates, amount, start, payments, next, { asOf, preview = true } = {}) {
+    requireAmount(next.amount, true);
+    const knownLedger = ledger(rates, amount, start, payments, next.month, { asOf, preview });
+    const estimateLedger = knownLedger.preview;
+    const selected = knownLedger.complete ? knownLedger : estimateLedger && estimateLedger.complete ? estimateLedger : null;
+    const empty = {
+      beforeTLN: null, beforePLN: null, fullRepaymentPLN: null, paymentTLN: null, appliedTLN: null, afterTLN: null,
+      afterPLN: null, overpaidPLN: null, paymentsTotal: knownLedger.paymentsTotal,
+      reading: knownLedger.valuationReading, knownLedger, estimate: null,
+    };
+    if (!selected) return { ...empty, status: knownLedger.valuationReading.status === 'future' ? 'future' : 'missing' };
+    const quote = selected.valuationReading;
+    const applied = applyPayment(selected.balanceTLN, next.amount, quote.anchor);
+    const result = {
+      ...applied, beforeTLN: selected.balanceTLN, reading: quote, paymentsTotal: knownLedger.paymentsTotal,
+      substitutions: selected.substitutions,
+    };
+    return {
+      ...result, status: selected.approximate ? 'preview' : 'known', knownLedger,
+      estimate: selected.approximate ? result : null,
+    };
+  }
+
+  return {
+    parseAmount, parseRate, monthIndex, monthFromIndex, addMonths, monthDistance, todayWarsaw,
+    withEffectiveRates, latestMonth, reading, announcedRate, formatTLN, roundRatio, calculateInvoice, bondValue, scheduleMonths,
+    fixedLoanSchedule, effectiveAnnualRate, archivalLoan, ledger, previewPayment, MAX_INSTALLMENTS,
+  };
+});</script>
+<script id="contract-script">// Adapter DOM; wspólny wybór miesiąca działa również na stronie głównej.
+(() => {
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = require('./kalkulator_core.js');
+    return;
+  }
+  const C = window.TalentCalc;
+  if (!C) return;
+  const $ = id => document.getElementById(id);
+  const monthNames = new Intl.DateTimeFormat('pl-PL', {month:'long', timeZone:'UTC'});
+  const monthLabel = m => m ? `${monthNames.format(new Date(Date.UTC(2000, Number(m.slice(5))-1)))} ${m.slice(0,4)}` : '—';
+  const dateLabel = d => d.split('-').reverse().join('.');
+  function monthPicker(id, first, initial, changed=()=>{}) {
+    const fieldset=$(id), [year, month]=fieldset.querySelectorAll('select');
+    const todayButton=fieldset.querySelector('[data-today]');
+    function options(el, title, values, label=v=>v) {
+      el.replaceChildren(new Option(title,''),...values.map(v=>new Option(label(v),v)));
+      el.disabled=values.length===0;
+    }
+    function years(selectedYear) {
+      const now=C.todayWarsaw().month;
+      const list=Array.from({length:Math.max(0,Number(now.slice(0,4))-Number(first.slice(0,4))+1)},(_,i)=>String(Number(now.slice(0,4))-i));
+      options(year,'Rok',list);
+      if(list.includes(selectedYear)) year.value=selectedYear;
+    }
+    function selectMonths(selectedMonth) {
+      const now=C.todayWarsaw().month;
+      const list=Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')).filter(v=>`${year.value}-${v}`>=first && `${year.value}-${v}`<=now);
+      options(month,'Miesiąc',year.value?list:[],v=>monthNames.format(new Date(Date.UTC(2000,Number(v)-1))));
+      if(list.includes(selectedMonth)) month.value=selectedMonth;
+    }
+    const picker={
+      get:()=>year.value&&month.value?`${year.value}-${month.value}`:'',
+      set:(period,notify=true)=>{
+        years(period?.slice(0,4)); selectMonths(period?.slice(5));
+        if(notify) changed();
+      }
+    };
+    year.addEventListener('change',()=>{selectMonths(month.value);changed();});
+    month.addEventListener('change',changed);
+    todayButton.addEventListener('click',()=>picker.set(C.todayWarsaw().month));
+    picker.set(initial,false);
+    return picker;
+  }
+  window.TalentMonthPicker=monthPicker;
+
+  const form=$('contract-form');
+  if(!form) return;
+  const rawRates=JSON.parse($('contract-rates').textContent);
+  const registry=JSON.parse($('talent-effective-data').textContent);
+  const rates=C.withEffectiveRates(rawRates,registry);
+  const market=JSON.parse($('contract-market-3m').textContent);
+  const first=Object.keys(rates).sort()[0];
+  const asOf=()=>C.todayWarsaw().month;
+  const last=()=>C.latestMonth(rates,asOf());
+  if(!first||!last()) { $('contract-status').textContent='Brak danych do kalkulatora.';return; }
+  const previous=(month,offset)=>{ const p=C.addMonths(month,-offset);return p<first?first:p; };
+  const cur=new Intl.NumberFormat('pl-PL',{style:'currency',currency:'PLN',useGrouping:'always'});
+  const rateFormat=new Intl.NumberFormat('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:5});
+  const percent=new Intl.NumberFormat('pl-PL',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
+  const status=$('contract-status');
+  const buttons=[...form.querySelectorAll('[data-contract-mode]')];
+  let mode='invoice', payments=[], editing=null;
+  function currency(cents) {
+    if(cents===null||cents===undefined) return '—';
+    if(cents<0n) return '−'+currency(-cents);
+    const fraction=String(cents%100n).padStart(2,'0');
+    return cur.formatToParts(cents/100n).map(p=>p.type==='fraction'?fraction:p.value).join('');
+  }
+  function amountText(cents) { return String(cents/100n)+','+String(cents%100n).padStart(2,'0'); }
+  function talent(v) { return v==null?'—':C.formatTLN(v,4)+' TLN'; }
+  const rateText=a=>a==null?'—':rateFormat.format(a/100000)+' zł/TLN';
+  const effective=m=>C.announcedRate(rates,m);
+  const knownPublication=m=>(registry.publications||[]).filter(p=>p.observationMonth===m&&p.publishedOn<=C.todayWarsaw().date).at(-1);
+  function rateInfo(r){
+    if(!r?.month||r?.anchor==null)return '—';
+    const p=r.month>=registry.firstMonth?(r.observationMonth&&r.publishedOn?r:effective(r.month)):knownPublication(r.month);
+    return r.month>=registry.firstMonth?
+      `kurs na ${monthLabel(r.month)} · ${rateText(r.anchor)}${p?` (odczyt za ${monthLabel(p.observationMonth)}, ogłoszony ${dateLabel(p.publishedOn)})`:''}`:
+      `historyczny odczyt za ${monthLabel(r.month)} · ${rateText(r.anchor)}${p?` (ogłoszony ${dateLabel(p.publishedOn)})`:''}`;
+  }
+  function periodInfo(a,b=a){
+    if(b<registry.firstMonth)return 'Symulacja historyczna według odczytów za wybrane miesiące (nie według dat ich ogłoszenia).';
+    if(a<registry.firstMonth)return 'Okres mieszany: do grudnia 2026 rekonstrukcja historyczna, od stycznia 2027 kurs obowiązujący przez cały miesiąc.';
+    return 'Kursy obowiązujące w wybranych miesiącach od stycznia 2027; wartości nie zmieniają się w trakcie miesiąca.';
+  }
+
+  const irr=(v)=>v==null?'— (brak pełnego harmonogramu)':percent.format(v);
+  function output(id,text) { $(id).textContent=text; }
+  function todayInfo() { return `Dziś: ${dateLabel(C.todayWarsaw().date)}.`; }
+  function previewInfo(substitutions=[]) {
+    const unique=[...new Map(substitutions.map(s=>[s.requestedMonth,s])).values()];
+    return 'Podgląd poglądowy — według ostatniego opublikowanego odczytu za wcześniejszy miesiąc. '+unique.map(s=>`Za ${monthLabel(s.requestedMonth)} użyto w podglądzie ${rateInfo(s)}`).join('; ')+'.';
+  }
+  function awaiting(month) { return month<registry.firstMonth?`Brak historycznego odczytu za ${monthLabel(month)}.`:`Brak udokumentowanego kursu rozliczeniowego na ${monthLabel(month)}.`; }
+  function fail(e) { status.textContent=e.message; }
+  function clearStatus() { status.textContent=''; }
+  function rows(bodyId, records, values, numbered=true) {
+    const body=$(bodyId); body.replaceChildren();
+    records.forEach((row,i)=>{
+      const tr=body.insertRow();
+      if(numbered) { const th=document.createElement('th');th.scope='row';th.textContent=String(i+1);tr.append(th); }
+      for(const value of values(row,i)) {
+        const td=tr.insertCell();
+        if(value instanceof Node) td.append(value); else td.textContent=value;
+        if(typeof value==='string' && value.length>22) td.classList.add('status-cell');
+      }
+    });
+  }
+  function readAmount(id) { return C.parseAmount($(id).value); }
+  function validMonth(picker) { const p=picker.get();if(!p)throw new Error('Wybierz rok i miesiąc.');return p; }
+  function hideInvoice(){ $('contract-result').hidden=true;clearStatus(); }
+  function hideArchive(){ $('contract-loan-result').hidden=true;clearStatus(); }
+  const issue=monthPicker('contract-issued',first,previous(last(),12),hideInvoice);
+  const paid=monthPicker('contract-paid',first,asOf(),hideInvoice);
+  const disbursed=monthPicker('contract-disbursed',first,previous(last(),120),hideArchive);
+  const archiveEnd=monthPicker('contract-archive-end',first,last(),hideArchive);
+  const start=monthPicker('ledger-start',first,last(),refreshLedger);
+  const valuation=monthPicker('ledger-valuation',first,asOf(),refreshLedger);
+  const paymentMonth=monthPicker('ledger-payment-month',first,asOf(),refreshPreview);
+  output('contract-range',`Odczyty historyczne od ${monthLabel(first)}; od stycznia 2027 stosujemy miesięczny kurs rozliczeniowy.`);
+  const lastPublished=(registry.publications||[]).map(p=>p.publishedOn).filter(d=>d<=C.todayWarsaw().date).sort().at(-1);
+  output('contract-publication-status',`Stan publikacji: ${lastPublished?dateLabel(lastPublished):'brak potwierdzonej daty'} · przed rozliczeniem odśwież stronę.`);
+
+  function showInvoice() {
+    clearStatus();$('contract-result').hidden=true;
+    try {
+      const amount=readAmount('contract-invoice-amount'), a=validMonth(issue),b=validMonth(paid);
+      const row=C.calculateInvoice(rates,amount,a,b,{asOf:asOf(),preview:true});
+      const preview=row.status==='preview';
+      output('contract-invoice-meta',`${todayInfo()} Symulacja za ${monthLabel(a)} → ${monthLabel(b)}. ${periodInfo(a,b)} ${preview?[row.from,row.to].filter(r=>r?.status==='preview').map(r=>awaiting(r.requestedMonth)).join(' ')+' '+previewInfo([row.from,row.to].filter(r=>r?.status==='preview')):row.status!=='known'?'Brak pełnych odczytów.':''}`);
+      output('contract-nominal',currency(row.nominal));output('contract-cpi',currency(row.cpi));output('contract-talent',currency(row.talent));
+      output('contract-talent-readings',row.talent==null?'Brak odczytu potrzebnego do przeliczenia.':`Podstawa rozliczenia: ${rateInfo(row.from)} → ${rateInfo(row.to)}.`);
+      // Ten sam wynik w groszach co na karcie. Formatowanie nie przelicza płatności.
+      const equation=(key,scale,total)=>total==null?'Brak danych':
+        `${currency(row.nominal)} × ${rateFormat.format(row.to[key]/scale)} ÷ ${rateFormat.format(row.from[key]/scale)} ≈ ${currency(total)}`;
+      output('invoice-proof-tln','TLN · '+equation('anchor',100000,row.talent));
+      output('invoice-proof-cpi','CPI · '+equation('price',1000,row.cpi));
+      const bond=C.bondValue(market,amount,a,b);
+      output('contract-bond',currency(bond.total));
+      output('contract-bond-details',bond.missing?`Brak stopy 3M za ${monthLabel(bond.missing)}.`:`${bond.days} dni. ${bond.annualRate==null?'':`Średnie roczne oprocentowanie ${Number(bond.annualRate).toLocaleString('pl-PL',{maximumFractionDigits:2})}%. `}Odsetki: ${currency(bond.interest)}.`);
+      $('contract-result').hidden=false;
+    } catch(e){ fail(e); }
+  }
+  $('contract-calculate').addEventListener('click',showInvoice);
+  for(const id of ['contract-issued','contract-paid']) $(id).querySelector('[data-today]').addEventListener('click',showInvoice);
+  $('invoice-latest').addEventListener('click',()=>{
+    if(!issue.get()||issue.get()>last()) { status.textContent='Miesiąc wystawienia musi mieć dostępny odczyt nie późniejszy niż ostatnia kotwica.';return; }
+    paid.set(last());showInvoice();
+  });
+  $('contract-invoice-amount').addEventListener('input',hideInvoice);
+
+  function showArchive() {
+    clearStatus();$('contract-loan-result').hidden=true;
+    try {
+      const amount=readAmount('contract-archive-amount'),a=validMonth(disbursed),b=validMonth(archiveEnd);
+      const count=Number($('contract-loan-count').value);
+      if(!Number.isSafeInteger(count)||count<=0)throw new Error('Podaj dodatnią całkowitą liczbę rat.');
+      const annualRate=C.parseRate($('contract-loan-rate').value);
+      const result=C.archivalLoan(rates,amount,a,b,count,annualRate,{asOf:asOf()});
+      output('contract-archive-meta',`${todayInfo()} Okres: ${monthLabel(a)} – ${monthLabel(b)}; ${count} rat. ${periodInfo(a,b)} ${result.complete?(b<registry.firstMonth?'Pełna symulacja historyczna.':'Pełna symulacja.'):'Symulacja niepełna. '+(b===asOf()&&C.reading(rates,b,{asOf:asOf()}).status!=='known'?awaiting(b):'Nie wszystkie odczyty są dostępne.')}`);
+      output('contract-loan-amount',currency(result.complete?result.talentTotal:result.talentKnownTotal));
+      output('contract-loan-total-label',result.complete?'Łączna suma rat':`Suma znanych rat (${result.knownCount} z ${count})`);
+      output('contract-fixed-amount',currency(result.fixedTotal));
+      output('contract-fixed-interest',`Koszt odsetek: ${currency(result.fixedTotal-amount)}`);
+      output('contract-talent-irr','IRR: '+irr(result.complete?result.talentIRR:null));
+      output('contract-fixed-irr','IRR: '+irr(result.complete?result.fixedIRR:null));
+      output('contract-fixed-comparable',result.complete?`Różnica sum TLN − stała: ${currency(result.difference)}. Zmiana kwoty nominalnej przy TLN: ${currency(result.talentTotal-amount)}.`:'Nie porównujemy niepełnej sumy TLN z pełną sumą stałą; IRR niepełnej symulacji nie jest wyliczane.');
+      rows('contract-loan-rows', result.rows, row=>[monthLabel(row.month),row.status==='known'&&row.month>=registry.firstMonth?rateInfo(C.reading(rates,row.month,{asOf:asOf()})):rateText(row.anchor),row.status==='known'?currency(row.installment):row.status==='future'?'Rata przyszła':row.status==='blocked'?'Brak odczytu wypłaty':'Brak odczytu']);
+      rows('contract-fixed-rows', result.fixedRows, row=>[monthLabel(row.month),currency(row.interest),currency(row.installment),currency(row.balance)]);
+      $('contract-loan-result').hidden=false;
+    }catch(e){fail(e);}
+  }
+  $('contract-archive-calculate').addEventListener('click',showArchive);
+  for(const id of ['contract-disbursed','contract-archive-end']) $(id).querySelector('[data-today]').addEventListener('click',showArchive);
+  $('archive-latest').addEventListener('click',()=>{archiveEnd.set(last());showArchive();});
+  for(const id of ['contract-archive-amount','contract-loan-rate','contract-loan-count']) $(id).addEventListener('input',hideArchive);
+
+  function appendText(parent,text,warning=false) {
+    const p=document.createElement('p');p.textContent=text;if(warning)p.classList.add('result-warning');parent.append(p);
+  }
+  function detailList(parent,values) {
+    const list=document.createElement('dl');
+    for(const [label,value] of values){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;list.append(dt,dd);}
+    parent.append(list);
+  }
+  function renderLedger(result,period) {
+    const wrap=$('ledger-summary');wrap.replaceChildren();
+    const historical=start.get()<registry.firstMonth;
+    appendText(wrap,`${todayInfo()} Wybrany miesiąc wyceny: ${monthLabel(period)}. ${periodInfo(start.get(),period)}`);
+    detailList(wrap,[['Kapitał TLN',talent(result.initialTLN)],['Suma faktycznie wpisanych wpłat',currency(result.paymentsTotal)]]);
+    if(result.complete){
+      detailList(wrap,[[historical?'Saldo według symulacji':'Pozostałe saldo',talent(result.balanceTLN)],['Wycena PLN',currency(result.balancePLN)],['Podstawa rozliczenia',rateInfo(result.valuationReading)],['Łączna kwota przy spłacie reszty według tego odczytu',currency(result.paymentsTotal+result.balancePLN)]]);
+    } else {
+      appendText(wrap,`${result.pendingCount?'Nierozliczone wpłaty: '+result.pendingCount+'. ':''}${result.balanceTLN!=null?'Brakuje ostatecznej wyceny PLN.':'Saldo ostateczne nie jest dostępne.'}`,true);
+      if(result.opening?.status==='missing') appendText(wrap,'Brak odczytu za miesiąc wypłaty: kapitał TLN i zweryfikowane saldo nie są jeszcze znane.',true);
+      if(result.valuationReading?.status==='missing') appendText(wrap,awaiting(period));
+      if(result.knownBalanceTLN!=null&&result.initialTLN!=null) detailList(wrap,[[(historical?'Saldo według dostępnych danych historycznych':'Ostatnie zweryfikowane saldo')+' (liczba wpłat: '+result.knownPaymentsCount+')',talent(result.knownBalanceTLN)],['Wycena według '+monthLabel(result.knownBalanceMonth),currency(result.knownBalancePLN)]]);
+      if(result.preview&&result.preview.balancePLN!=null) {
+        appendText(wrap,previewInfo(result.preview.substitutions),true);
+        detailList(wrap,[['Poglądowe saldo TLN',talent(result.preview.balanceTLN)],['Poglądowa wycena PLN',currency(result.preview.balancePLN)],['Poglądowa łączna kwota przy spłacie reszty według tego odczytu',currency(result.paymentsTotal+result.preview.balancePLN)]]);
+      }
+    }
+    const rowControls=(index)=>{
+      const span=document.createElement('span');
+      for(const [label,action] of [['Edytuj',()=>editPayment(index)],['Usuń',()=>removePayment(index)]]){
+        const button=document.createElement('button');button.type='button';button.textContent=label;
+        button.setAttribute('aria-label',`${label} wpłatę ${currency(payments[index].amount)} za ${monthLabel(payments[index].month)}`);button.addEventListener('click',action);span.append(button);
+      }
+      return span;
+    };
+    rows('ledger-rows',result.rows,row=>{
+      const state=row.status==='known'?rateInfo(row.reading):row.status==='blocked'?'Nierozliczona — wcześniejsza wpłata':row.month<registry.firstMonth?'Brak historycznego odczytu':'Brak udokumentowanego kursu';
+      const tl=row.status==='known'?talent(row.appliedTLN??row.paymentTLN):'—';
+      const extra=row.overpaidPLN>0n?` · nadwyżka: ${currency(row.overpaidPLN)}`:'';
+      return [monthLabel(row.month),currency(row.amount),state+extra,tl,row.status==='known'?talent(row.balanceTLN):'—',rowControls(row.inputIndex)];
+    },false);
+    $('ledger-empty').hidden=payments.length>0;
+  }
+  function refreshLedger() {
+    if(mode!=='ledger')return;
+    clearStatus();
+    const wrap=$('ledger-summary');wrap.replaceChildren();
+    try{
+      const amount=readAmount('ledger-principal'),m0=validMonth(start),period=validMonth(valuation);
+      const result=C.ledger(rates,amount,m0,payments,period,{asOf:asOf(),preview:true});
+      renderLedger(result,period);
+    }catch(e) {
+      if($('ledger-principal').value.trim()) appendText(wrap,e.message,true);
+      // Historia wejściowa pozostaje widoczna nawet przy błędzie wyceny.
+      rows('ledger-rows',payments,(p,i)=>{
+        const buttons=document.createElement('span');
+        for(const [label,fn] of [['Edytuj',()=>editPayment(i)],['Usuń',()=>removePayment(i)]]) {
+          const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.addEventListener('click',fn);buttons.append(btn);
+        }
+        return [monthLabel(p.month),currency(p.amount),'Nie rozliczono','—','—',buttons];
+      },false);
+      $('ledger-empty').hidden=payments.length>0;
+    }
+    refreshPreview();
+  }
+  function precedingPayments(month) {
+    return payments.filter((payment,i)=>i!==editing&&(payment.month<month||(payment.month===month&&(editing===null||i<editing))));
+  }
+  function paymentPreview(amount,month,value) {
+    return C.previewPayment(rates,amount,validMonth(start),precedingPayments(month),{month,amount:value},{asOf:asOf(),preview:true});
+  }
+  function refreshPreview(){
+    if(mode!=='ledger')return;
+    const node=$('ledger-preview');node.replaceChildren();
+    $('ledger-save').disabled=true;$('ledger-full').disabled=true;
+    try{
+      const amount=readAmount('ledger-principal'),month=validMonth(paymentMonth);
+      const raw=$('ledger-payment-amount').value.trim(),v=raw?C.parseAmount(raw):0n;
+      const result=paymentPreview(amount,month,v);
+      appendText(node,`${todayInfo()} Miesiąc wpłaty: ${monthLabel(month)}. ${periodInfo(start.get(),month)} ${result.status==='known'?'Podstawa rozliczenia: '+rateInfo(result.reading)+'.':result.reading?.status==='known'?'Podstawa rozliczenia: '+rateInfo(result.reading)+'. Brak pełnego wcześniejszego rozliczenia.':awaiting(month)}`);
+      appendText(node,'Podgląd przed zapisem; późniejsze wpłaty przeliczą się po zapisie.');
+      if(result.status==='preview') appendText(node,previewInfo(result.estimate?.substitutions),true);
+      if(result.status!=='known'&&result.status!=='preview')appendText(node,'Brak udokumentowanej wyceny. Wpłatę można zapisać jako nierozliczoną, bez nadawania jej pozornego kursu.',true);
+      if(result.beforeTLN!=null&&result.beforePLN!=null)detailList(node,[['Saldo przed wpłatą',talent(result.beforeTLN)+' · '+currency(result.beforePLN)],['Wpłata odpowiada',talent(result.paymentTLN)],['Saldo po wpłacie',talent(result.afterTLN)+' · '+currency(result.afterPLN)],['Nadwyżka',currency(result.overpaidPLN)]]);
+      if(result.status==='preview'&&result.knownLedger?.knownBalanceTLN!=null&&result.knownLedger?.initialTLN!=null)detailList(node,[[start.get()<registry.firstMonth?'Saldo według dostępnych danych historycznych':'Ostatnie zweryfikowane saldo',talent(result.knownLedger.knownBalanceTLN)],['Wycena za '+monthLabel(result.knownLedger.knownBalanceMonth),currency(result.knownLedger.knownBalancePLN)]]);
+      const paidTotal=payments.reduce((sum,p)=>sum+p.amount,0n);
+      detailList(node,[['Suma już wpisanych wpłat',currency(paidTotal)]]);
+      if(editing===null&&payments.every(p=>p.month<=month)&&result.afterPLN!=null&&v>0n)detailList(node,[[ (result.status==='preview'?'Poglądowa łączna kwota':'Łączna kwota')+' przy tej wpłacie i spłacie reszty według tego odczytu',currency(paidTotal+v+result.afterPLN) ]]);
+      const full=result.fullRepaymentPLN??result.beforePLN;
+      $('ledger-full').disabled=full==null||full<=0n;
+      $('ledger-save').disabled=v<=0n||month<start.get()||month>asOf();
+    }catch(e){if($('ledger-principal').value.trim()||$('ledger-payment-amount').value.trim())appendText(node,e.message,true);}
+  }
+  function clearPayment(){
+    editing=null;$('ledger-payment-amount').value='';paymentMonth.set(asOf(),false);
+    output('ledger-save','Zapisz wpłatę');$('ledger-cancel').hidden=true;
+  }
+  function editPayment(index){
+    const row=payments[index];if(!row)return;
+    editing=index;paymentMonth.set(row.month,false);$('ledger-payment-amount').value=amountText(row.amount);
+    output('ledger-save','Zapisz zmiany');$('ledger-cancel').hidden=false;refreshPreview();$('ledger-payment-amount').focus();
+  }
+  function removePayment(index){
+    payments.splice(index,1);
+    if(editing===index)clearPayment();else if(editing!=null&&editing>index)editing--;
+    refreshLedger();status.textContent='Usunięto wpłatę.';
+  }
+  $('ledger-save').addEventListener('click',()=>{
+    try{
+      const principal=readAmount('ledger-principal'),month=validMonth(paymentMonth),amount=readAmount('ledger-payment-amount');
+      const candidate={month,amount};
+      const next=payments.slice();if(editing==null)next.push(candidate);else next[editing]=candidate;
+      const latest=next.reduce((max,p)=>p.month>max?p.month:max,start.get());
+      const useVal=valuation.get()>latest?valuation.get():latest;
+      const checked=C.ledger(rates,principal,validMonth(start),next,useVal,{asOf:asOf()}); // pełna walidacja przed zapisem
+      payments=next;
+      if(valuation.get()<latest)valuation.set(latest,false);
+      clearPayment();refreshLedger();status.textContent=checked.pendingCount?'Zapisano wpłatę. W historii są nierozliczone wpłaty; właściwą podstawą jest odczyt lub kurs obowiązujący dla miesiąca każdej wpłaty.':'Zapisano wpłatę.';
+    }catch(e){fail(e);}
+  });
+  $('ledger-cancel').addEventListener('click',()=>{clearPayment();refreshPreview();});
+  $('ledger-full').addEventListener('click',()=>{
+    try{
+      const principal=readAmount('ledger-principal'),month=validMonth(paymentMonth);
+      const result=paymentPreview(principal,month,0n);
+      const full=result.fullRepaymentPLN??result.beforePLN;
+      if(full==null||full<=0n)throw new Error('Brak dodatniego salda do spłaty.');
+      $('ledger-payment-amount').value=amountText(full);refreshPreview();
+      status.textContent=result.status==='preview'?'Wpisana kwota spłaty całości jest tylko poglądowa — brak udokumentowanej podstawy dla miesiąca wpłaty.':'Wpisana kwota odpowiada saldu przy wybranym odczycie, z wyrównaniem groszowym.';
+    }catch(e){fail(e);}
+  });
+  $('ledger-latest').addEventListener('click',()=>{
+    if(payments.some(p=>p.month>last())||start.get()>last()){
+      status.textContent='Nie można wycenić historii przed ostatnią wpłatą. Podgląd według ostatniego odczytu jest oznaczony oddzielnie przy saldzie.';return;
+    }
+    valuation.set(last());refreshLedger();
+  });
+  $('contract-ledger-calculate').addEventListener('click',refreshLedger);
+  $('ledger-principal').addEventListener('input',refreshLedger);
+  $('ledger-payment-amount').addEventListener('input',refreshPreview);
+
+  const hashModes={'#faktura':'invoice','#pozyczka':'archive','#pozyczki-archiwalne':'archive','#rozliczenie-pozyczki':'ledger'};
+  const modeHashes={invoice:'#faktura',archive:'#pozyczki-archiwalne',ledger:'#rozliczenie-pozyczki'};
+  function setMode(next,updateHash=false) {
+    mode=next;clearStatus();
+    for(const b of buttons){
+      const on=b.dataset.contractMode===mode;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;
+      $(b.getAttribute('aria-controls')).hidden=!on;
+    }
+    if(updateHash)history.replaceState(null,'',modeHashes[mode]);
+    if(mode==='ledger')refreshLedger();
+  }
+  for(const b of buttons) {
+    b.addEventListener('click',()=>setMode(b.dataset.contractMode,true));
+    b.addEventListener('keydown',e=>{
+      const index=buttons.indexOf(b);
+      const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:e.key==='ArrowRight'?(index+1)%buttons.length:e.key==='ArrowLeft'?(index+buttons.length-1)%buttons.length:null;
+      if(next!=null){e.preventDefault();buttons[next].focus();setMode(buttons[next].dataset.contractMode,true);}
+    });
+  }
+  $('contract-calculate').disabled=false;$('contract-archive-calculate').disabled=false;
+  setMode(hashModes[location.hash]||'invoice');
+  window.addEventListener('hashchange',()=>setMode(hashModes[location.hash]||'invoice'));
+})();</script>
+<script id="book-core">// Ewidencja wielu osobnych pożyczek. Jednostki i rozliczenia pojedynczej
+// pożyczki pochodzą z tego samego modułu co w kalkulatorze umowy.
+(function (root, factory) {
+  if (typeof module !== 'undefined' && module.exports) module.exports = factory(require('./kalkulator_core.js'));
+  else root.TalentFamily = factory(root.TalentCalc);
+})(globalThis, function (C) {
+  'use strict';
+
+  const FORMAT = 'talent-rodzina-1';
+  const MAX_RECORDS = 5000;
+  // Klucze tego osobnego scenariusza oznaczają kolejne lata opowieści.
+  // Nie trafiają do publicznego rejestru ani do plików z własnymi rozliczeniami.
+  const steps = ['2001-01', '2002-01', '2003-01', '2004-01'];
+  const exampleRates = Object.fromEntries(steps.map((key,i) => [key, [100000, [500000,520000,510000,550000][i]]]));
+  const demo = {rates:exampleRates, asOf:steps.at(-1), steps};
+  function example(brotherShare = 2000, complete = false) {
+    if (!Number.isInteger(brotherShare) || brotherShare < 0 || brotherShare > 2000) throw new Error('Nieprawidłowy podział.');
+    if (complete) brotherShare = 2000;
+    const entries = [
+      {id:1,kind:'loan',lender:'Mama',borrower:'Ola',month:steps[0],amount:'60000'},
+      {id:2,kind:'loan',lender:'Brat',borrower:'Ola',month:steps[0],amount:'40000'},
+    ];
+    const add = (loanId,index,cents) => {
+      if (cents > 0) entries.push({kind:'payment',id:entries.length+1,loanId,month:steps[index],amount:amountText(BigInt(cents))});
+    };
+    add(1,1,(2000-brotherShare)*520);
+    add(2,1,brotherShare*520);
+    if (complete) {
+      add(1,2,1530000);
+      add(1,3,4950000);
+      add(2,3,3300000);
+    }
+    return entries;
+  }
+  function sisterExample(brotherShare = 2000) {
+    const entries = example(brotherShare);
+    entries.push({kind:'loan',id:entries.length+1,lender:'Ola',borrower:'Siostra',month:steps[1],amount:'5200'});
+    return entries;
+  }
+
+  const order = (a,b) => a.month.localeCompare(b.month) || a.id-b.id;
+  const amountText = cents => (cents/100n).toString()+','+String(cents%100n).padStart(2,'0');
+  const pln = cents => cents == null ? '—' :
+    (cents/100n).toLocaleString('pl-PL',{useGrouping:'always'})+','+String(cents%100n).padStart(2,'0')+' zł';
+  const key = value => value.normalize('NFC').toLocaleLowerCase('pl-PL');
+  function clean(value, maxLength) {
+    if (typeof value !== 'string' || value.length > maxLength || /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(value)) {
+      throw new Error('Sprawdź długość i znaki w nazwie lub notatce.');
+    }
+    return value.normalize('NFC').trim().replace(/\s+/gu,' ');
+  }
+  function validId(id) {
+    if (!Number.isSafeInteger(id) || id < 1 || id > 999999999) throw new Error('Nieprawidłowy numer wpisu.');
+    return id;
+  }
+  function normalize(entries, context) {
+    if (!Array.isArray(entries) || entries.length > MAX_RECORDS) throw new Error('Błędna lista lub więcej niż 5000 wpisów.');
+    const ids = new Set(), people = new Map();
+    const name = input => {
+      const value = clean(input, 60);
+      if (!value) throw new Error('Wpisz, kto pożyczył pieniądze i kto je otrzymał.');
+      if (!people.has(key(value))) people.set(key(value),value);
+      return people.get(key(value));
+    };
+    return entries.map(record => {
+      if (!record || typeof record !== 'object') throw new Error('Nieprawidłowy wpis.');
+      const {id,kind,month,amount} = record;
+      validId(id);
+      if (ids.has(id)) throw new Error('Powtórzony numer wpisu.');
+      ids.add(id);
+      C.monthIndex(month);
+      if (month > context.asOf) throw new Error('Przyszłe przelewy nie mogą wejść do salda.');
+      if (context.steps ? !context.steps.includes(month) : month < context.first) throw new Error('Miesiąc poza zakresem kalkulatora.');
+      if (typeof amount !== 'string' || amount.length > 32) throw new Error('Sprawdź kwotę przelewu.');
+      const canonical = amountText(C.parseAmount(amount));
+      if (canonical.length > 28) throw new Error('Kwota jest za długa. Sprawdź liczbę cyfr.');
+      const entry = {id,kind,month,amount:canonical,note:clean(record.note ?? '',100)};
+      if (kind === 'loan') {
+        entry.lender = name(record.lender);
+        entry.borrower = name(record.borrower);
+        if (entry.lender === entry.borrower) throw new Error('Wpisz dwie różne osoby. Przy takich samych imionach dodaj inicjały.');
+      } else if (kind === 'payment') {
+        entry.loanId = validId(record.loanId);
+      } else throw new Error('Nieznany rodzaj przelewu.');
+      return entry;
+    }).sort(order);
+  }
+
+  // Saldo PLN jest sumą kwot potrzebnych do zamknięcia poszczególnych
+  // pożyczek w groszach. Sumę TLN zaokrąglamy dopiero przy wyświetlaniu.
+  function addTLN(a,b) {
+    if (!a || !b) return null;
+    let x = a.d, y = b.d;
+    while (y) [x,y] = [y,x%y];
+    return {n:a.n*(b.d/x)+b.n*(a.d/x), d:a.d*(b.d/x)};
+  }
+  function total(balances) {
+    let tln = {n:0n,d:1n}, cents = 0n;
+    for (const balance of balances) {
+      tln = addTLN(tln,balance.tln);
+      cents = cents === null || balance.cents === null ? null : cents+balance.cents;
+    }
+    return {tln,cents};
+  }
+  // Para występuje raz po każdej stronie. Nie kompensujemy wzajemnych
+  // pożyczek, a brak kursu obciąża tylko właściwą stronę obu osób.
+  function balancesByPerson(groups) {
+    const people = new Map();
+    function person(name) {
+      if (!people.has(name)) people.set(name,{name,payable:[],receivable:[]});
+      return people.get(name);
+    }
+    for (const group of groups) {
+      const borrower = person(group.borrower), lender = person(group.lender);
+      if (group.tln?.n === 0n) continue;
+      borrower.payable.push(group);
+      lender.receivable.push(group);
+    }
+    const side = pairs => ({pairs,...total(pairs)});
+    return Array.from(people.values(),p=>({
+      name:p.name,payable:side(p.payable),receivable:side(p.receivable)
+    }));
+  }
+  function report(entries, context, {through=null, strict=false}={}) {
+    const all = normalize(entries,context);
+    const cutoff = through === null ? null : all.find(r=>r.id===through);
+    if (through !== null && !cutoff) throw new Error('Brak wybranego wpisu.');
+    const sorted = cutoff ? all.filter(r=>order(r,cutoff)<=0) : all;
+    const {rates,asOf} = context;
+    const month = cutoff?.month ?? (context.steps ? sorted.at(-1)?.month ?? context.steps[0] : asOf);
+    const byId = new Map(), movements = new Map();
+    for (const row of sorted) {
+      if (row.kind === 'loan') byId.set(row.id,{entry:row,payments:[]});
+      else {
+        const loan = byId.get(row.loanId);
+        if (!loan) throw new Error('Spłata musi przypadać po udzieleniu wskazanej pożyczki lub w tym samym miesiącu.');
+        loan.payments.push(row);
+      }
+    }
+    const pairs = new Map();
+    for (const loan of byId.values()) {
+      const r = loan.entry;
+      const payments = loan.payments.map(p=>({amount:C.parseAmount(p.amount),month:p.month}));
+      const principal = C.parseAmount(r.amount);
+      const ledger = C.ledger(rates,principal,r.month,payments,month,{asOf});
+      loan.tln = ledger.balanceTLN;
+      loan.settled = loan.tln?.n === 0n;
+      loan.cents = loan.settled ? 0n : ledger.balancePLN;
+      if (loan.cents === 0n && !loan.settled) {
+        loan.cents = C.previewPayment(rates,principal,r.month,payments,{month,amount:0n},
+          {asOf,preview:false}).fullRepaymentPLN;
+      }
+      loan.pending = !loan.tln;
+      movements.set(r.id,{...r,loan,reading:ledger.opening,delta:ledger.initialTLN,
+        tln:ledger.initialTLN,cents:ledger.initialTLN ? principal : null});
+      for (const item of ledger.rows) {
+        const p = loan.payments[item.inputIndex];
+        if (strict && item.overpaidPLN > 0n) {
+          throw new Error('Spłata nr '+p.id+' przekracza saldo pożyczki nr '+r.id+' o '+pln(item.overpaidPLN)+
+            '. Sprawdź również późniejsze wpłaty.');
+        }
+        movements.set(p.id,{...p,loan,reading:item.reading,delta:item.appliedTLN,
+          tln:item.balanceTLN,cents:item.balancePLN,overpaid:item.overpaidPLN});
+      }
+      const pairKey = JSON.stringify([r.borrower,r.lender]);
+      if (!pairs.has(pairKey)) pairs.set(pairKey,{borrower:r.borrower,lender:r.lender,loans:[]});
+      pairs.get(pairKey).loans.push(loan);
+    }
+    const loans = [...byId.values()];
+    const groups = Array.from(pairs.values(),g=>({...g,...total(g.loans)}));
+    return {entries:all,month,loans,through,quote:C.reading(rates,month,{asOf}),total:total(loans),
+      groups,people:balancesByPerson(groups),
+      movements:sorted.map(r=>movements.get(r.id))};
+  }
+  function preview(entries, context, loanId, month, amount, editingId = null) {
+    const loan = entries.find(r=>r.kind==='loan' && r.id===loanId);
+    if (!loan) throw new Error('Wybierz pożyczkę, której dotyczy ta spłata.');
+    C.monthIndex(month);
+    if (month<loan.month) throw new Error('Spłata nie może poprzedzać pożyczki.');
+    const before = entries.filter(r=>r.kind==='payment' && r.loanId===loanId && r.id!==editingId &&
+      (r.month<month || (r.month===month && (editingId===null || r.id<editingId))));
+    return C.previewPayment(context.rates,C.parseAmount(loan.amount),loan.month,
+      before.map(p=>({month:p.month,amount:C.parseAmount(p.amount)})),
+      {month,amount},{asOf:context.asOf,preview:false});
+  }
+  function encode(entries,context) {
+    if (context.steps) throw new Error('Przykład ma własne kursy i nie jest częścią Twojej historii.');
+    const state = report(entries,context);
+    const records = state.movements.map(m=>({id:m.id,anchor:m.reading.anchor}));
+    return JSON.stringify({format:FORMAT,entries:state.entries,rates:records},null,2);
+  }
+  function decode(text,context) {
+    const data = JSON.parse(text);
+    if (context.steps || data?.format!==FORMAT || !Array.isArray(data.rates)) throw new Error('Wybierz plik z kalkulatora rodzinnego.');
+    const state = report(data.entries,context);
+    if (data.rates.length !== state.entries.length) throw new Error('Brakuje informacji o kursach zapisanych przelewów.');
+    state.movements.forEach((m,i)=>{
+      const rate = data.rates[i];
+      if (!rate || rate.id!==m.id || (rate.anchor!==null && rate.anchor!==m.reading.anchor)) {
+        throw new Error('Kurs we wpisie nr '+m.id+' różni się od danych tej wersji strony. Sprawdź rejestr publikacji.');
+      }
+    });
+    return state.entries;
+  }
+  return {report,preview,amountText,pln,encode,decode,example,sisterExample,demo};
+});</script>
+<script id="book-script">// Obsługa kalkulatora rodzinnego. Przelewy pozostają lokalne.
+// Nazwy osób i notatki wstawiamy wyłącznie jako tekst.
+(() => {
+  'use strict';
+  const C = window.TalentCalc, F = window.TalentFamily;
+  const $ = id => document.getElementById('book-'+id);
+  const registry = JSON.parse(document.getElementById('talent-effective-data').textContent);
+  const rates = C.withEffectiveRates(JSON.parse(document.getElementById('contract-rates').textContent),registry);
+  const first = Object.keys(rates).sort()[0];
+  const storageKey = 'tln-family-v1';
+  const ownContext = () => ({rates,first,asOf:C.todayWarsaw().month});
+  const match = location.hash.match(/^#przyklad(-osoby)?(?:=(\d{1,4}))?$/);
+  const share = match?.[2] && Number(match[2])<=2000 ? Number(match[2]) : 2000;
+  let demo = Boolean(match), sisterMode = Boolean(match?.[1]);
+  const own = {entries:[],undo:null,expanded:new Set()};
+  const sample = {entries:sisterMode?F.sisterExample(share):F.example(share),undo:null,
+    expanded:new Set(sisterMode?['Ola']:[])};
+  const book = () => demo ? sample : own;
+  const context = () => demo ? F.demo : ownContext();
+  const currency = F.pln;
+  const shortTLN = t => t==null ? '—' : (t.n>0n && C.roundRatio(t.n*10000n,t.d)===0n ? '< 0,0001' :
+    C.formatTLN(t,4).replace(/,0000$/,'').replace(/(,\d{2})00$/,'$1'))+' TLN';
+  const rate = q => q?.anchor ? (q.anchor/100000).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:5})+' zł' : 'brak kursu';
+  const months = new Intl.DateTimeFormat('pl-PL',{month:'long',year:'numeric',timeZone:'UTC'});
+  const period = m => demo ? $('stage').options[F.demo.steps.indexOf(m)]?.text :
+    months.format(new Date(m+'-01T00:00:00Z'));
+  const day = date => date.split('-').reverse().join('.');
+  const who = loan => loan.borrower+' → '+loan.lender;
+  const loanLabel = r => who(r)+' · nr '+r.id+' · '+period(r.month);
+  const both = (t,cents) => t==null ? 'Czeka na kurs' : shortTLN(t)+' · '+currency(cents);
+  const money = entry => C.parseAmount(entry.amount);
+  const nextId = rows => rows.reduce((id,row)=>Math.max(id,row.id+1),1);
+  const chosen = () => Number($('loan-id').value);
+  let mode='loan',editing=null,through=null,current,loadedText=null;
+  const historyPageSize=30;
+  let visibleRows=historyPageSize;
+  const picker = window.TalentMonthPicker('book-period',first,C.todayWarsaw().month,preview);
+  const month = () => demo ? F.demo.steps[$('stage').selectedIndex] : picker.get();
+
+  function el(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text !== null && text !== undefined) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  }
+  function button(label, fn, title, cls='') {
+    const b = el('button',label,cls);
+    b.type='button';
+    if (title) b.setAttribute('aria-label',title);
+    b.addEventListener('click',fn);
+    return b;
+  }
+  const msg = text => { $('status').textContent = text; };
+  const error = text => { $('error').textContent = text; };
+  function proof(q) {
+    if (!q?.anchor) return 'Brak odczytu za ten miesiąc. Wpis pozostaje bez wyceny do czasu uzupełnienia danych.';
+    if (demo) return 'Kurs z historii Oli. Te przykładowe wartości służą wyłącznie do ćwiczenia.';
+    if (q.basis==='historical') return 'Rekonstrukcja za '+period(q.month)+'. Ten odczyt mógł być znany dopiero po przelewie.';
+    return 'Odczyt za '+period(q.observationMonth)+', ogłoszony '+day(q.publishedOn)+'. W miesiącu przelewu obowiązuje ostatni kurs ogłoszony przed jego rozpoczęciem.';
+  }
+  function transactionMonth() {
+    const m=month();
+    if (!m) throw new Error('Wybierz rok i miesiąc przelewu.');
+    return m;
+  }
+  function fullPreview(amount=0n) {
+    return F.preview(current.entries,context(),chosen(),transactionMonth(),amount,editing);
+  }
+  function preview() {
+    error('');
+    const area = $('preview');
+    area.replaceChildren();
+    $('pay-all').disabled=true;
+    $('submit').disabled=false;
+    const payment = mode==='payment';
+    const target = current.loans.find(l=>l.entry.id===chosen());
+    $('loan-info').textContent = target ? 'Pożyczono '+currency(money(target.entry))+
+      (target.entry.note ? ' · '+target.entry.note : '') : '';
+    if (payment && !target) {
+      area.textContent = current.loans.length ? 'Wszystkie pożyczki są rozliczone.' : 'Najpierw dodaj pożyczkę, a potem przypisz do niej spłatę.';
+      $('submit').disabled=true;
+      return;
+    }
+    try {
+      const m = transactionMonth(), ctx=context(), q=C.reading(ctx.rates,m,{asOf:ctx.asOf});
+      const raw=$('amount').value.trim(), amount=raw ? C.parseAmount(raw) : 0n;
+      const reading=q.anchor ? '1 TLN = '+rate(q) : 'Brak odczytu za ten miesiąc';
+      const source=demo?'Przykład':q.basis==='historical'?'Rekonstrukcja historyczna':'Kurs miesięczny';
+      area.append(el('div',source+' · '+reading,'book-minor'));
+      if (payment) {
+        const p = fullPreview(amount);
+        if (p.status==='known') {
+          $('pay-all').disabled=p.fullRepaymentPLN<=0n;
+          area.append(el('div','Przed wpłatą · '+both(p.beforeTLN,p.fullRepaymentPLN)));
+          if (p.overpaidPLN>0n) throw new Error('Wpłata przewyższa dług o '+currency(p.overpaidPLN)+'. Maksymalna spłata to '+currency(p.fullRepaymentPLN)+'.');
+          if (amount>0n) area.append(el('strong','Po wpłacie · '+both(p.afterTLN,p.afterPLN)));
+          if (target.payments.some(row=>row.id!==editing && (row.month>m || (row.month===m && editing && row.id>editing)))) {
+            area.append(el('div','Po zapisie sprawdzimy też późniejsze wpłaty.','book-minor'));
+          }
+          return;
+        }
+      } else if (q.anchor) {
+        if (amount>0n) {
+          const value=C.ledger(ctx.rates,amount,m,[],m,{asOf:ctx.asOf});
+          area.append(el('strong','Do oddania · '+shortTLN(value.initialTLN)));
+        }
+        if (editing && current.loans.find(l=>l.entry.id===editing)?.payments.length)
+          area.append(el('div','Zmiana obejmie wszystkie spłaty tej pożyczki.','book-minor'));
+        return;
+      }
+      area.append(el('div','Możesz zapisać przelew. Brakuje danych do obliczenia salda tej pożyczki.','book-caution'));
+    } catch (e) {
+      $('submit').disabled=true;
+      error(e.message);
+    }
+  }
+
+  function setForm(kind='loan', loanId=null, entry=null) {
+    mode=kind;
+    editing=entry?.id ?? null;
+    const payment=kind==='payment';
+    $('form-title').textContent=entry?'Popraw wpis nr '+entry.id:'Nowy wpis';
+    $('new-loan').setAttribute('aria-pressed',String(!payment));
+    $('new-payment').setAttribute('aria-pressed',String(payment));
+    $('new-loan').disabled=$('new-payment').disabled=Boolean(entry);
+    $('parties').hidden=payment;
+    $('target').hidden=$('pay-all').hidden=!payment;
+    $('period').hidden=demo;
+    $('stage-label').hidden=!demo;
+    $('cancel').hidden=!entry;
+    $('submit').textContent=entry?'Zapisz zmiany':payment?'Zapisz spłatę':'Dodaj pożyczkę';
+    $('lender').value=entry?.lender ?? '';
+    $('borrower').value=entry?.borrower ?? '';
+    $('amount').value=entry?.amount ?? '';
+    $('note').value=entry?.note ?? '';
+    $('note-box').open=Boolean(entry?.note);
+    const targets=current.loans.filter(l=>!l.settled || l.entry.id===loanId);
+    $('loan-id').replaceChildren(...targets.map(l=>new Option(loanLabel(l.entry),l.entry.id)));
+    if (loanId!==null) $('loan-id').value=loanId;
+    if (demo) {
+      const suggested=payment ? F.demo.steps[2] : current.month;
+      $('stage').selectedIndex=F.demo.steps.indexOf(entry?.month ?? (suggested<current.month?current.month:suggested));
+    } else picker.set(entry?.month ?? C.todayWarsaw().month,false);
+    preview();
+  }
+
+  function focusEntry() {
+    $('form-title').scrollIntoView({block:'start'});
+    $(mode==='payment'?'amount':'lender').focus({preventScroll:true});
+  }
+  function actionForLoan(loan) {
+    const r=loan.entry;
+    return button('Dodaj spłatę',()=>{
+      if (through!==null) showBalances(null);
+      setForm('payment',r.id);
+      focusEntry();
+    },'Dodaj spłatę · '+loanLabel(r),'book-repay');
+  }
+  function values(tln,cents) {
+    const stack=el('div',null,'book-values');
+    if (!tln) stack.append(el('strong','Czeka na kurs'));
+    else stack.append(el('strong',currency(cents)),el('span',shortTLN(tln)));
+    return stack;
+  }
+  function groupLine(group) {
+    const row=el('li',null,'book-pair');
+    const header=el('div',null,'book-pair-head');
+    const info=el('div',null,'book-names');
+    info.append(el('strong',who(group)));
+    const single=group.loans.length===1 ? group.loans[0] : null;
+    info.append(el('span',single?'Nr '+single.entry.id+' · '+period(single.entry.month):
+      'Liczba pożyczek · '+group.loans.length));
+    header.append(info,values(group.tln,group.cents));
+    row.append(header);
+    if (single) {
+      if (single.settled) row.append(el('span','Spłacona','book-paid'));
+      else if (through===null) row.append(actionForLoan(single));
+    } else {
+      const details=el('details',null,'book-multiple');
+      details.append(el('summary',through===null && group.loans.some(l=>!l.settled)?
+        'Wybierz pożyczkę do spłaty':'Zobacz osobne pożyczki'));
+      for (const loan of group.loans) {
+        const item=el('div',null,'book-subloan'), r=loan.entry;
+        item.append(el('b','Nr '+r.id+' · '+period(r.month)+' · '+currency(money(r))));
+        if (r.note) item.append(el('span',r.note));
+        item.append(el('span',loan.settled?'Spłacona':both(loan.tln,loan.cents)));
+        if (!loan.settled && through===null) item.append(actionForLoan(loan));
+        details.append(item);
+      }
+      row.append(details);
+    }
+    return row;
+  }
+  function focusSection(id) {
+    $(id).focus({preventScroll:true});
+    $(id).scrollIntoView({block:'start'});
+  }
+  function personSide(side,owed) {
+    const section=el('div',null,'book-person-side');
+    section.append(el('h3',owed?'Komu ma oddać?':'Od kogo ma dostać zwrot?'));
+    if (!side.pairs.length) {
+      section.append(el('p',owed?'Brak długu.':'Brak należności.','book-minor'));
+      return section;
+    }
+    const list=el('ul');
+    for (const pair of side.pairs) {
+      const item=el('li');
+      item.append(el('span',owed?pair.lender:pair.borrower),values(pair.tln,pair.cents));
+      list.append(item);
+    }
+    section.append(list);
+    return section;
+  }
+  function personRows(person,index) {
+    const body=el('tbody'),row=el('tr',null,'book-person-row'),name=el('th');
+    name.scope='row';
+    row.append(name);
+    for (const key of ['payable','receivable']) {
+      const side=person[key],cell=el('td',null,'book-'+key);
+      const label=el('span',$(key+'-label').textContent,'book-mobile-label');
+      label.setAttribute('aria-hidden','true');
+      cell.append(label,values(side.tln,side.cents));
+      if (side.tln?.n===0n) cell.classList.add('book-zero');
+      row.append(cell);
+    }
+    body.append(row);
+    if (!person.payable.pairs.length && !person.receivable.pairs.length) {
+      name.append(el('span',person.name),el('small','Rozliczono','book-paid'));
+      return body;
+    }
+    const expanded=book().expanded;
+    const details=el('tr',null,'book-person-details');
+    details.id='book-counterparties-'+index;
+    const cell=el('td');
+    cell.colSpan=3;
+    details.append(cell);
+    body.append(details);
+    const toggle=button(person.name,()=>open(details.hidden),person.name+' · szczegóły rozliczeń','book-person-name');
+    toggle.setAttribute('aria-controls',details.id);
+    name.append(toggle);
+    function open(visible) {
+      toggle.setAttribute('aria-expanded',String(visible));
+      details.hidden=!visible;
+      body.classList.toggle('book-open',visible);
+      if (visible && !cell.firstChild) {
+        const breakdown=el('div',null,'book-person-sides');
+        breakdown.append(personSide(person.payable,true),personSide(person.receivable,false));
+        cell.append(breakdown);
+      }
+      if (visible) expanded.add(person.name);
+      else expanded.delete(person.name);
+    }
+    open(expanded.has(person.name));
+    row.classList.add('book-expandable');
+    row.addEventListener('click',e=>{
+      if (!toggle.contains(e.target) && window.getSelection()?.isCollapsed) toggle.click();
+    });
+    return body;
+  }
+  function showPeople(view) {
+    $('persons').hidden=$('to-persons').hidden=!view.people.length;
+    $('persons-at').textContent=(through===null?'':'Po wpisie nr '+through+' · ')+$('at').textContent;
+    $('persons-current').hidden=through===null;
+    $('persons-help').hidden=!view.loans.some(l=>!l.settled);
+    const table=$('persons-table');
+    const rows=document.createDocumentFragment();
+    view.people.forEach((person,i)=>rows.append(personRows(person,i)));
+    table.replaceChildren(table.tHead,rows);
+  }
+  function showBalances(id) {
+    through=id;
+    const view=through===null?current:F.report(current.entries,context(),{through});
+    $('current').hidden=through===null;
+    $('balance-title').textContent=through===null?'Kto komu jest winien?':'Salda po wpisie nr '+id;
+    const label=demo?'Przykład':view.quote.basis==='historical'?'Symulacja historyczna':'Wycena';
+    $('at').textContent=[label,period(view.month),view.quote.anchor?'1 TLN = '+rate(view.quote):'brak kursu'].join(' · ');
+    $('proof').textContent=proof(view.quote);
+    $('pair-key').hidden=!view.loans.length;
+    showPeople(view);
+    const pairs=$('pairs'),total=$('total');
+    pairs.replaceChildren();
+    total.replaceChildren();
+    total.hidden=!view.loans.length;
+    const warnings=[];
+    if (!view.loans.length) {
+      const empty=el('div',null,'book-empty');
+      empty.append(el('h3','Zacznij od pierwszej pożyczki'),
+        el('p','Po jej dodaniu zobaczysz tu osobne salda dla każdej osoby.'));
+      if (!demo) empty.append(button('Wypróbuj na przykładzie Oli',()=>switchBook(true)));
+      pairs.append(empty);
+    } else {
+      total.append(el('span',view.loans.every(l=>l.settled)?'Wszystkie pożyczki spłacone':'Łącznie do oddania'),values(view.total.tln,view.total.cents));
+      const list=el('ul');
+      view.groups.forEach(group=>list.append(groupLine(group)));
+      pairs.append(list);
+      if (view.loans.some(l=>l.pending)) warnings.push('Do czasu uzupełnienia brakujących kursów nie ma pełnego salda. Pozostałe pożyczki rozliczamy osobno.');
+      if (view.movements.some(m=>m.overpaid>0n)) warnings.push('W historii jest nadpłata. Sprawdź oznaczone wpisy.');
+      if (!demo && view.movements.some(m=>m.month<registry.firstMonth)) warnings.push('Wpisy sprzed stycznia 2027 r. wykorzystują odczyty historyczne.');
+      if (!demo && view.quote.basis==='effective' && view.quote.publishedOn && view.quote.publishedOn.slice(0,7)<C.addMonths(view.month,-1)) {
+        warnings.push('Ostatnia publikacja w tej kopii pochodzi z '+day(view.quote.publishedOn)+'. Sprawdź, czy masz aktualną wersję danych.');
+      }
+    }
+    $('warning').textContent=warnings.join(' ');
+  }
+
+  function line(m) {
+    const r=m.loan.entry, payment=m.kind==='payment';
+    const row=el('li',null,'book-line');
+    row.dataset.entry=m.id;
+    const direction=payment?who(r):r.lender+' → '+r.borrower;
+    const person=el('div',null,'book-names');
+    person.append(el('span',period(m.month)+' · nr '+m.id),el('strong',direction),
+      el('small',payment?'Spłata pożyczki nr '+r.id:'Pożyczka'));
+    if (m.note) person.append(el('span',m.note,'book-memo'));
+    const transfer=values(m.delta,money(m));
+    if (!m.delta) transfer.replaceChildren(el('strong',currency(money(m))),el('span','TLN w oczekiwaniu'));
+    transfer.prepend(el('small','Przelew'));
+    const after=values(m.tln,m.cents);
+    after.prepend(el('small','Dług po wpisie'));
+    const more=el('details');
+    more.append(el('summary',m.reading.anchor?'1 TLN = '+rate(m.reading):'Brak odczytu'));
+    more.append(el('p',proof(m.reading)));
+    if (m.delta) {
+      const applied=money(m)-(m.overpaid??0n);
+      more.append(el('p',currency(applied)+' ÷ '+rate(m.reading)+' za TLN ≈ '+shortTLN(m.delta)+
+        (payment && m.tln?.n===0n?' po wyrównaniu do pełnej spłaty.':'.')));
+    }
+    if (m.overpaid>0n) after.append(el('span','Nadpłata · '+currency(m.overpaid),'book-caution'));
+    const actions=el('div',null,'book-line-actions');
+    const label=' wpis nr '+m.id;
+    actions.append(button('Salda po wpisie',()=>{
+      showBalances(m.id);
+      focusSection('balances');
+    },'Salda po wpisie nr '+m.id,'book-link'),
+    button('Edytuj',()=>{
+      showBalances(null);
+      setForm(m.kind,r.id,m);
+      focusEntry();
+    },'Edytuj'+label,'book-link'),
+    button('Usuń',()=>remove(m),'Usuń'+label,'book-link'));
+    row.append(person,transfer,after,more,actions);
+    return row;
+  }
+  function drawHistory(showAll=false) {
+    const filter=Number($('filter').value);
+    const rows=current.movements.filter(m=>!filter||m.loan.entry.id===filter).reverse();
+    $('history-help').textContent=rows.length ?
+      'Od najnowszego przelewu. Saldo każdej pożyczki przeliczamy według kursu z miesiąca przelewu.' :
+      'Tutaj pojawią się kolejne pożyczki i spłaty.';
+    const limit=showAll?rows.length:visibleRows;
+    $('lines').replaceChildren(...rows.slice(0,limit).map(line));
+    $('more').hidden=rows.length<=limit;
+    if (!$('more').hidden) $('more').textContent='Pokaż starsze wpisy ('+(rows.length-limit)+')';
+    $('print-filter').textContent=filter?'Historia pożyczki nr '+filter:'Wszystkie pożyczki';
+  }
+  function render() {
+    current=F.report(book().entries,context());
+    $('own').setAttribute('aria-pressed',String(!demo));
+    $('demo').setAttribute('aria-pressed',String(demo));
+    $('sample').hidden=!demo;
+    $('files').hidden=demo;
+    $('undo').hidden=!book().undo;
+    $('download').disabled=$('print').disabled=$('clear').disabled=!own.entries.length;
+    const names=new Set(current.loans.flatMap(l=>[l.entry.lender,l.entry.borrower]));
+    $('people').replaceChildren(...Array.from(names,n=>new Option(n,n)));
+    const filter=$('filter').value;
+    $('filter-label').hidden=current.loans.length<2;
+    $('filter').replaceChildren(new Option('Wszystkie pożyczki',''),
+      ...current.loans.map(l=>new Option(loanLabel(l.entry),l.entry.id)));
+    if (current.loans.length>1 && current.loans.some(l=>String(l.entry.id)===filter)) $('filter').value=filter;
+    showBalances(null);
+    visibleRows=historyPageSize;
+    drawHistory();
+  }
+
+  function storageNote(text,warning=false) {
+    $('storage-info').textContent=text;
+    $('storage-info').classList.toggle('book-error',warning);
+  }
+  function persistent(write) {
+    try {
+      if (localStorage.getItem(storageKey)!==loadedText) {
+        storageNote('Zapis w przeglądarce zmienił się w innej karcie. Pobierz plik z tej karty przed odświeżeniem.',true);
+        return false;
+      }
+      const text=write?F.encode(own.entries,ownContext()):null;
+      if (write) localStorage.setItem(storageKey,text);
+      else localStorage.removeItem(storageKey);
+      loadedText=text;
+      storageNote(write?'Twoją historię zapisano w tej przeglądarce.':'Wyłączono zapis. Historia pozostaje w otwartej karcie.');
+      return true;
+    } catch {
+      storageNote('Nie można zmienić zapisu w tej przeglądarce. Zachowaj historię przyciskiem „Pobierz plik”.',true);
+      return false;
+    }
+  }
+  function storeIfEnabled() {
+    if (!demo && $('remember').checked && !persistent(true)) $('remember').checked=false;
+  }
+  function restore() {
+    try {
+      const text=localStorage.getItem(storageKey);
+      if (text!==null) {
+        own.entries=F.decode(text,ownContext());
+        loadedText=text;
+        $('remember').checked=true;
+        storageNote('Przywrócono historię z tej przeglądarki.');
+      }
+    } catch {
+      storageNote('Nie udało się odczytać zapisu w przeglądarce. Możesz skorzystać z pliku z własną historią.',true);
+    }
+  }
+  function change(entries,message,{strict=true,undo=false,sister=sisterMode}={}) {
+    const next=F.report(entries,context(),{strict});
+    const selected=book();
+    selected.undo=undo?null:{entries:selected.entries,sister:sisterMode};
+    selected.entries=next.entries;
+    if (demo && sisterMode!==sister) {
+      sisterMode=sister;
+      updateAddress();
+    }
+    storeIfEnabled();
+    $('filter').value='';
+    render();
+    setForm();
+    msg(message);
+  }
+  function remove(m) {
+    const count=m.kind==='loan'?m.loan.payments.length:0;
+    const prompt='Usunąć wpis nr '+m.id+' ('+currency(money(m))+')'+
+      (count?' wraz ze wszystkimi spłatami tej pożyczki ('+count+')?':'?');
+    if (!confirm(prompt)) return;
+    const next=current.entries.filter(r=>r.id!==m.id && r.loanId!==m.id);
+    change(next,'Usunięto wpis nr '+m.id+'.',{strict:false});
+  }
+  function switchBook(value) {
+    if (demo===value) return;
+    demo=value;
+    $('filter').value='';
+    render();
+    setForm(demo && current.loans.some(l=>!l.settled)?'payment':'loan');
+    msg('');
+    updateAddress();
+  }
+  function updateAddress() {
+    // Tylko publiczny wariant przykładu trafia do adresu.
+    try {
+      const hash=demo?'#przyklad'+(sisterMode?'-osoby':'')+'='+share:'';
+      window.history.replaceState(null,'',location.pathname+location.search+hash);
+    } catch { /* Plik lokalny może blokować replaceState. */ }
+  }
+  $('form').addEventListener('submit',event=>{
+    event.preventDefault();
+    try {
+      const rows=current.entries;
+      const record={id:editing??nextId(rows),kind:mode,month:transactionMonth(),
+        amount:F.amountText(C.parseAmount($('amount').value)),note:$('note').value};
+      if (mode==='loan') {
+        record.lender=$('lender').value;
+        record.borrower=$('borrower').value;
+      } else {
+        record.loanId=chosen();
+        if (!record.loanId) throw new Error('Najpierw wybierz pożyczkę.');
+      }
+      const next=editing===null?[...rows,record]:rows.map(r=>r.id===editing?record:r);
+      const message=(editing!==null?'Zmieniono wpis':mode==='payment'?'Zapisano spłatę':'Dodano pożyczkę')+' nr '+record.id+'.';
+      change(next,message);
+      const saved=current.movements.find(m=>m.id===record.id);
+      msg(message+' '+who(saved.loan.entry)+' · po wpisie '+both(saved.tln,saved.cents)+'.');
+      if (window.matchMedia('(max-width:780px)').matches) $('balances').scrollIntoView({block:'start'});
+    } catch(e) { error(e.message); }
+  });
+  $('new-loan').addEventListener('click',()=>{if(mode!=='loan') setForm('loan');});
+  $('new-payment').addEventListener('click',()=>{if(mode!=='payment') setForm('payment');});
+  $('cancel').addEventListener('click',()=>setForm());
+  $('pay-all').addEventListener('click',()=>{
+    try {
+      const amount=fullPreview().fullRepaymentPLN;
+      if (amount>0n) $('amount').value=F.amountText(amount);
+      preview();
+    } catch(e){ error(e.message); }
+  });
+  $('amount').addEventListener('input',preview);
+  $('lender').addEventListener('input',()=>error(''));
+  $('borrower').addEventListener('input',()=>error(''));
+  $('loan-id').addEventListener('change',()=>{ $('amount').value=''; preview(); });
+  $('stage').addEventListener('change',preview);
+  $('filter').addEventListener('change',()=>{visibleRows=historyPageSize;drawHistory();});
+  $('more').addEventListener('click',()=>{
+    const prev=visibleRows;
+    visibleRows+=historyPageSize;
+    drawHistory();
+    const firstNew=$('lines').children[prev];
+    if(firstNew){firstNew.tabIndex=-1;firstNew.focus({preventScroll:true});}
+  });
+  $('current').addEventListener('click',()=>showBalances(null));
+  $('to-persons').addEventListener('click',()=>focusSection('persons'));
+  $('to-loans').addEventListener('click',()=>focusSection('balances'));
+  $('persons-current').addEventListener('click',()=>{
+    showBalances(null);
+    focusSection('persons');
+  });
+  $('own').addEventListener('click',()=>switchBook(false));
+  $('demo').addEventListener('click',()=>switchBook(true));
+  $('reset-demo').addEventListener('click',()=>{
+    if (!demo) return;
+    change(F.example(share),'Wrócono do pierwszej spłaty Oli.',{sister:false});
+    setForm('payment');
+  });
+  $('sister-demo').addEventListener('click',()=>{
+    if (!demo) return;
+    sample.expanded=new Set(['Ola']);
+    change(F.sisterExample(share),'Po pierwszej spłacie Ola pożyczyła siostrze 5 200 zł.',{sister:true});
+    setForm('payment',current.loans.at(-1).entry.id);
+    focusSection('persons');
+  });
+  $('finish-demo').addEventListener('click',()=>{
+    if (!demo) return;
+    change(F.example(2000,true),'Pokazano historię z artykułu. Pierwszą wpłatę otrzymał brat.',{sister:false});
+  });
+  $('undo').addEventListener('click',()=>{
+    const previous=book().undo;
+    if (previous) change(previous.entries,'Cofnięto ostatnią zmianę.',{strict:false,undo:true,sister:previous.sister});
+  });
+  $('clear').addEventListener('click',()=>{
+    if (!demo && confirm('Wyczyścić wszystkie własne pożyczki i spłaty? Możesz wcześniej pobrać plik.')) {
+      change([],'Wyczyszczono rozliczenia.');
+    }
+  });
+  $('remember').addEventListener('change',()=>{
+    const checked=$('remember').checked;
+    if (!checked && !confirm('Wyłączyć zapamiętywanie i usunąć zapisaną kopię z tej przeglądarki? Wpisy pozostaną w otwartej karcie.')) {
+      $('remember').checked=true;
+      return;
+    }
+    if (!persistent(checked)) $('remember').checked=!checked;
+  });
+  $('download').addEventListener('click',()=>{
+    if (demo) return;
+    const file=new Blob([F.encode(own.entries,ownContext())],{type:'application/json'});
+    const url=URL.createObjectURL(file),link=el('a');
+    link.href=url;
+    link.download='Talent-rodzina-'+C.todayWarsaw().date+'.json';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(()=>URL.revokeObjectURL(url),2000);
+  });
+  $('upload').addEventListener('click',()=>{ if (!demo) $('file').click(); });
+  $('file').addEventListener('change',async()=>{
+    const file=$('file').files[0];
+    $('file').value='';
+    if (!file || demo) return;
+    try {
+      if (file.size>5000000) throw new Error('Wybierz plik rozliczeń o rozmiarze do 5 MB.');
+      const next=F.decode(await file.text(),ownContext());
+      if (demo) return;
+      if (own.entries.length && !confirm('Zastąpić bieżącą historię zawartością pliku? Liczba wpisów w pliku: '+next.length+'.')) return;
+      change(next,'Wczytano historię z pliku. Liczba wpisów: '+next.length+'.',{strict:false});
+    } catch(e) {
+      storageNote('Nie wczytano pliku. '+(e instanceof SyntaxError?'Wybierz plik JSON z tego kalkulatora.':e.message),true);
+    }
+  });
+  $('print').addEventListener('click',()=>window.print());
+  window.addEventListener('beforeprint',()=>drawHistory(true));
+  window.addEventListener('afterprint',()=>drawHistory());
+  // Po powrocie do pozostawionej karty uwzględnij ewentualną zmianę miesiąca.
+  window.addEventListener('pageshow',refreshMonth);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMonth();});
+  function refreshMonth(){
+    if (demo || !current || current.month===C.todayWarsaw().month) return;
+    const selectedMonth=picker.get(),previous=current.month;
+    render();
+    picker.set(selectedMonth===previous?C.todayWarsaw().month:selectedMonth,false);
+    preview();
+  }
+  $('remember').checked=false;
+  restore();
+  render();
+  setForm(demo?'payment':'loan',sisterMode?current.loans.at(-1).entry.id:null);
+  if (sisterMode) focusSection('persons');
+})();</script>
+<script>function setTheme(t,persist=true){
+ document.documentElement.setAttribute('data-theme',t);
+ if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
+ document.querySelectorAll('.theme-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.themeBtn===t);
+  b.setAttribute('aria-pressed',String(b.dataset.themeBtn===t));
+ });
+}
+document.querySelectorAll('.theme-btn').forEach(b=>{
+ b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
+});
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);</script>
+</body>
+</html>

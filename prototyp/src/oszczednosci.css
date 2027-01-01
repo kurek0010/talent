@@ -1,0 +1,15 @@
+.savings{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:clamp(14px,3vw,24px);margin:16px 0;font:1rem/1.45 Arial,sans-serif}
+.savings-fields{display:grid;grid-template-columns:1fr 1.4fr;gap:12px 20px}
+.savings label{font-size:.875rem;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0;font-weight:600}
+.savings :is(input,select){min-height:44px;width:100%;border-radius:6px;border:1px solid var(--border);color:var(--tx);background:var(--bg);padding:10px;font:1rem Arial,sans-serif}
+.savings :focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+#savings-help{font-size:.85rem;color:var(--mut);margin:8px 0 0}
+#savings-error{font-weight:bold;margin:12px 0 0;color:var(--ac)}
+#savings-error:empty{display:none}
+.savings dl{margin:18px 0 14px}
+.savings dl div{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+.savings dl div:first-child{color:var(--ac);font-weight:bold;border-top:1px solid var(--border)}
+.savings dd{font:1.28rem Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.savings dl div:first-child dd{font-weight:bold}
+#savings-difference{margin:0;font:1.05rem/1.5 Georgia,serif}
+@media(max-width:620px){.savings-fields{grid-template-columns:1fr}.savings dl div{flex-direction:column;align-items:start}.savings dt{font-size:.94rem}}

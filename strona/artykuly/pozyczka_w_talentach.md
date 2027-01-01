@@ -4,7 +4,7 @@ Wyobraźmy sobie, że dwie osoby zawierają umowę pożyczki bez odsetek. Pieni�
 
 **Przykład.** Jeśli w miesiącu wypłaty wartość 1 Talentu wynosi 5 zł, pożyczka w wysokości 5 000 zł daje saldo 1 000 Talentów. Jeżeli w miesiącu pierwszej wpłaty wartość ta wynosi 6 zł, wpłata 600 zł zmniejsza saldo o 100 Talentów. Do spłaty pozostaje 900 Talentów.
 
-Strony mogą uzgodnić regularne raty, wpłaty w różnych terminach i kwotach albo spłatę jednorazową. W każdym przypadku rozliczenie działa tak samo. Do ustalenia pozostałego salda potrzebne są kwota i miesiąc wypłaty, historia wpłat oraz wartości Talentu obowiązujące w miesiącach tych wpłat. Od stycznia 2027 r. wartość ogłoszona w danym miesiącu obowiązuje przez cały kolejny miesiąc; bez nowego ogłoszenia zachowuje się dotychczasową wartość. Późniejsze publikacje nie zmieniają dokonanych rozliczeń.
+W zależności od warunków pożyczki możliwe są regularne raty, wpłaty w różnych terminach i kwotach albo spłata jednorazowa. W każdym przypadku rozliczenie działa tak samo. Do ustalenia pozostałego salda potrzebne są kwota i miesiąc wypłaty, historia wpłat oraz wartości Talentu obowiązujące w miesiącach tych wpłat. Od stycznia 2027 r. wartość ogłoszona w danym miesiącu obowiązuje przez cały kolejny miesiąc. Bez nowego ogłoszenia zachowuje się dotychczasową wartość. Późniejsze publikacje nie zmieniają dokonanych rozliczeń.
 
 #### Dwie pożyczki po 50 000 zł na pięć lat (symulacja historyczna)
 
@@ -87,6 +87,6 @@ Ostatnią wpłatę w Talencie obliczyliśmy według wartości 1 TLN za paździer
 
 [Porównaj pożyczki z własnym oprocentowaniem i liczbą rat](../../kalkulator.html#pozyczki-archiwalne) · [Rozlicz rzeczywiste spłaty](../../kalkulator.html#rozliczenie-pozyczki).
 
-Jeśli strony uznają indeks Talenta za odpowiedni dla swojej umowy, z góry wiedzą, jak zmiany cen i przeciętnych płac wpłyną na kwotę do spłaty w złotych.
+Obie osoby korzystają z gotowego indeksu opartego na publicznych danych o cenach i płacach. Każda może sprawdzić kurs dla danej wpłaty i odtworzyć saldo. Przy pomocy od kilku osób ten sam rachunek prowadzimy dla każdej z nich osobno.
 
-Dwie osoby mogą uzgodnić zasady spłaty pożyczki bez odwoływania się do bankowych wskaźników oprocentowania. W Talencie wzór jest znany od początku, a wynik opiera się na publicznych danych o cenach i płacach w całej gospodarce. Pojedynczy uczestnik ma ograniczony wpływ na te dane, a obie strony mogą samodzielnie sprawdzić, ile Talentów spłaciła każda wpłata. **Stąd siła tej metody: raz ustalona reguła, wspólne dane i wynik, który można odtworzyć na podstawie tych samych danych i wersji reguły.**
+[Jak Ola spłaca dwie rodzinne pożyczki?](mieszkanie-z-pomoca-rodziny.md) · [Jak wygląda pożyczka od strony oszczędzającego?](pozyczanie-i-oszczedzanie.md)

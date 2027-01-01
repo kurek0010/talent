@@ -12,13 +12,13 @@
  }catch(e){document.documentElement.setAttribute('data-theme','sepia');}
 })();
 </script>
-<title>Jak działa Talent — Talent (TLN)</title>
+<title>Jak działa Talent? — Talent (TLN)</title>
 <style>
-:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--border:#2a323c}
-:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--border:#ded0b0}
-:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#a8720b;--border:#e2ded4}
+:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#aab4be;--ac:#d4a017;--border:#2a323c}
+:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#695a44;--ac:#855311;--border:#ded0b0}
+:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#885709;--border:#e2ded4}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.65 Georgia,serif;padding:24px;max-width:900px;margin:0 auto;transition:background-color .2s,color .2s}
+body{background:var(--bg);color:var(--tx);font:17px/1.65 Georgia,serif;padding:24px;max-width:830px;margin:0 auto;transition:background-color .2s,color .2s}
 h1{font-size:1.6em;margin:0 0 14px}
 h2{font-size:1.2em;margin:28px 0 10px;color:var(--ac)}
 h3{font-size:1.05em;margin:18px 0 8px}
@@ -29,8 +29,12 @@ pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);pad
 pre code{background:none;padding:0}
 math{font-size:1.04em}
 math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
-@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}
-table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
+@media(max-width:640px){body{padding:16px}}
+.table-wrap{max-width:100%;overflow-x:auto;margin-bottom:16px}
+body{overflow-wrap:anywhere}
+h2,h3{scroll-margin-top:16px}
+h2:target,h3:target{border-left:3px solid var(--ac);padding-left:12px}
+table{overflow-wrap:normal;border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
 th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
 th{color:var(--mut);font-weight:normal}
 a{color:var(--ac)}
@@ -48,41 +52,46 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 </head>
 <body>
 <div class="topbar">
-<p class="top"><a href="index.html">← strona główna Talenta</a></p>
+<p class="top"><a href="index.html">← strona główna Talentu</a></p>
 <div class="theme-switch" role="group" aria-label="Wybierz motyw strony">
 <button class="theme-btn" data-theme-btn="dark">Ciemny</button>
 <button class="theme-btn" data-theme-btn="sepia">Sepia</button>
 <button class="theme-btn" data-theme-btn="light">Jasny</button>
 </div>
 </div>
-<h1>Jak działa Talent</h1>
-<p>Gospodarkę można próbować zmieniać, można też mierzyć skutki tych zmian. Bank centralny podnosi lub obniża stopy procentowe, by wpływać na gospodarkę. Talent wychodzi z innego założenia: wykorzystuje informacje o tym, co się w niej już wydarzyło, aby stworzyć wspólną miarę rozliczeń. Jego wartość wynika ze zmian cen i wynagrodzeń, obliczanych według jawnej reguły na podstawie danych statystycznych zbieranych niezależnie od projektu.</p>
-<p>Kiedy zawieramy umowę, której skutki odczujemy dopiero za kilka lat, nie wiemy, czy gospodarka będzie się rozwijać, czy przejdzie przez kryzys. Talent pozwala obu stronom wcześniej uzgodnić, jak podzielą między siebie skutki tych zmian.</p>
-<h2>Cena to nie wszystko</h2>
-<p>Pieniądz pozwala nam określić, ile jesteśmy sobie winni. Nie mówi jednak, co ta należność będzie oznaczała za dziesięć lat. Dla człowieka, który udzielił pożyczki, istotne jest to, ile będzie mógł kupić za odzyskane pieniądze. Dla tego, kto ją zaciągnął, ważne jest również to, jak dużą część przyszłych zarobków będzie musiał przeznaczyć na spłatę. Podobny problem pojawia się, gdy kupujemy maszynę, która już pracuje, ale jej ostatnią ratę zapłacimy dopiero za kilka lat.</p>
-<p>Ceny i wynagrodzenia nie zawsze zmieniają się w tym samym tempie. Jeżeli ceny rosną szybciej od płac, spłata waloryzowana wyłącznie inflacją staje się coraz większym obciążeniem w stosunku do przeciętnego wynagrodzenia. Jeżeli płace rosną szybciej od cen, ta sama reguła zachowuje odniesienie do cen, ale nie daje wierzycielowi udziału we wzroście płac realnych.</p>
-<p>Talent uwzględnia obie te zmiany. Gdy ceny wyprzedzają płace, wierzyciel otrzymuje mniej, niż wynikałoby z samej inflacji. Gdy płace wyprzedzają ceny, otrzymuje więcej. To zasada wzajemności: uczestnictwo we wzroście płac realnych wiąże się z gotowością do dzielenia skutków ich spadku. Nie jest to ustępstwo negocjowane pod presją kryzysu, lecz konsekwencja reguły przyjętej na początku.</p>
-<h2>Wspólna miara w praktyce</h2>
-<p>Wyobraźmy sobie pożyczkę w wysokości 10 000 zł. Do chwili spłaty ceny wzrosły o 50%, a płace o 20%. Gdyby strony kierowały się wyłącznie zmianą cen, spłata wyniosłaby 15 000 zł. Gdyby oparły ją wyłącznie na zmianie wynagrodzeń, wyniosłaby 12 000 zł. Talent wyznaczyłby kwotę około 13 416 zł jako wynik średniej geometrycznej obu indeksów.</p>
-<p>Ta sama zasada obowiązuje w okresach, gdy płace rosną szybciej od cen, oraz wtedy, gdy gospodarka się kurczy. Wartość Talentu może zarówno rosnąć, jak i maleć. Strony nadal rozliczają się w złotych. Talent nie jest osobną walutą, lecz jednostką rozliczeniową, według której oblicza się należność.</p>
-<h2>Miara, której żadna ze stron nie ustala</h2>
-<p>Wartość Talentu zależy od tego, co się dzieje w gospodarce. Stopy procentowe, podatki oraz decyzje rządu, przedsiębiorców i pracowników wpływają na ceny i wynagrodzenia, a więc również pośrednio na Talent. Jednak ani pożyczkobiorca, ani pożyczkodawca nie powinien móc ustalić wartości miary tak, by rozliczenie było dla niego korzystniejsze.</p>
-<p>Na tym polega znaczenie publicznych danych statystycznych: gromadzi się je dla potrzeb opisu gospodarki, a nie po to, aby rozstrzygać konkretną umowę. Jawna metoda obliczeń pozwala każdemu, kto dysponuje tymi samymi danymi i wersją reguły, sprawdzić wynik. Tam, gdzie dane wymagają oszacowania, powinno to być widoczne. Talent wykorzystuje miesięczny CPI oraz roczne przeciętne wynagrodzenia przeliczane na wartości miesięczne. Po ostatnim dostępnym punkcie płacowym przenosi się jego wartość.</p>
-<p>Od stycznia 2027 r. wartość ogłoszona w danym miesiącu obowiązuje przez cały kolejny miesiąc. Pierwszą wartość na styczeń wyznaczył odczyt za listopad 2026 r., ogłoszony w grudniu. Jeżeli przed początkiem nowego miesiąca nie ogłoszono kolejnej wartości, nadal obowiązuje ostatnio ogłoszona wartość. Dzięki temu rozliczenia nie zmieniają się wstecz.</p>
-<p>Nie istnieje jedna miara, która odda indywidualną sytuację każdego człowieka. Talent proponuje świadomie wybrany sposób dzielenia skutków rozbieżności cen i płac, dobrowolny dla obu stron.</p>
-<p>Wartość tej koncepcji nie polega na obietnicy, że przyszłość będzie dla wszystkich sprawiedliwa. Polega na tym, że nie musimy znać przyszłości, aby wspólnie uzgodnić regułę, którą będziemy mogli uznać za uczciwą także wtedy, gdy czasy się zmienią.</p>
-<p><a href="przyklady_waloryzacji.html">Przykłady waloryzacji</a> · <a href="kalkulator.html">Kalkulator waloryzacji umowy</a> · <a href="faq.html">Najczęstsze pytania</a></p>
-<p class="gen">Strona wygenerowana automatycznie z pliku <code>strona/artykuly/jak-dziala-talent.md</code> w
-<a href="https://github.com/kurek0010/talent">repozytorium</a> —
-wersja markdown jest kanoniczna.</p>
+<h1>Jak działa Talent?</h1>
+<p>Kwoty zapisujecie w Talentach (TLN), a pieniądze przekazujecie w złotych. Przy wypłacie pożyczki dzielicie jej kwotę przez kurs z miesiąca wypłaty. Tak powstaje saldo w TLN.</p>
+<p>Każdą spłatę przeliczacie po kursie z miesiąca wpłaty. Otrzymaną liczbę TLN odejmujecie od salda. <strong>Każde z Was może samodzielnie sprawdzić wynik.</strong></p>
+<h2>Jedna kwota z dwóch perspektyw</h2>
+<p>Mama, która pożyczyła Oli pieniądze na mieszkanie, myśli o tym, ile kupi za zwrócone środki. Dla Oli liczy się również to, jaką część przyszłych zarobków przeznaczy na spłatę. Podobny problem pojawia się przy zakupie maszyny, która już pracuje, ale jej ostatnią ratę firma zapłaci dopiero za kilka lat.</p>
+<p>Jeżeli ceny rosną szybciej od płac, spłata waloryzowana wyłącznie inflacją staje się coraz większym obciążeniem w stosunku do przeciętnego wynagrodzenia. Jeżeli płace rosną szybciej od cen, ta sama reguła zachowuje siłę nabywczą względem koszyka, ale wierzyciel nie ma udziału we wzroście płac realnych.</p>
+<h2>Ile trzeba oddać?</h2>
+<p>Przyjmijmy, że w ciągu roku ceny wzrosły o 4%, a płace o 5%. Dla pożyczki na 10 000 zł bez odsetek odpowiada to kwotom 10 400 zł według cen i 10 500 zł według płac. Talent nadaje obu zmianom taką samą wagę. <a href="whitepaper.html#srednia">Średnia geometryczna</a> wyznacza spłatę w wysokości <strong>10 449,88 zł</strong>.</p>
+<p>Kurs Talentu może rosnąć albo maleć. W praktyce każdą wypłatę i spłatę w złotych dzielimy przez kurs z danego miesiąca. W ten sposób zapisujemy kwoty w TLN, a po każdej wpłacie odejmujemy spłaconą liczbę TLN od długu. <a href="mieszkanie-z-pomoca-rodziny.html">Zobacz, jak Ola rozlicza się z mamą i bratem</a>.</p>
+<h2>Kto ma wpływ na wynik?</h2>
+<p>Kurs wynika z publicznych danych i jawnego wzoru. Żadna z osób korzystających z indeksu nie wyznacza go dla swojej pożyczki. Każdy może odtworzyć obliczenie, mając te same dane i wersję metody.</p>
+<p>Na ceny i wynagrodzenia wpływają decyzje wielu osób, firm i instytucji. Znaczenie mają też dobór statystyk i terminy ich publikacji. W Talencie korzystamy z miesięcznego CPI i rocznych przeciętnych wynagrodzeń przeliczanych na wartości miesięczne. Po ostatnim dostępnym punkcie płacowym przenosimy jego wartość. <a href="regula_publikacyjna.html#dane">Jakie dane są szacowane?</a></p>
+<p>Od stycznia 2027 r. przez cały miesiąc obowiązuje ostatni kurs ogłoszony przed jego rozpoczęciem. <a href="regula_publikacyjna.html#styczen-2027">Kurs na styczeń 2027 r.</a> wynika z listopadowego odczytu ogłoszonego w grudniu. Jeżeli nie ukazało się nowe ogłoszenie, wciąż korzystamy z ostatniego. Późniejsze publikacje nie zmieniają rozliczeń wstecz.</p>
+<p>Pensja Oli i wydatki mamy mogą zmieniać się inaczej niż średnie krajowe. Wspólny indeks pozwala obu osobom sprawdzić wysokość długu. Terminowe odzyskanie pieniędzy zależy również od możliwości spłaty.</p>
+<p><a href="czym-jest-wartosc.html">Czym jest wartość?</a> · <a href="dlaczego-ceny-i-place.html">Dlaczego tylko ceny i wynagrodzenia?</a> · <a href="pozyczanie-i-oszczedzanie.html">Pożyczanie i oszczędzanie</a> · <a href="kalkulator.html">Kalkulator umowy</a></p>
+<p class="gen"><a href="index.html#metoda">Metoda i źródła</a> · <a href="kalkulator.html">Kalkulator</a> · <a id="source-text" href="https://github.com/kurek0010/talent/blob/main/strona/artykuly/jak-dziala-talent.md">Tekst źródłowy w repozytorium</a></p>
 <script>function setTheme(t,persist=true){
  document.documentElement.setAttribute('data-theme',t);
  if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
- document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.themeBtn===t));
+ document.querySelectorAll('.theme-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.themeBtn===t);
+  b.setAttribute('aria-pressed',String(b.dataset.themeBtn===t));
+ });
 }
 document.querySelectorAll('.theme-btn').forEach(b=>{
  b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
 });
-setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);</script>
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);
+if(location.protocol==='file:'){
+ const source=document.getElementById('source-text');
+ source.href='strona/artykuly/jak-dziala-talent.md';
+ source.textContent='Tekst źródłowy (Markdown)';
+}
+</script>
 </body>
 </html>

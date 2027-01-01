@@ -1,0 +1,132 @@
+<main id="family-app" class="book">
+<div class="book-heading" id="przyklad">
+<div>__BOOK_INTRO__</div>
+<div class="book-toggle" role="group" aria-label="Wybór historii">
+<button type="button" id="book-own" aria-pressed="true">Moje rozliczenia</button>
+<button type="button" id="book-demo" aria-pressed="false">Przykład Oli</button>
+</div>
+</div>
+<noscript>Włącz JavaScript, aby prowadzić rozliczenia w przeglądarce.</noscript>
+<section id="book-sample" class="book-banner" aria-label="Przykładowe dane" hidden>
+<div>__BOOK_DEMO__</div>
+<div class="book-actions">
+<button id="book-reset-demo" type="button">Pierwsza spłata</button>
+<button id="book-finish-demo" type="button">Cała historia Oli</button>
+<button id="book-sister-demo" type="button">Ola pożycza siostrze</button>
+</div>
+</section>
+<div class="book-grid">
+<section class="panel book-entry" aria-labelledby="book-form-title">
+<h2 id="book-form-title">Nowy wpis</h2>
+<form id="book-form" novalidate autocomplete="off">
+<div class="book-toggle" role="group" aria-label="Rodzaj wpisu">
+<button id="book-new-loan" type="button" aria-pressed="true">Pożyczka</button>
+<button id="book-new-payment" type="button" aria-pressed="false">Spłata</button>
+</div>
+<datalist id="book-people"></datalist>
+<div id="book-parties">
+<label>Kto udzielił pożyczki?<input id="book-lender" list="book-people" maxlength="60" placeholder="np. Mama" required></label>
+<label>Kto ją otrzymał?<input id="book-borrower" list="book-people" maxlength="60" placeholder="np. Ola" required></label>
+</div>
+<div id="book-target" hidden>
+<label>Kto komu oddaje pieniądze?<select id="book-loan-id" required></select></label>
+<p id="book-loan-info" class="book-minor"></p>
+</div>
+<fieldset id="book-period" class="month-picker">
+<legend>Miesiąc przelewu</legend>
+<div class="contract-date-parts">
+<select aria-label="Rok przelewu"><option>Rok</option></select>
+<select aria-label="Miesiąc przelewu"><option>Miesiąc</option></select>
+<button type="button" data-today>Dziś</button>
+</div>
+</fieldset>
+<label id="book-stage-label" hidden>Moment przelewu
+<select id="book-stage"><option>Przy zakupie</option><option>Po roku</option><option>Po dwóch latach</option><option>Po trzech latach</option></select>
+</label>
+<div class="book-money">
+<label>Kwota w złotych<input id="book-amount" type="text" inputmode="decimal" maxlength="28" placeholder="0,00" required></label>
+<button id="book-pay-all" type="button" hidden>Wpisz całość</button>
+</div>
+<details id="book-note-box"><summary>Notatka do przelewu</summary>
+<label>Notatka (opcjonalna)<input id="book-note" maxlength="100" placeholder="np. 12 stycznia, remont"></label>
+</details>
+<div id="book-preview" class="book-preview" aria-live="polite"></div>
+<p role="alert" id="book-error" class="book-error"></p>
+<div class="book-actions">
+<button id="book-submit" class="book-primary" type="submit">Dodaj pożyczkę</button>
+<button id="book-cancel" type="button" hidden>Anuluj</button>
+</div>
+</form>
+</section>
+<section class="book-results" id="book-balances" aria-labelledby="book-balance-title" tabindex="-1">
+<h2 id="book-balance-title">Kto komu jest winien?</h2>
+<div id="book-at" class="book-at"></div>
+<button type="button" id="book-current" hidden>Wróć do aktualnych sald</button>
+<div id="book-total" class="book-total"></div>
+<div id="book-pair-key" class="book-key" hidden>
+<span>Kto oddaje → komu</span>
+<button type="button" id="book-to-persons" class="book-link">Salda według osób ↓</button>
+</div>
+<div id="book-pairs"></div>
+<p id="book-warning" class="book-minor"></p>
+<details class="book-explain"><summary>Skąd ten kurs?</summary>
+<p id="book-proof"></p>
+<a href="regula_publikacyjna.html#kurs">Sprawdź regułę kursu</a>
+</details>
+</section>
+</div>
+<div class="book-feedback">
+<p id="book-status" role="status" aria-live="polite"></p>
+<button type="button" id="book-undo" hidden>Cofnij ostatnią zmianę</button>
+</div>
+<section class="book-files" id="book-files" aria-label="Zachowywanie historii">
+<div class="book-filebar">
+<label class="book-remember"><input id="book-remember" type="checkbox"> Zapamiętaj w tej przeglądarce</label>
+<div class="book-actions">
+<button id="book-download" type="button">Pobierz plik</button>
+<button id="book-upload" type="button">Wczytaj plik</button>
+<input type="file" id="book-file" accept=".json,application/json" hidden aria-label="Plik rozliczeń">
+<button id="book-print" type="button">Drukuj</button>
+<button id="book-clear" type="button" class="book-link">Wyczyść</button>
+</div>
+</div>
+<div class="book-minor" id="book-privacy">__BOOK_DATA__</div>
+<p id="book-storage-info" role="status"></p>
+</section>
+<section class="book-persons" id="book-persons" aria-labelledby="book-persons-title" tabindex="-1" hidden>
+<div class="book-persons-head" id="przyklad-osoby">
+<h2 id="book-persons-title">Salda według osób</h2>
+<button type="button" id="book-persons-current" class="book-link" hidden>Pokaż aktualne salda</button>
+<button type="button" id="book-to-loans" class="book-link">Wróć do pożyczek ↑</button>
+</div>
+<div id="book-persons-at" class="book-at"></div>
+<div class="book-minor" id="book-persons-help">__BOOK_PEOPLE__</div>
+<table id="book-persons-table" aria-labelledby="book-persons-title" aria-describedby="book-persons-at">
+<thead><tr>
+<th scope="col">Osoba</th>
+<th scope="col" id="book-payable-label">Do oddania</th>
+<th scope="col" id="book-receivable-label">Do odzyskania</th>
+</tr></thead>
+</table>
+</section>
+<section class="book-history" aria-labelledby="book-history-title">
+<div class="book-history-head">
+<h2 id="book-history-title">Historia przelewów</h2>
+<label id="book-filter-label" hidden>Pokaż wpisy
+<select id="book-filter"><option value="">Wszystkie pożyczki</option></select></label>
+</div>
+<p id="book-history-help" class="book-minor"></p>
+<p id="book-print-filter"></p>
+<ol id="book-lines" aria-label="Wpisy od najnowszego"></ol>
+<button id="book-more" type="button" hidden>Pokaż starsze wpisy</button>
+</section>
+<details class="book-help"><summary>Jak sprawdzić obliczenia i zasady spłat?</summary>
+__BOOK_HELP__
+</details>
+</main>
+<script type="application/json" id="talent-effective-data">__EFFECTIVE_DATA__</script>
+<script type="application/json" id="contract-rates">__CONTRACT_DATA__</script>
+<script id="contract-core">__CONTRACT_CORE__</script>
+<script id="contract-script">__CONTRACT_SCRIPT__</script>
+<script id="book-core">__BOOK_CORE__</script>
+<script id="book-script">__BOOK_SCRIPT__</script>

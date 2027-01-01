@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+ try{
+  var t=localStorage.getItem('tln-theme');
+  if(t!=='dark'&&t!=='sepia'&&t!=='light') t='sepia';
+  document.documentElement.setAttribute('data-theme',t);
+ }catch(e){document.documentElement.setAttribute('data-theme','sepia');}
+})();
+</script>
+<title>Czym jest wartość? — Talent (TLN)</title>
+<style>
+:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#aab4be;--ac:#d4a017;--border:#2a323c}
+:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#695a44;--ac:#855311;--border:#ded0b0}
+:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#885709;--border:#e2ded4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:17px/1.65 Georgia,serif;padding:24px;max-width:830px;margin:0 auto;transition:background-color .2s,color .2s}
+h1{font-size:1.6em;margin:0 0 14px}
+h2{font-size:1.2em;margin:28px 0 10px;color:var(--ac)}
+h3{font-size:1.05em;margin:18px 0 8px}
+p,li{margin:0 0 10px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--card);border-radius:6px;padding:1px 6px}
+pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);padding:14px 16px;overflow-x:auto;margin:0 0 14px}
+pre code{background:none;padding:0}
+math{font-size:1.04em}
+math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
+@media(max-width:640px){body{padding:16px}}
+.table-wrap{max-width:100%;overflow-x:auto;margin-bottom:16px}
+body{overflow-wrap:anywhere}
+h2,h3{scroll-margin-top:16px}
+h2:target,h3:target{border-left:3px solid var(--ac);padding-left:12px}
+table{overflow-wrap:normal;border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:normal}
+a{color:var(--ac)}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+em{color:var(--mut)}
+blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut);margin:0 0 12px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.top{font-size:.9em;margin:0}
+.theme-switch{display:flex;gap:6px;flex-shrink:0}
+.theme-btn{background:var(--border);color:var(--mut);border:1px solid transparent;border-radius:6px;padding:5px 11px;font:.8em/1.2 Georgia,serif;cursor:pointer;white-space:nowrap}
+.theme-btn:hover{color:var(--tx)}
+.theme-btn.active{border-color:var(--ac);color:var(--ac)}
+.gen{color:var(--mut);font-size:.78em;border-top:1px solid var(--border);margin-top:30px;padding-top:12px}
+</style>
+</head>
+<body>
+<div class="topbar">
+<p class="top"><a href="index.html">← strona główna Talentu</a></p>
+<div class="theme-switch" role="group" aria-label="Wybierz motyw strony">
+<button class="theme-btn" data-theme-btn="dark">Ciemny</button>
+<button class="theme-btn" data-theme-btn="sepia">Sepia</button>
+<button class="theme-btn" data-theme-btn="light">Jasny</button>
+</div>
+</div>
+<h1>Czym jest wartość?</h1>
+<p>Mama pożyczyła Oli 60 000 zł. Wyobraźmy sobie, że po kilku latach Ola oddaje dokładnie 60 000 zł. Czy oddała tyle samo, ile dostała?</p>
+<p>W złotych rachunek się zgadza. Mama może jednak zapytać, czy za te pieniądze wciąż wyremontuje kuchnię. Ola pamięta, ile miesięcy musiałaby wtedy pracować na taką kwotę. Odpowiedzi na te dwa pytania mogą się z czasem zmienić w różny sposób.</p>
+<h2>Ile można kupić i ile trzeba zarobić?</h2>
+<p>Weźmy prostszy przykład. 10 000 zł wystarcza dziś na pewien koszyk zakupów i odpowiada dwóm pensjom po 5 000 zł. Po roku ten sam koszyk kosztuje 10 400 zł, a pensja wzrosła do 5 250 zł.</p>
+<ul>
+<li>Żeby zachować <strong>siłę nabywczą</strong>, trzeba oddać 10 400 zł.</li>
+<li>Żeby zachować <strong>relację do pensji</strong>, trzeba oddać 10 500 zł.</li>
+<li>Według wzoru Talentu spłata wyniesie <strong>10 449,88 zł</strong>.</li>
+</ul>
+<p>Pożyczkodawca kupi nieco więcej niż na początku, a pożyczkobiorca odda nieco mniej niż dwie pensje. Gdy ceny wyprzedzają płace, sytuacja się odwraca. <a href="przyklady_waloryzacji.html#spadek-plac">Zobacz przykład spadku płac</a>.</p>
+<p>W obliczeniach dla Polski rolę koszyka pełni wskaźnik cen konsumpcyjnych GUS, a rolę pensji przeciętne wynagrodzenie brutto. To punkty odniesienia dla gospodarki. Rzeczywista pensja Oli i koszt kuchni mamy mogą się zmienić inaczej.</p>
+<h2>Czy istnieje wartość bezwzględna?</h2>
+<p>We wcześniejszych pracach szukaliśmy takiej jednostki pod nazwą AUV (<em>Absolute Unit of Value</em>). Sprawdzaliśmy między innymi ceny surowców. Trudność zaczyna się już przy wyborze tego, co miałoby pozostać stałe. Tona miedzi, koszyk zakupów i miesiąc pracy mogą po latach kosztować zupełnie inne kwoty względem siebie.</p>
+<p>Gdy zmienia się stosunek cen do płac, jedna liczba nie zachowa obu relacji naraz. Dlatego w Talencie jawnie wskazujemy, co mierzymy i jaką wagę dajemy każdemu z tych dwóch punktów odniesienia. <a href="wyscig_kandydatow.html">Archiwalne porównanie AUV</a> opisuje także braki w zachowanych danych, które utrudniają powtórzenie tamtego badania.</p>
+<h2>Od miary do rozliczenia</h2>
+<p><strong>Miara pozwala porównać kwoty z różnych lat.</strong> Rodzice, którzy pomagali każdemu z dzieci w innym roku, mogą sprawdzić, ile TLN odpowiadało poszczególnym wpłatom. Mogą tak porównać nawet bezzwrotną pomoc.</p>
+<p><strong>W pożyczce ta sama miara pozwala śledzić saldo.</strong> Kwota, którą Ola ma oddać, jest częścią oszczędności mamy. Każda wpłata zmniejsza obie pozycje o tyle samo TLN. Gdy saldo wynosi zero, rozliczenie jest zakończone.</p>
+<p>Chcemy stworzyć możliwie najlepszą wspólną miarę do takich rozliczeń, także przy fakturach i płatnościach odroczonych. Sprawdzianem będzie to, czy ludzie będą po nią wracać i czy po latach każda ze stron samodzielnie odtworzy ten sam rachunek.</p>
+<p><a href="dlaczego-ceny-i-place.html">Dlaczego tylko ceny i wynagrodzenia?</a> · <a href="mieszkanie-z-pomoca-rodziny.html">Historia mieszkania Oli</a> · <a href="pozyczanie-i-oszczedzanie.html">Pożyczanie i oszczędzanie</a></p>
+<p class="gen"><a href="index.html#metoda">Metoda i źródła</a> · <a href="kalkulator.html">Kalkulator</a> · <a id="source-text" href="https://github.com/kurek0010/talent/blob/main/strona/artykuly/czym-jest-wartosc.md">Tekst źródłowy w repozytorium</a></p>
+<script>function setTheme(t,persist=true){
+ document.documentElement.setAttribute('data-theme',t);
+ if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
+ document.querySelectorAll('.theme-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.themeBtn===t);
+  b.setAttribute('aria-pressed',String(b.dataset.themeBtn===t));
+ });
+}
+document.querySelectorAll('.theme-btn').forEach(b=>{
+ b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
+});
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);
+if(location.protocol==='file:'){
+ const source=document.getElementById('source-text');
+ source.href='strona/artykuly/czym-jest-wartosc.md';
+ source.textContent='Tekst źródłowy (Markdown)';
+}
+</script>
+</body>
+</html>

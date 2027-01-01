@@ -2,16 +2,20 @@
 <section class="section" id="waloryzacja" aria-labelledby="contract-heading">
 <div id="contract-help">__CALCULATOR_INTRO__</div>
 <div class="contract-form card" id="contract-form" aria-describedby="contract-series">
+<span id="faktura" class="hash-anchor"></span>
+<span id="pozyczka" class="hash-anchor"></span>
+<span id="pozyczki-archiwalne" class="hash-anchor"></span>
+<span id="rozliczenie-pozyczki" class="hash-anchor"></span>
 <div class="contract-modes" role="tablist" aria-label="Rodzaj rozliczenia">
 <button type="button" id="tab-invoice" role="tab" data-contract-mode="invoice" aria-selected="true" aria-controls="contract-invoice-panel">Faktura</button>
-<button type="button" id="tab-archive" role="tab" data-contract-mode="archive" aria-selected="false" aria-controls="contract-archive-panel" tabindex="-1">Pożyczki archiwalne</button>
-<button type="button" id="tab-ledger" role="tab" data-contract-mode="ledger" aria-selected="false" aria-controls="contract-ledger-panel" tabindex="-1">Pożyczka — rozliczenie spłat</button>
+<button type="button" id="tab-archive" role="tab" data-contract-mode="archive" aria-selected="false" aria-controls="contract-archive-panel" tabindex="-1">Porównaj pożyczki</button>
+<button type="button" id="tab-ledger" role="tab" data-contract-mode="ledger" aria-selected="false" aria-controls="contract-ledger-panel" tabindex="-1">Saldo pożyczki</button>
 </div>
 <p id="contract-publication-status" class="contract-meta"></p>
 <p id="contract-status" role="status" aria-live="polite"></p>
-<span id="faktura" class="hash-anchor"></span>
+
 <div id="contract-invoice-panel" role="tabpanel" aria-labelledby="tab-invoice">
-<div>__CALCULATOR_INVOICE__</div>
+<details class="instructions"><summary>Jak porównujemy faktury?</summary>__CALCULATOR_INVOICE__</details>
 <div class="contract-fields">
 <label class="contract-amount">Kwota faktury w PLN <input id="contract-invoice-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" value="10 000"></label>
 <div class="contract-date-fields" id="contract-invoice-dates"><fieldset class="month-picker" id="contract-issued"><legend>Miesiąc wystawienia faktury</legend>
@@ -29,14 +33,20 @@
 <div class="contract-comparison invoice-comparison">
 <div class="card"><h3>Kwota nominalna</h3><strong class="contract-invoice-amount" id="contract-nominal"></strong></div>
 <div class="card"><h3>Według CPI</h3><strong class="contract-invoice-amount" id="contract-cpi"></strong></div>
-<div class="card"><h3>Według Talenta</h3><strong class="contract-invoice-amount" id="contract-talent"></strong><p class="contract-meta" id="contract-talent-readings"></p></div>
+<div class="card"><h3>Według Talentu</h3><strong class="contract-invoice-amount" id="contract-talent"></strong><p class="contract-meta" id="contract-talent-readings"></p></div>
 <div class="card"><h3>Model obligacji · 3M + 1 pkt proc.</h3><strong class="contract-invoice-amount" id="contract-bond"></strong><p class="contract-meta" id="contract-bond-details"></p></div>
 </div>
+<details id="invoice-proof">
+<summary>Jak wyliczono kwoty według TLN i CPI?</summary>
+<p id="invoice-proof-tln"></p>
+<p id="invoice-proof-cpi"></p>
+<p><a href="prototyp/data/processed/talent_anchors.csv">Indeksy (CSV)</a> · <a href="regula_publikacyjna.html#kurs">Dobór kursów</a> · <a href="specyfikacja.html">Specyfikacja</a></p>
+</details>
 <p class="contract-meta">Model obligacji: miesięczne stopy rynku międzybankowego 3M dla Polski, marża 1 pkt proc., ACT/365. Benchmark przyjmuje ostatni dzień wybranych miesięcy; TLN i CPI używają miesięcy, bez dni; od stycznia 2027 CPI pochodzi z tej samej publikacji co kurs TLN. Bez podatku i opłat. <a href="https://ec.europa.eu/eurostat/databrowser/view/irt_st_m/default/table?lang=pl">Dane Eurostatu</a>.</p>
 </div></div>
-<span id="pozyczka" class="hash-anchor"></span><span id="pozyczki-archiwalne" class="hash-anchor"></span>
+
 <div id="contract-archive-panel" role="tabpanel" aria-labelledby="tab-archive" hidden>
-<div>__CALCULATOR_ARCHIVAL__</div>
+<details class="instructions"><summary>Założenia symulacji i oprocentowanie</summary>__CALCULATOR_ARCHIVAL__</details>
 <div class="contract-fields">
 <label class="contract-amount">Kwota pożyczki w PLN <input id="contract-archive-amount" type="text" inputmode="decimal" autocomplete="off" value="10 000"></label>
 <div class="contract-date-fields" id="contract-loan-dates"><fieldset class="month-picker" id="contract-disbursed"><legend>Miesiąc wypłaty</legend>
@@ -67,9 +77,9 @@
 <thead><tr><th scope="col">Nr</th><th scope="col">Miesiąc</th><th scope="col">Odsetki (zł)</th><th scope="col">Rata (zł)</th><th scope="col">Saldo (zł)</th></tr></thead><tbody id="contract-fixed-rows"></tbody></table></div>
 </div><p class="contract-meta">IRR to efektywna roczna stopa z przepływów, bez prowizji i opłat; nie jest formalnym RRSO.</p>
 </div></div>
-<span id="rozliczenie-pozyczki" class="hash-anchor"></span>
+
 <div id="contract-ledger-panel" role="tabpanel" aria-labelledby="tab-ledger" hidden>
-<div>__CALCULATOR_LEDGER__</div>
+<details class="instructions"><summary>Jak rozliczyć i zachować wpłaty?</summary>__CALCULATOR_LEDGER__</details>
 <div class="contract-fields">
 <label class="contract-amount">Kwota faktycznie pożyczona w PLN <input id="ledger-principal" type="text" inputmode="decimal" autocomplete="off"></label>
 <div class="contract-date-fields"><fieldset class="month-picker" id="ledger-start"><legend>Miesiąc wypłaty</legend>

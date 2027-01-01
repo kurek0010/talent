@@ -28,7 +28,7 @@ $$R=\frac{B(X_2)}{B(X_1)},$$
 
 gdzie \\(B(X)\\) oznacza opublikowaną kotwicę wybraną zgodnie z [TIP-0004](../../TIP/TIP-0004-staly-kurs-miesieczny.md). Nie musi on odpowiadać zmianom cen i płac z samych miesięcy rozliczenia; odpowiada zmianom indeksów w miesiącach obserwacji przypisanych użytym kotwicom.
 
-## 3. Dlaczego średnia geometryczna?
+## 3. Dlaczego średnia geometryczna? {#srednia}
 
 Jeśli ceny rosną o 20%, ich mnożnik wynosi 1,20. Jeśli potem spadają o 10%, mnożymy przez 0,90. Po obu zmianach otrzymujemy 1,20 × 0,90 = 1,08, czyli wzrost o 8%. Tak samo mnożą się kolejne zmiany płac. Chcemy, żeby waloryzacja działała według tej samej zasady.
 
@@ -53,7 +53,7 @@ Ten sam rachunek można powtórzyć na rzeczywistych danych. W przykładzie dla 
 - **Jak łączyć ceny z płacami w praktyce.** Szwajcarski system emerytalny AHV stosuje średnią arytmetyczną indeksu cen i indeksu płac. Pokazuje to inne zastosowanie koncepcji równych wag i daje punkt odniesienia do porównania z Talentem. [Szwajcarski Federalny Urząd Ubezpieczeń Społecznych, s. 8](https://www.bsv.admin.ch/dam/de/sd-web/ypOw79fQ2sDS/Aktualisierungspraxis%20BSV.pdf)
 - **Jak wyznaczać wartości dzienne.** Bank Centralny Chile rozkłada miesięczną zmianę CPI na równe dzienne mnożniki w jednostce *Unidad de Fomento*. Urugwaj powiązał dzienną *Unidad Previsional* ze zmianami płac nominalnych. Chilijska metoda rozkładania zmiany w czasie jest bliska interpolacji testowanej w TIP-0003. [Bank Centralny Chile](https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF_IVP.pdf) · [Urugwaj, ustawa 19.608](https://www.impo.com.uy/bases/leyes-originales/19608-2018)
 
-## 4. Jak formuła rozkłada odchylenia od cen i płac
+## 4. Jak formuła rozkłada odchylenia od cen i płac {#odchylenia}
 
 Dla pojedynczej płatności definiujemy miarę odchylenia (żal, ang. *regret*) jako dodatnie odchylenie od przyjętego punktu odniesienia. Dłużnik porównuje spłatę z płacami, a wierzyciel ceny ze spłatą.
 

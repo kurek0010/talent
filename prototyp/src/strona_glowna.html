@@ -4,32 +4,68 @@
 <p class="status">Projekt badawczy · Polska</p>
 __HOME_INTRO__
 </div>
-<div class="panel">
-<h3>Wykres odczytów Talenta</h3>
-<div class="panel-head">
-<span class="mname" id="mname">—</span>
-<span class="mvalue" id="mvalue">—</span>
-<span class="chg" id="mchange">—</span>
+<article class="panel illustration">
+__HOME_EXAMPLE__
+</article>
+</section>
+<section class="section pair" id="rodzina" aria-label="Mieszkanie z pomocą rodziny">
+<div>
+__HOME_FAMILY__
 </div>
-<div class="tabs">
-<button class="tab" data-series="idx">Indeks TLN-PLN</button>
-<button class="tab" data-series="PLN">w PLN</button>
+<div class="panel family-tool">
+<h3><label for="family-split">Jak podzielić 10 400 zł?</label></h3>
+<div class="family-note" id="family-note">__HOME_FAMILY_NOTE__</div>
+<div class="family-options">
+<button type="button" data-share="0">Całość mamie</button>
+<button type="button" data-share="1000">Po połowie</button>
+<button type="button" data-share="2000">Całość bratu</button>
 </div>
-<div class="periods">
-<button class="period active" data-period="1R">1 rok</button>
-<button class="period" data-period="5L">5 lat</button>
-<button class="period" data-period="10L">10 lat</button>
-<button class="period" data-period="Max">Całość</button>
+<input id="family-split" type="range" min="0" max="2000" step="1" value="2000" aria-describedby="family-note">
+<div class="family-ledger" aria-live="polite" aria-atomic="true">
+<div><h4>Mama</h4>
+<strong id="mother-pln">0 zł</strong>
+<span id="mother-paid">0 TLN</span>
+<span>Pozostaje do spłaty</span><b id="mother-left">12 000 TLN</b>
+<span id="mother-value">62 400 zł</span></div>
+<div><h4>Brat</h4>
+<strong id="brother-pln">10 400 zł</strong>
+<span id="brother-paid">2 000 TLN</span>
+<span>Pozostaje do spłaty</span><b id="brother-left">6 000 TLN</b>
+<span id="brother-value">31 200 zł</span></div>
 </div>
-<div class="chart-frame"><canvas id="mchart" role="img" aria-label="Historia wartości Talenta"></canvas></div>
-<div class="cap">__HOME_VALUE__</div>
+<p class="family-value-note">Pozostały dług w złotych według kursu z miesiąca wpłaty.</p>
+<a id="split-example" href="kalkulator-rodzinny.html#przyklad">Sprawdź ten podział w kalkulatorze →</a>
 </div>
 </section>
-<section class="section" id="jak-dziala">
+<section class="quotation" aria-label="Wartość Talentu">
+<div class="rate-bar">
+<p><span id="rateMonth">Kurs miesięczny</span> <strong id="rateToday">—</strong></p>
+<a href="#dane">Przelicz PLN i TLN ↓</a>
+</div>
+<details id="rateDetails">
+<summary>Sprawdź kurs i źródła</summary>
+<div class="rate-proof">
+<div>
+<p id="rateDate"></p>
+<p>Indeks TLN z cen i płac</p>
+<p id="rateInputs"></p>
+<p id="rateEquation"></p>
+<a id="rateSource" hidden>Potwierdzenie publikacji</a>
+</div>
+<div>__HOME_EVIDENCE__</div>
+</div>
+</details>
+</section>
+<div class="section pair">
+<section id="jak-dziala">
 __HOME_HOW__
 </section>
-
-<section class="section" id="dane">
+<section id="waloryzacja">
+__HOME_CALCULATORS__
+</section>
+</div>
+<section class="section pair" id="dane" aria-label="Przelicznik i wykres">
+<div>
 __HOME_CONVERTER__
 <div class="card calc">
 <div class="calc-in">
@@ -49,21 +85,52 @@ __HOME_CONVERTER__
 <div class="calc-out" aria-live="polite"><b id="calcOut">—</b><span class="calc-unit" id="calcUnit"></span></div>
 <div class="calc-note" id="calcNote" role="status"></div>
 </div>
+</div>
+<div class="panel">
+<h2>Historia odczytów</h2>
+<div class="panel-head" aria-live="polite">
+<span class="mname" id="mname">—</span>
+<span class="mvalue" id="mvalue">—</span>
+<span class="chg" id="mchange">—</span>
+</div>
+<div class="tabs">
+<button class="tab" data-series="idx">Indeks TLN-PLN</button>
+<button class="tab" data-series="PLN">w PLN</button>
+</div>
+<div class="periods">
+<button class="period active" data-period="1R">1 rok</button>
+<button class="period" data-period="5L">5 lat</button>
+<button class="period" data-period="10L">10 lat</button>
+<button class="period" data-period="Max">Całość</button>
+</div>
+<div class="chart-frame"><svg id="mchart" role="img" aria-label="Historia odczytów TLN"></svg></div>
+<label class="chart-reader"><output id="pointValue" for="pointMonth"></output>
+<input id="pointMonth" type="range" min="0" aria-label="Odczyt na wykresie"></label>
+<div class="cap">__HOME_VALUE__</div>
+</div>
 </section>
-<section class="section" id="waloryzacja">
-__HOME_CALCULATORS__
+<section class="section pair findings" aria-label="Pożyczanie i oszczędzanie">
+<article id="badania">
+__HOME_RESEARCH__
+</article>
+<article id="oszczednosci">
+__HOME_SAVING__
+</article>
 </section>
-<section class="section" aria-label="Zastosowania, badania i metodologia">
-<div class="read-grid">
+<section class="section pair" aria-label="Cel i zastosowania Talentu">
+<article id="cel">
+__HOME_AIM__
+</article>
 <article class="read-card" id="zastosowania">
 __HOME_APPLICATIONS__
 </article>
-<article class="read-card" id="badania">
-__HOME_RESEARCH__
+</section>
+<section class="section pair" aria-label="Ograniczenia i metodologia">
+<article id="ryzyko">
+__HOME_RISK__
 </article>
-<article class="read-card" id="metoda">
+<article id="metoda">
 __HOME_METHOD__
 </article>
-</div>
 </section>
 </main>

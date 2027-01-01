@@ -10,7 +10,7 @@ W podstawowym modelu TLN bez dodatkowych odsetek kapitał pożyczki nie rośnie 
 
 W podstawowych porównaniach harmonogramów rat stosujemy ten sam kapitał i terminy spłaty. Bank pobiera odsetki, a bazowe TLN i CPI nie: porównanie sum nie jest więc porównaniem ofert przy równym wynagrodzeniu za kapitał. Kontrolę równej wartości bieżącej przedstawiamy osobno. Pierwsza rata przypada w miesiącu następującym po udzieleniu kredytu. Bankowy model zakłada raty annuitetowe (równe przy niezmiennej stopie), a modele indeksowane równe raty w swojej jednostce, przeliczane na złote w miesiącu spłaty. Suma nominalna oznacza wszystkie zapłacone złote, suma realna przelicza każdą wpłatę na ceny z początku umowy, a roczna efektywna stopa zwrotu (IRR) uwzględnia również terminy płatności. Nie jest ona formalnym RRSO. Relacja raty do płacy odnosi się do przeciętnego wynagrodzenia, nie do rzeczywistego dochodu rozporządzalnego konkretnej rodziny.
 
-## 1. Kredyt konsumpcyjny – co znaczy siedem lat spłaty?
+## 1. Kredyt konsumpcyjny – co znaczy siedem lat spłaty? {#siedem-lat}
 
 Modelowa pożyczka 50 000 zł spłacana jest w 84 miesięcznych ratach. Badamy piętnaście pełnych roczników rozpoczynających się w styczniu 2005–2019 r. Bankowy benchmark wykorzystuje średnią stopę nowych i renegocjowanych kredytów konsumpcyjnych NBP o początkowym okresie ustalenia oprocentowania powyżej pięciu lat, z historycznym modelem limitu odsetek. To nie historia indywidualnych umów.
 
@@ -80,7 +80,7 @@ W Polsce już w latach 90. próbowano ograniczać początkowy ciężar hipoteki,
 
 W TLN bez odsetek saldo maleje w jednostce TLN, ale jego wartość w PLN może wzrosnąć wraz z odczytem. Niższa rata na początku może więc oznaczać wyższe saldo przy wcześniejszej spłacie, a spadek ceny nieruchomości zwiększyć dług w relacji do zabezpieczenia. W modelowym porównaniu ośmiu roczników 1999–2006 po 5 latach mediana realnego salda DIM z marżą 2 pkt proc. wyniosła 86,6% pierwotnego kapitału, TLN 80,2%, CPI 75%, a banku 76,2%. W wariancie DIM z marżą 4 pkt proc. trzy z ośmiu umów trwałyby dłużej niż 20 lat. To porównanie mechanizmów na historycznych danych, nie odtworzenie indywidualnych umów. TLN nie gwarantuje najmniejszego salda.
 
-## 3. Obligacje i oszczędzanie – co znaczy odzyskać wartość?
+## 3. Obligacje i oszczędzanie – co znaczy odzyskać wartość? {#obligacje}
 
 Przy jednorazowym kapitale 10 000 zł zestawiamy historyczną ścieżkę wartości TLN z rzeczywistymi dziesięcioletnimi emisjami EDO. Dane obligacji pochodzą z warunków emisji MF. Nie jest to porównanie dwóch alternatywnych produktów inwestycyjnych o wspólnym ryzyku, płynności i oprocentowaniu; wartości obu metod pokazujemy przed opodatkowaniem.
 

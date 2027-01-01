@@ -14,11 +14,11 @@
 </script>
 <title>Specyfikacja obliczeń TLN-PLN — Talent (TLN)</title>
 <style>
-:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--border:#2a323c}
-:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--border:#ded0b0}
-:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#a8720b;--border:#e2ded4}
+:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#aab4be;--ac:#d4a017;--border:#2a323c}
+:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#695a44;--ac:#855311;--border:#ded0b0}
+:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#885709;--border:#e2ded4}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.65 Georgia,serif;padding:24px;max-width:900px;margin:0 auto;transition:background-color .2s,color .2s}
+body{background:var(--bg);color:var(--tx);font:17px/1.65 Georgia,serif;padding:24px;max-width:830px;margin:0 auto;transition:background-color .2s,color .2s}
 h1{font-size:1.6em;margin:0 0 14px}
 h2{font-size:1.2em;margin:28px 0 10px;color:var(--ac)}
 h3{font-size:1.05em;margin:18px 0 8px}
@@ -29,8 +29,12 @@ pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);pad
 pre code{background:none;padding:0}
 math{font-size:1.04em}
 math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
-@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}
-table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
+@media(max-width:640px){body{padding:16px}}
+.table-wrap{max-width:100%;overflow-x:auto;margin-bottom:16px}
+body{overflow-wrap:anywhere}
+h2,h3{scroll-margin-top:16px}
+h2:target,h3:target{border-left:3px solid var(--ac);padding-left:12px}
+table{overflow-wrap:normal;border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
 th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
 th{color:var(--mut);font-weight:normal}
 a{color:var(--ac)}
@@ -48,7 +52,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 </head>
 <body>
 <div class="topbar">
-<p class="top"><a href="index.html">← strona główna Talenta</a></p>
+<p class="top"><a href="index.html">← strona główna Talentu</a></p>
 <div class="theme-switch" role="group" aria-label="Wybierz motyw strony">
 <button class="theme-btn" data-theme-btn="dark">Ciemny</button>
 <button class="theme-btn" data-theme-btn="sepia">Sepia</button>
@@ -101,7 +105,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003C;</mo><msup><mi>e</mi><mrow><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>02</mn></mrow></msup><mo>&#x02212;</mo><mn>1</mn><mo>&#x02248;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>0202</mn><mo>&#x0002E;</mo></mrow></math>
 <p>Granica odpowiada w przybliżeniu 2,02%.</p>
 <p>Przy ustalonych dodatnich <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math>, gdy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003E;</mo><mi>W</mi></mrow></math>, największy żal minimalizuje jednoznacznie <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0003D;</mo><msqrt><mrow><mi>C</mi><mi>W</mi></mrow></msqrt></mrow></math>. Gdy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x02264;</mo><mi>W</mi></mrow></math>, każdy mnożnik od <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> do <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> daje żal równy zero. <a href="whitepaper.html">Dowód i przykład</a>.</p>
-<table>
+<div class="table-wrap" role="region" aria-label="Tabela" tabindex="0"><table>
 <thead>
 <tr>
 <th>Próba</th>
@@ -126,19 +130,26 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <td>19,7% (1929–1932)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>W każdej próbie badano horyzonty 3, 5, 10, 20 i 30 lat. <a href="dla_agenta.html">Odtwarzanie testów z pomocą agenta</a>.</p>
-<p class="gen">Strona wygenerowana automatycznie z pliku <code>strona/metodologia/specyfikacja.md</code> w
-<a href="https://github.com/kurek0010/talent">repozytorium</a> —
-wersja markdown jest kanoniczna.</p>
+<p class="gen"><a href="index.html#metoda">Metoda i źródła</a> · <a href="kalkulator.html">Kalkulator</a> · <a id="source-text" href="https://github.com/kurek0010/talent/blob/main/strona/metodologia/specyfikacja.md">Tekst źródłowy w repozytorium</a></p>
 <script>function setTheme(t,persist=true){
  document.documentElement.setAttribute('data-theme',t);
  if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
- document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.themeBtn===t));
+ document.querySelectorAll('.theme-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.themeBtn===t);
+  b.setAttribute('aria-pressed',String(b.dataset.themeBtn===t));
+ });
 }
 document.querySelectorAll('.theme-btn').forEach(b=>{
  b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
 });
-setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);</script>
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);
+if(location.protocol==='file:'){
+ const source=document.getElementById('source-text');
+ source.href='strona/metodologia/specyfikacja.md';
+ source.textContent='Tekst źródłowy (Markdown)';
+}
+</script>
 </body>
 </html>

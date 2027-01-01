@@ -246,6 +246,10 @@ test('headless: actual homepage and three calculator panels (no external request
     await click('tab-invoice');await today('contract-issued');await choose('contract-issued','2026-10');await choose('contract-paid','2026-11');
     await page.locator('#contract-invoice-amount').fill('10000');await click('contract-calculate');
     money(await txt('contract-talent'),'9989,99');
+    await page.locator('#invoice-proof summary').click();
+    money(await txt('invoice-proof-tln'),'5,81947÷5,8253≈9989,99');
+    money(await txt('invoice-proof-cpi'),'370,809÷371,552');
+    await page.locator('#invoice-proof summary').click();
     await page.locator('#contract-paid [data-today]').click();
     assert.deepEqual(await page.locator('#contract-paid select').evaluateAll(fields=>fields.map(f=>f.value)),['2026','12']);
     await click('contract-calculate');
@@ -358,6 +362,7 @@ test('headless: przejście granicy stycznia i późna publikacja nie zmieniają 
     async function home(at,period,expected,fixture='effective'){
       await open('index.html',at,fixture);await today('calcDate',period);
       await p.locator('#calcFrom').selectOption('TLN');await p.locator('#calcAmt').fill('100000');
+      money(await txt('rateToday'),String(Number(expected.replace(',','.'))/100000).replace('.',','));
       money(await txt('calcOut'),expected);assert.equal(await txt('calcUnit'),'PLN');assert.match(await txt('calcNote'),/odczyt|publikac/i);
       assert.doesNotMatch(await txt('calcNote'),/oczekujemy|poglądowy/i);
     }
@@ -428,4 +433,109 @@ test('headless: published research and methodology render native MathML offline 
     assert.ok(await p.locator('math msub').count()>0);
     assert.deepEqual(errors,[]);
   }finally{await browser.close();}
+});
+
+test('headless: przykład, źródła, pełne okna wykresu i telefon bez dostępu do sieci', {skip:!playwrightPath,timeout:60000}, async()=>{
+  const {chromium}=require(playwrightPath);
+  const {pathToFileURL}=require('node:url');
+  const browser=await chromium.launch({executablePath:process.env.TALENT_QA_CHROME||undefined,headless:true});
+  try {
+    const p=await browser.newPage({viewport:{width:390,height:844},offline:true,locale:'pl-PL'});
+    const errors=[];
+    p.on('pageerror',err=>errors.push(err.message));
+    const visit=name=>p.goto(pathToFileURL(path.join(ROOT,name+'.html')).href);
+    await visit('index');
+    const sample=p.locator('.illustration tbody strong').last();
+    assert.equal((await sample.innerText()).replace(/\s/g,''),'10449,88zł');
+    assert.ok((await sample.boundingBox()).y<810);
+    await p.locator('.illustration summary').click();
+    assert.ok(await p.locator('a[href="whitepaper.html#srednia"]').isVisible());
+    await p.locator('#rateDetails summary').click();
+    assert.match(await p.locator('#rateEquation').innerText(),/÷ 100/);
+    const course=await p.locator('#rateToday').innerText();
+    for(const [key,n] of [['1R',12],['5L',60],['10L',120]]){
+      await p.locator('[data-period="'+key+'"]').click();
+      assert.equal(await p.locator('#pointMonth').getAttribute('max'),String(n));
+      assert.equal((await p.locator('#mchart polyline').getAttribute('points')).split(' ').length,n+1);
+      const actual=await p.locator('#mchange').innerText();
+      if(actual.endsWith('11.2026')&&key==='1R')assert.equal(actual,'+2,7% · 11.2025 – 11.2026');
+    }
+    await p.locator('#pointMonth').press('Home');
+    const first=await p.locator('#pointValue').innerText();
+    await p.locator('[data-series="PLN"]').click();
+    assert.ok((await p.locator('#pointValue').innerText()).startsWith(first.slice(0,7)));
+    assert.equal(await p.locator('#rateToday').innerText(),course);
+    await p.locator('.menu-button').click();
+    await p.locator('nav a[href="kalkulator.html"]').click();
+    assert.ok((await p.locator('#contract-invoice-amount').boundingBox()).y<700);
+    await p.setViewportSize({width:320,height:680});
+    for(const name of ['wyniki_test_stulecia_usa','wyscig_kandydatow','wyniki_finansowania','index']){
+      await visit(name);
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name);
+    }
+    assert.deepEqual(errors,[]);
+  }finally{await browser.close()}
+});
+
+test('headless: dwa salda rodziny i historyczne porównanie oszczędności offline', {skip:!playwrightPath,timeout:60000},async()=>{
+  const {chromium}=require(playwrightPath);
+  const {pathToFileURL}=require('node:url');
+  const browser=await chromium.launch({executablePath:process.env.TALENT_QA_CHROME||undefined,headless:true});
+  try {
+    const p=await browser.newPage({viewport:{width:390,height:844},offline:true,locale:'pl-PL'});
+    const errors=[];
+    p.on('pageerror',err=>errors.push(err.message));
+    await p.goto(pathToFileURL(path.join(ROOT,'index.html')).href);
+    const number=async id=>Number((await p.locator('#'+id).innerText()).replace(/[\s\u00a0]|zł|TLN/g,'').replace(',','.'));
+    const split=p.locator('#family-split');
+    async function check(brother){
+      const mother=2000-brother;
+      for(const [name,count,opening] of [['mother',mother,12000],['brother',brother,8000]]){
+        assert.equal(await number(name+'-paid'),count);
+        assert.equal(await number(name+'-left'),opening-count);
+        assert.equal(Math.round(await number(name+'-value')*100),(opening-count)*520);
+        assert.equal(Math.round(await number(name+'-pln')*100),count*520);
+      }
+    }
+    await check(2000);
+    await p.getByRole('button',{name:'Po połowie'}).click();
+    await check(1000);
+    await split.press('ArrowLeft');
+    await check(999);
+    assert.equal(await p.locator('[data-share][aria-pressed="true"]').count(),0);
+    await p.getByRole('button',{name:'Całość mamie'}).click();
+    await check(0);
+    await split.press('End');
+    await check(2000);
+    await p.locator('#rodzina a[href="mieszkanie-z-pomoca-rodziny.html"]').click();
+    assert.match(p.url(),/mieszkanie-z-pomoca-rodziny\.html$/);
+    assert.deepEqual((await p.locator('tbody tr:last-child td').allInnerTexts()).slice(-2).map(t=>t.replace(/\s/g,'')),['0TLN','0TLN']);
+    await p.locator('a[href="pozyczanie-i-oszczedzanie.html"]').click();
+    const select=p.locator('#savings-period');
+    assert.equal(await select.locator('option').count(),13);
+    const records=JSON.parse(await p.locator('#savings-data').textContent());
+    assert.equal(await select.inputValue(),'2016');
+    assert.equal(await number('savings-tln'),18885.64);
+    assert.equal(await number('savings-edo'),18527);
+    for(const [year,row] of Object.entries(records)){
+      await select.selectOption(year);
+      for(const [id,k] of [['tln','TLN'],['edo','EDO'],['cpi','CPI_GUS']])
+        assert.equal(Math.round(await number('savings-'+id)*100),Math.round(row[k]*100));
+    }
+    await select.selectOption('2004');
+    const amount=p.locator('#savings-amount');
+    await amount.fill('20000');
+    assert.equal(await number('savings-tln'),28908.19);
+    assert.equal(await number('savings-edo'),36816);
+    assert.match(await p.locator('#savings-difference').innerText(),/mniej/);
+    for(const invalid of ['','-100','99','122.5','101','0','1000000100']){
+      await amount.fill(invalid);
+      assert.equal(await p.locator('#savings-result').isVisible(),false);
+      assert.equal(await amount.getAttribute('aria-invalid'),'true');
+    }
+    await amount.fill('100');
+    assert.equal(await number('savings-edo'),184.08);
+    assert.equal(await amount.getAttribute('aria-invalid'),'false');
+    assert.deepEqual(errors,[]);
+  }finally{await browser.close()}
 });

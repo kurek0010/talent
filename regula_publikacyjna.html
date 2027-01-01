@@ -14,11 +14,11 @@
 </script>
 <title>Reguła publikacyjna TLN-PLN — Talent (TLN)</title>
 <style>
-:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--border:#2a323c}
-:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--border:#ded0b0}
-:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#a8720b;--border:#e2ded4}
+:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#aab4be;--ac:#d4a017;--border:#2a323c}
+:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#695a44;--ac:#855311;--border:#ded0b0}
+:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#885709;--border:#e2ded4}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.65 Georgia,serif;padding:24px;max-width:900px;margin:0 auto;transition:background-color .2s,color .2s}
+body{background:var(--bg);color:var(--tx);font:17px/1.65 Georgia,serif;padding:24px;max-width:830px;margin:0 auto;transition:background-color .2s,color .2s}
 h1{font-size:1.6em;margin:0 0 14px}
 h2{font-size:1.2em;margin:28px 0 10px;color:var(--ac)}
 h3{font-size:1.05em;margin:18px 0 8px}
@@ -29,8 +29,12 @@ pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);pad
 pre code{background:none;padding:0}
 math{font-size:1.04em}
 math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
-@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}
-table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
+@media(max-width:640px){body{padding:16px}}
+.table-wrap{max-width:100%;overflow-x:auto;margin-bottom:16px}
+body{overflow-wrap:anywhere}
+h2,h3{scroll-margin-top:16px}
+h2:target,h3:target{border-left:3px solid var(--ac);padding-left:12px}
+table{overflow-wrap:normal;border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
 th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
 th{color:var(--mut);font-weight:normal}
 a{color:var(--ac)}
@@ -48,7 +52,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 </head>
 <body>
 <div class="topbar">
-<p class="top"><a href="index.html">← strona główna Talenta</a></p>
+<p class="top"><a href="index.html">← strona główna Talentu</a></p>
 <div class="theme-switch" role="group" aria-label="Wybierz motyw strony">
 <button class="theme-btn" data-theme-btn="dark">Ciemny</button>
 <button class="theme-btn" data-theme-btn="sepia">Sepia</button>
@@ -56,18 +60,25 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 </div>
 </div>
 <h1>Reguła publikacyjna TLN-PLN</h1>
-<p>Stan dokumentacji: 27 grudnia 2026 r. W polskiej wersji Talentu kotwice miesięczne odzwierciedlają zmiany krajowych cen i przeciętnych wynagrodzeń względem bazy 100 w styczniu 1996 r. Od 1 stycznia 2027 r. kurs rozliczeniowy wyznacza data ogłoszenia kotwicy, zgodnie z TIP-0004.</p>
-<h2>1. Kotwice miesięczne</h2>
+<p>Aktualizacja z 1 stycznia 2027 r. W polskiej wersji Talentu kotwice miesięczne odzwierciedlają zmiany krajowych cen i przeciętnych wynagrodzeń względem bazy 100 w styczniu 1996 r. Od 1 stycznia 2027 r. kurs rozliczeniowy wyznacza data ogłoszenia kotwicy, zgodnie z TIP-0004.</p>
+<h2 id="dane">1. Kotwice miesięczne</h2>
 <p>Kotwica to średnia geometryczna dodatnich indeksów cen i płac, znormalizowanych do wspólnej bazy. Miesiąc obserwacji oznaczamy przez <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math>, a miesiąc bazowy przez <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mn>0</mn></msub></mrow></math>.</p>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>100</mn><mo>&#x000B7;</mo><msqrt><mrow><mfrac><mrow><msub><mi>I</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>I</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x000B7;</mo><mfrac><mrow><msub><mi>I</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>I</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></msqrt><mo>&#x0002E;</mo></mrow></math>
 <ul>
-<li><strong>Ceny.</strong> Aktualizator mnoży ostatni poziom indeksu cen przez miesięczny mnożnik CPI GUS z rejestru <code>first_prints_pln.json</code>. Jeden brakujący miesiąc może zostać uzupełniony przez przeniesienie poprzedniej dynamiki. Przy drugim kolejnym braku aktualizator przerywa uruchomienie bez dopisania nowych kotwic.</li>
+<li><strong>Ceny.</strong> Aktualizator mnoży ostatni poziom indeksu cen przez miesięczny mnożnik <a href="https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/miesieczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych-od-1982-roku/">CPI GUS</a> z <a href="prototyp/data/first_prints_pln.json">rejestru danych wejściowych</a>. Jeden brakujący miesiąc może zostać uzupełniony przez przeniesienie poprzedniej dynamiki. Przy drugim kolejnym braku aktualizator przerywa uruchomienie bez dopisania nowych kotwic.</li>
 <li><strong>Płace.</strong> Roczne przeciętne wynagrodzenia przypisane do lipca podlegają interpolacji logarytmicznej. Po końcu interpolacji kod przenosi ostatnią wartość indeksu płac. Roczna wartość może być oznaczona jako przybliżenie. Fundusz płac podzielony przez średnią kroczącą zatrudnienia (TIP-0001) był badany osobno i nie jest używany do obliczania opublikowanej serii. Do marca 2025 r. retrospektywny indeks płac wywodzi się z 12-miesięcznej średniej kroczącej logarytmicznie interpolowanych płac. Od kwietnia 2025 r. aktualizator dopisuje nowe kotwice na podstawie interpolacji bez dodatkowego 12-miesięcznego wygładzenia. Zachowujemy dotychczasowe wartości historyczne.</li>
 <li><strong>Kalendarz.</strong> Od 25. dnia miesiąca aktualizator oczekuje kotwicy za poprzedni miesiąc. Zautomatyzowany cykl publikacji pobiera aktualnie dostępną tabelę GUS. Planowane odcięcie danych 24. dnia o 12:00 wymaga udokumentowania dat faktycznej dostępności wejść.</li>
 </ul>
-<h2>2. Kurs rozliczeniowy obowiązujący przez miesiąc (TIP-0004)</h2>
+<h2 id="kurs">2. Kurs rozliczeniowy obowiązujący przez miesiąc (TIP-0004)</h2>
 <p>Należy rozróżnić miesiąc obserwacji, dzień ogłoszenia kotwicy i miesiąc obowiązywania wartości rozliczeniowej. Od stycznia 2027 r. stosujemy ostatnią kotwicę ogłoszoną <strong>przed pierwszym dniem miesiąca rozliczenia</strong> według czasu polskiego. Kurs w PLN za 1 TLN otrzymujemy, dzieląc kotwicę przez 100. Przy braku nowego ogłoszenia pozostaje poprzedni kurs. Nie zmieniamy kursu w trakcie rozpoczętego miesiąca ani wstecz. W przypadku kilku kotwic ogłoszonych tego samego dnia stosujemy kotwicę za najnowszy miesiąc obserwacji.</p>
-<p>Kotwicę za listopad 2026 r. (581,947, co odpowiada <strong>5,81947 PLN/TLN</strong>) opublikowano 25 grudnia 2026 r. Jest to pierwsza zapowiedziana wartość na styczeń 2027 r. Jeżeli przed 1 stycznia nie zostanie ogłoszony nowszy odczyt, obowiązuje przez cały styczeń. Ogłoszenie kolejnej wartości może zmienić kurs dopiero od początku kolejnego miesiąca.</p>
+<h3 id="styczen-2027">Jak sprawdzić kurs na styczeń 2027 r.?</h3>
+<ol>
+<li>W <a href="https://github.com/kurek0010/talent/blob/df654e81ea707bebe6a613218964e56f886b8b7d/prototyp/data/first_prints_pln.json">danych wejściowych z 25 grudnia</a> odszukaj listopad 2026 r. Wskaźnik cen wyniósł 99,8 przy bazie 100 w październiku. Z październikowego indeksu otrzymujemy 371,552 × 0,998 ≈ <strong>370,809</strong>.</li>
+<li>W <a href="https://github.com/kurek0010/talent/blob/df654e81ea707bebe6a613218964e56f886b8b7d/prototyp/data/processed/talent_anchors.csv">tabeli miesięcznej z tej publikacji</a> kolumna <code>I_w</code> od lipca do listopada ma wartość <strong>913,307</strong>. Do wyznaczenia lipcowego punktu użyto szacunku wynagrodzenia za 2026 r. Punktem wyjścia była <a href="https://eli.gov.pl/eli/MP/2026/192/ogl">płaca za 2025 r. według GUS</a> i dynamika wynagrodzeń w sektorze przedsiębiorstw z maja 2026 r. W rejestrze szacunek ma oznaczenie <code>proxy</code>.</li>
+<li>Oblicz √(370,809 × 913,307) ≈ <strong>581,947</strong>. Tę wartość znajdziesz w kolumnie <code>A</code>. Po podzieleniu jej przez 100 otrzymasz <strong>5,81947 zł za 1 TLN</strong>.</li>
+<li><a href="https://github.com/kurek0010/talent/commit/df654e81ea707bebe6a613218964e56f886b8b7d">Ogłoszenie z 25 grudnia 2026 r.</a> było ostatnim przed 1 stycznia 2027 r. Stąd ten sam kurs przez cały styczeń. W rejestrze publikacji pole <code>anchor</code> zawiera tysięczne części punktu indeksu, więc zapisano tam 581947.</li>
+</ol>
+<p><a href="https://github.com/kurek0010/talent/blob/main/prototyp/src/talent_update.py">Sprawdź kod aktualizatora</a> · <a href="index.html#dane">Wróć do przelicznika</a></p>
 <p>Źródłem ogłoszenia jest udostępniony, wersjonowany rejestr na publicznym <code>main</code>: <a href="https://github.com/kurek0010/talent/blob/main/prototyp/data/processed/talent_effective.json"><code>talent_effective.json</code></a>. Przelicznik i kalkulator na witrynie korzystają z tego rejestru. Aktualizacja witryny może wymagać czasu na synchronizację. Rejestr zawiera daty faktycznych cykli publikacji i utrwalone rozpoczęte miesiące; kontrola przed publikacją blokuje wysłanie nowego ogłoszenia przy zmianie daty i w ostatnich 15 minutach doby. Wartości historyczne i rozpoczęte okresy nie są nadpisywane. Symulacje do grudnia 2026 r. pozostają dotychczasowymi odczytami retrospektywnymi, a nie odtworzeniem kursów obowiązujących historycznie według tej nowej reguły.</p>
 <p><a href="https://github.com/kurek0010/talent/blob/main/TIP/TIP-0004-staly-kurs-miesieczny.md">Pełna reguła i testy TIP-0004</a>.</p>
 <h2>3. Wartości dzienne – odrębna demonstracja</h2>
@@ -80,17 +91,24 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <h2>5. Propozycje do dalszej oceny</h2>
 <p>W obecnym kodzie zmiana kotwicy o więcej niż 15% w dowolnym kierunku powoduje oznaczenie odczytu flagą <code>tryb_awaryjny</code>. Publikacja dekadowa, przełączenie na koszyk walut przy hiperinflacji i alarm rozbieżności źródeł są propozycjami. Częstsze ogłaszanie wartości mogłoby pomóc tylko przy odpowiednio aktualnych wejściach. Polski CPI i HICP częściowo opierają się na wspólnych danych, a rozbieżność dwóch wskaźników nie wskazuje, który zawiera błąd. <a href="https://ec.europa.eu/eurostat/cache/metadata/EN/prc_hicp_esmshi4_pl.htm">Metadane HICP dla Polski, §18.5.2</a></p>
 <p>Zmiany metody i źródeł przechodzą przez <a href="tip.html">procedurę TIP</a>. <a href="specyfikacja.html">Specyfikacja obliczeń</a> · <a href="https://github.com/kurek0010/talent/blob/main/POLITYKA_danych_v0.1.md">Polityka danych</a></p>
-<p class="gen">Strona wygenerowana automatycznie z pliku <code>strona/metodologia/regula_publikacyjna.md</code> w
-<a href="https://github.com/kurek0010/talent">repozytorium</a> —
-wersja markdown jest kanoniczna.</p>
+<p class="gen"><a href="index.html#metoda">Metoda i źródła</a> · <a href="kalkulator.html">Kalkulator</a> · <a id="source-text" href="https://github.com/kurek0010/talent/blob/main/strona/metodologia/regula_publikacyjna.md">Tekst źródłowy w repozytorium</a></p>
 <script>function setTheme(t,persist=true){
  document.documentElement.setAttribute('data-theme',t);
  if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
- document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.themeBtn===t));
+ document.querySelectorAll('.theme-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.themeBtn===t);
+  b.setAttribute('aria-pressed',String(b.dataset.themeBtn===t));
+ });
 }
 document.querySelectorAll('.theme-btn').forEach(b=>{
  b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
 });
-setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);</script>
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);
+if(location.protocol==='file:'){
+ const source=document.getElementById('source-text');
+ source.href='strona/metodologia/regula_publikacyjna.md';
+ source.textContent='Tekst źródłowy (Markdown)';
+}
+</script>
 </body>
 </html>

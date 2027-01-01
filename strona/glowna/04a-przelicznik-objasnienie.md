@@ -1,1 +1,1 @@
-Wybierz rok i miesiąc przeliczenia lub użyj przycisku „Dziś”. Od stycznia 2027 r. wartość Talentu ogłoszona w danym miesiącu obowiązuje przez cały następny miesiąc. Bez nowego ogłoszenia dotychczasowa wartość obowiązuje nadal. Wcześniejsze miesiące pokazują historyczne odczyty.
+Od stycznia 2027 r. przez cały miesiąc obowiązuje ostatni kurs ogłoszony przed jego rozpoczęciem. Wcześniejsze wartości to rekonstrukcja historyczna.

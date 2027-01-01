@@ -1,32 +1,32 @@
 # Talent — propozycja standardu rozliczania umów
 
-Talent to propozycja wspólnego standardu rozliczania umów dla osób prywatnych i przedsiębiorstw. W rozwijanej obecnie polskiej wersji opiera się na otwartej regule waloryzacji, która według uzgodnionej wcześniej zasady dzieli między strony wpływ zmian cen i przeciętnych wynagrodzeń. Strony przyjmują tę regułę dobrowolnie. Obecny zakres projektu to polska gospodarka i rozliczenia w PLN.
+Talent to wspólna miara dla osób prywatnych i firm, które rozliczają się po pewnym czasie. W polskiej wersji obie strony korzystają z tego samego indeksu zmian cen i przeciętnych wynagrodzeń. Kwoty zapisują w TLN, a płacą w złotych.
 
-Jawność reguły, danych i obliczeń ma umożliwiać niezależne odtworzenie wyniku oraz ocenę skutków przyjętej zasady.
+[Jak działa Talent?](jak-dziala-talent.md) · [Czym jest wartość?](czym-jest-wartosc.md) · [Dlaczego tylko ceny i wynagrodzenia?](dlaczego-ceny-i-place.md)
 
-## Co strony uzgadniają
+## Co się zmienia z upływem czasu?
 
 Przy płatności odroczonej od ustalenia kwoty do zapłaty może minąć rok lub kilka lat. W tym czasie zmieniają się ceny i dochody. Niezmieniona kwota pozwala kupić mniej, jeżeli ceny wzrosły, i może stanowić inną część dochodu płacącego niż w dniu zawarcia umowy.
 
-CPI, czyli wskaźnik cen towarów i usług konsumpcyjnych, pozwala porównać kwotę z ceną koszyka konsumpcyjnego. Przeciętna płaca daje drugi punkt odniesienia, którym jest relacja płatności do wynagrodzeń w gospodarce. Uczciwość oznacza tu przyjęcie przez obie strony jawnej zasady podziału skutków tych zmian, zanim nastąpią.
+CPI, czyli wskaźnik cen towarów i usług konsumpcyjnych, pozwala porównać kwotę z ceną koszyka konsumpcyjnego. Przeciętna płaca daje drugi punkt odniesienia, którym jest relacja płatności do wynagrodzeń w gospodarce. Talent nadaje obu tym zmianom równą wagę.
 
 ## Jak działa reguła
 
-Talent przyjmuje średnią geometryczną mnożników wzrostu cen i płac. Jeśli ceny wzrosną o 20%, a płace o 10%, mnożnik wyniesie √(1,20 × 1,10) ≈ 1,1489. Początkowa kwota 10 000 zł wzrosłaby do około 11 489 zł. Przy stałej kwocie byłoby to 10 000 zł, a przy waloryzacji CPI 12 000 zł. W skali logarytmicznej Talent leży dokładnie w połowie między zmianą cen i płac.
+Gdy ceny rosną o 4%, a płace o 5%, średnia geometryczna ich mnożników wynosi √(1,04 × 1,05) ≈ 1,044988. Kwota 10 000 zł wzrosłaby do 10 449,88 zł. Waloryzacja wyłącznie według cen dałaby 10 400 zł, a według płac 10 500 zł.
 
-CPI opisuje koszyk konsumpcyjny, a koszty produkcji konkretnej firmy mogą się zmieniać w innym tempie. Podobnie płaca przeciętna i dochód konkretnego kontrahenta mogą się rozchodzić. W kryzysie podział skutków uzgodniony z góry może ograniczyć obciążenie jednej ze stron i pomóc utrzymać współpracę. To hipoteza ekonomiczna wymagająca osobnego badania płynności i wypłacalności.
+CPI opisuje koszyk konsumpcyjny, a koszty produkcji konkretnej firmy mogą się zmieniać w innym tempie. Podobnie płaca przeciętna i dochód konkretnego kontrahenta mogą się rozchodzić. W kryzysie podział skutków zmian cen i płac może ograniczyć obciążenie jednej ze stron i pomóc utrzymać współpracę. To hipoteza ekonomiczna wymagająca osobnego badania płynności i wypłacalności.
 
 ## Gdzie można zastosować Talent?
 
 ### Pożyczki i płatności odroczone
 
-- **Pożyczka rodzinna.** Rodzice finansują część zakupu mieszkania dorosłego dziecka. Kapitał i harmonogram spłaty mogą zostać określone w TLN, a wypłata i spłata następują w złotych. Pożyczkobiorca rozlicza zobowiązanie według wartości obowiązującej w miesiącu wpłaty, a pożyczkodawca uczestniczy w zmianach cen i płac.
-- **Pożyczka koleżeńska.** Można uzgodnić zasadę rozliczenia środków na zakup samochodu, remont lub edukację. Nie każda drobna, krótkoterminowa pożyczka musi być waloryzowana.
-- **Płatność odroczona i faktura.** Gdy dostawa została wykonana, a zapłata nastąpi za kilka miesięcy lub w ratach, uzgodniona wcześniej jednostka może służyć do rozliczenia należności. Przy umowach B2B istotne pozostają koszty dostawcy, przepływy odbiorcy i przepisy dotyczące terminów zapłaty.
+- **Pożyczka rodzinna.** W [historii Oli](mieszkanie-z-pomoca-rodziny.md) mama i brat wspólnie pomagają w zakupie mieszkania. Ola może spłacać każde z nich w innym terminie. Ta sama kwota jest jej długiem i częścią [oszczędności pożyczkodawcy](pozyczanie-i-oszczedzanie.md).
+- **Pożyczka koleżeńska.** Ten sam indeks może służyć do rozliczenia pożyczki na zakup samochodu, remont lub edukację. Nie każda drobna, krótkoterminowa pożyczka musi być waloryzowana.
+- **Płatność odroczona i faktura.** Gdy dostawa została wykonana, a zapłata nastąpi za kilka miesięcy lub w ratach, Talent może służyć do rozliczenia należności. Przy umowach B2B istotne pozostają koszty dostawcy, przepływy odbiorcy i przepisy dotyczące terminów zapłaty.
 
 ### Rozliczenia rodzinne i majątkowe
 
-- **Spłata współwłaściciela.** Jeśli jedno z rodzeństwa przejmuje rodzinny dom, a drugie ma otrzymać spłatę w ciągu kilku lat, strony mogą uzgodnić początkową wartość należności i zasady jej późniejszego rozliczenia.
+- **Spłata współwłaściciela.** Jeśli jedno z rodzeństwa przejmuje rodzinny dom, a drugie ma otrzymać spłatę w ciągu kilku lat, należność można zapisać w TLN i pomniejszać o kolejne wpłaty.
 - **Wsparcie dzieci w różnych latach.** Rodzice mogą zapisać wartość przekazanych środków w TLN według miesiąca przekazania. Ułatwia to porównanie ekonomicznej skali pomocy udzielonej dzieciom w różnych okresach. Taka ewidencja nie tworzy sama z siebie długu ani nie zastępuje zasad rozliczeń spadkowych.
 - **Sukcesja firmy.** Przy wykupie udziałów ustępującego wspólnika lub członka rodziny w ratach TLN może być miarą odroczonej zapłaty za już ustaloną wartość udziałów. Sam indeks nie wycenia przedsiębiorstwa.
 
@@ -41,10 +41,10 @@ Jeżeli wkłady w kasie są waloryzowane według TLN, lecz aktywa kasy nie przyn
 ### Wieloletnie zobowiązania
 
 - **Najem i dzierżawa.** TLN może być jednym z punktów odniesienia przy ustalaniu zmian wynagrodzenia w długim okresie, z uwzględnieniem przepisów dotyczących konkretnej umowy.
-- **Renty umowne i długotrwałe wsparcie.** Wartość uzgodnionego świadczenia, na przykład na pokrycie kosztów opieki, można rozpatrywać w odniesieniu do zmian cen i płac. TLN nie zastępuje orzeczeń sądowych ani ustawowych zasad świadczeń.
-- **Stypendia i wieloletnie umowy o usługi.** Uzgodniona miara może służyć do określenia wartości przyszłych świadczeń, szczególnie gdy istotną część kosztów stanowią wynagrodzenia. W umowach zależnych głównie od cen materiałów, energii lub importu lepszy może być wskaźnik branżowy.
+- **Renty umowne i długotrwałe wsparcie.** Wartość świadczenia, na przykład na pokrycie kosztów opieki, można rozpatrywać w odniesieniu do zmian cen i płac. TLN nie zastępuje orzeczeń sądowych ani ustawowych zasad świadczeń.
+- **Stypendia i wieloletnie umowy o usługi.** Wspólna miara może służyć do określenia wartości przyszłych świadczeń, szczególnie gdy istotną część kosztów stanowią wynagrodzenia. W umowach zależnych głównie od cen materiałów, energii lub importu lepszy może być wskaźnik branżowy.
 
-## Ograniczenia zastosowania
+## Ograniczenia zastosowania {#ograniczenia}
 
 Przy zobowiązaniu wyrażonym w TLN strony powinny ustalić datę i kwotę początkową, zasady spłaty, wcześniej przyjętą wersję indeksu oraz sposób rozliczenia częściowych wpłat. [Art. 358¹ § 2 Kodeksu cywilnego](https://eli.gov.pl/api/acts/DU/2026/795/text/I/D20260795.pdf#page=35) przewiduje możliwość umownego ustalenia wysokości świadczenia według innego niż pieniądz miernika wartości. Nie przesądza to o dopuszczalności wszystkich opisanych konstrukcji ani ich skutkach podatkowych. Talent nie eliminuje ryzyka kredytowego i nie jest produktem, który automatycznie przynosi zwrot.
 

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="sepia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+ try{
+  var t=localStorage.getItem('tln-theme');
+  if(t!=='dark'&&t!=='sepia'&&t!=='light') t='sepia';
+  document.documentElement.setAttribute('data-theme',t);
+ }catch(e){document.documentElement.setAttribute('data-theme','sepia');}
+})();
+</script>
+<title>Dlaczego tylko ceny i wynagrodzenia? — Talent (TLN)</title>
+<style>
+:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#aab4be;--ac:#d4a017;--border:#2a323c}
+:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#695a44;--ac:#855311;--border:#ded0b0}
+:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#885709;--border:#e2ded4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:17px/1.65 Georgia,serif;padding:24px;max-width:830px;margin:0 auto;transition:background-color .2s,color .2s}
+h1{font-size:1.6em;margin:0 0 14px}
+h2{font-size:1.2em;margin:28px 0 10px;color:var(--ac)}
+h3{font-size:1.05em;margin:18px 0 8px}
+p,li{margin:0 0 10px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--card);border-radius:6px;padding:1px 6px}
+pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);padding:14px 16px;overflow-x:auto;margin:0 0 14px}
+pre code{background:none;padding:0}
+math{font-size:1.04em}
+math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
+@media(max-width:640px){body{padding:16px}}
+.table-wrap{max-width:100%;overflow-x:auto;margin-bottom:16px}
+body{overflow-wrap:anywhere}
+h2,h3{scroll-margin-top:16px}
+h2:target,h3:target{border-left:3px solid var(--ac);padding-left:12px}
+table{overflow-wrap:normal;border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:normal}
+a{color:var(--ac)}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+em{color:var(--mut)}
+blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut);margin:0 0 12px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.top{font-size:.9em;margin:0}
+.theme-switch{display:flex;gap:6px;flex-shrink:0}
+.theme-btn{background:var(--border);color:var(--mut);border:1px solid transparent;border-radius:6px;padding:5px 11px;font:.8em/1.2 Georgia,serif;cursor:pointer;white-space:nowrap}
+.theme-btn:hover{color:var(--tx)}
+.theme-btn.active{border-color:var(--ac);color:var(--ac)}
+.gen{color:var(--mut);font-size:.78em;border-top:1px solid var(--border);margin-top:30px;padding-top:12px}
+</style>
+</head>
+<body>
+<div class="topbar">
+<p class="top"><a href="index.html">← strona główna Talentu</a></p>
+<div class="theme-switch" role="group" aria-label="Wybierz motyw strony">
+<button class="theme-btn" data-theme-btn="dark">Ciemny</button>
+<button class="theme-btn" data-theme-btn="sepia">Sepia</button>
+<button class="theme-btn" data-theme-btn="light">Jasny</button>
+</div>
+</div>
+<h1>Dlaczego tylko ceny i wynagrodzenia?</h1>
+<p>Czy do pożyczki na mieszkanie warto dodać cenę złota, kurs euro albo indeks giełdowy? Odpowiedź zależy od tego, co chcemy zachować przez lata.</p>
+<p><strong>Ceny</strong> pomagają oszacować, ile kupi osoba, która odzyska pieniądze. <strong>Płace</strong> pomagają oszacować, jak dużą część przeciętnego wynagrodzenia pochłonie spłata. Oba pytania pojawiają się przy zwykłej pożyczce w złotych. Stąd wybór tych dwóch danych.</p>
+<h2>Kiedy inna miara może być lepsza?</h2>
+<p>Jeśli wykonawca zobowiązał się dostarczyć miedziane przewody, znaczenie ma cena miedzi. Jeśli ktoś odkłada na czesne w euro, liczy się kurs euro. Indeks cen akcji pomaga śledzić wartość wybranego portfela. W każdej z tych sytuacji można wskazać konkretny wydatek lub składnik majątku.</p>
+<p>Dla Oli i jej mamy wzrost ceny złota mógłby podnieść spłatę nawet wtedy, gdyby ceny ich zakupów i płace stały w miejscu. Każdy dodatkowy składnik wymaga więc odpowiedzi na pytanie, jaki wspólny problem rozwiązuje. Z tego samego powodu sam Talent może być słabą miarą kosztu konkretnego mieszkania.</p>
+<h2 id="pilot">Co pokazało porównanie z metalami, walutami i akcjami?</h2>
+<p>Wzięliśmy 51 par lat z polskimi danymi. Dla każdej pary porównaliśmy, o ile zmalała siła nabywcza spłaty i o ile wzrósł jej udział w dochodzie. Zapisaliśmy większą z tych dwóch niekorzystnych zmian, a gdy żadna nie wystąpiła, wpisaliśmy zero. Następnie dla każdej reguły wybraliśmy najgorszy wynik. <strong>Im mniej, tym lepiej według tego kryterium.</strong></p>
+<p>W wersji opartej na cenach i płacach największe pogorszenie wyniosło <strong>1,13%</strong>. Dla samych cen było to <strong>2,18%</strong>, dla samych płac <strong>2,57%</strong>. Sprawdziliśmy też 8 dodatkowych wskaźników z 3 różnymi wagami. W żadnym z tych 24 wariantów dodatkowy składnik nie obniżył najgorszego wyniku w pełnej próbie.</p>
+<div class="table-wrap" role="region" aria-label="Tabela" tabindex="0"><table>
+<thead>
+<tr>
+<th>Dodatek do cen i płac</th>
+<th style="text-align: right;">Waga 5%</th>
+<th style="text-align: right;">Waga 10%</th>
+<th style="text-align: right;">Waga 20%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Złoto</td>
+<td style="text-align: right;">1,22%</td>
+<td style="text-align: right;">1,31%</td>
+<td style="text-align: right;">3,88%</td>
+</tr>
+<tr>
+<td>Miedź</td>
+<td style="text-align: right;">1,72%</td>
+<td style="text-align: right;">2,93%</td>
+<td style="text-align: right;">5,30%</td>
+</tr>
+<tr>
+<td>Srebro</td>
+<td style="text-align: right;">1,67%</td>
+<td style="text-align: right;">3,14%</td>
+<td style="text-align: right;">9,03%</td>
+</tr>
+<tr>
+<td>Aluminium</td>
+<td style="text-align: right;">1,72%</td>
+<td style="text-align: right;">2,93%</td>
+<td style="text-align: right;">6,19%</td>
+</tr>
+<tr>
+<td>Koszyk czterech metali</td>
+<td style="text-align: right;">1,48%</td>
+<td style="text-align: right;">2,46%</td>
+<td style="text-align: right;">4,40%</td>
+</tr>
+<tr>
+<td>Dolar amerykański</td>
+<td style="text-align: right;">1,26%</td>
+<td style="text-align: right;">2,02%</td>
+<td style="text-align: right;">3,52%</td>
+</tr>
+<tr>
+<td>Euro</td>
+<td style="text-align: right;">1,70%</td>
+<td style="text-align: right;">2,89%</td>
+<td style="text-align: right;">5,23%</td>
+</tr>
+<tr>
+<td>Ceny akcji w USA</td>
+<td style="text-align: right;">1,71%</td>
+<td style="text-align: right;">2,68%</td>
+<td style="text-align: right;">6,61%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Przy wadze złota 10% ceny i płace mają po 45%. Wszystkie dodatkowe wskaźniki wyrażamy w złotych. Liczby w tabeli opisują pogorszenie sytuacji jednej ze stron, a nie stopy zwrotu z metali, walut czy akcji.</p>
+<h2>Co zmienia wniosek?</h2>
+<p>Najwięcej zależy od jednej pary lat. W latach 2021–2022 w modelu Talentu siła nabywcza zwrotu spadła o 1,04%, a relacja spłaty do dochodu wzrosła o 1,13%. Spłata pochłaniająca wcześniej 10% dochodu zajęłaby około 10,11%.</p>
+<p><strong>Po pominięciu tej jednej pary lepiej wypadają same ceny.</strong> Ich najgorszy wynik to 0,22%, a Talentu 0,75%. Także jeśli zamiast najgorszego przypadku policzyć średnią dla wszystkich 51 par, same ceny osiągają około 0,05% wobec 0,06% dla Talentu. Z kolei w samych latach 2011–2020 warianty z domieszką 10% miedzi i 10% euro wypadły według maksimum lepiej od Talentu.</p>
+<p>To mały pilotaż. Badane okresy zachodzą na siebie. Wynik uzasadnia pozostawienie prostej reguły do dalszych prób. Przy innym celu, w innym kraju albo w dłuższym kryzysie przewagę może mieć inna miara.</p>
+<h2 id="wagi">Dlaczego oba składniki ważą tyle samo?</h2>
+<p>Równe traktowanie cen i płac jest założeniem. Jeśli zamiana obu zmian miejscami ma dawać tę samą kwotę, identyczne zmiany mają być w pełni zachowane, a dwa kolejne okresy mają się składać w jeden, otrzymujemy <a href="whitepaper.html#srednia">średnią geometryczną</a>.</p>
+<p>Dla jednej płatności, przy przyjętej w projekcie <a href="whitepaper.html#odchylenia">mierze odchyleń od cen i płac</a>, ta średnia daje najmniejsze możliwe większe odchylenie. Gdy ceny wyprzedzają płace, jest jedynym takim rozwiązaniem. Gdy płace wyprzedzają ceny, ten sam minimalny wynik dają też pozostałe mnożniki między wzrostem cen a wzrostem płac. W przykładzie ze strony głównej tę własność ma każda kwota od 10 400 do 10 500 zł.</p>
+<p>Dowód dotyczy sposobu łączenia dwóch wybranych wskaźników. Osobną kwestią pozostaje, czy dobrze reprezentują potrzeby konkretnych ludzi. <a href="walidacja_wag_talenta.html">Badanie innych wag, rat i faktur</a> pokazuje, jak wynik zależy od harmonogramu i celu porównania.</p>
+<h2 id="dane">Jak odtworzyć pilotaż?</h2>
+<p>Porównujemy jedną płatność, bez odsetek, opłat i podatków, zakładając pełną spłatę. Używamy rocznych średnich. Miesięczne rozliczenia według <a href="regula_publikacyjna.html#kurs">reguły publikacyjnej</a> mają osobny kalendarz.</p>
+<p>W każdym okresie dzielimy poziom końcowy przez początkowy. Oznaczmy mnożnik cen przez C, płac brutto przez W, dodatkowego wskaźnika przez X, a dochodu rozporządzalnego na osobę przez H. Ten ostatni pochodzi z innej statystyki niż płace, choć jest z nimi powiązany. Wprowadzamy go wyłącznie do oceny obciążenia spłatą. Dla udziału dodatku a mnożnik spłaty R wynosi</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msqrt><mrow><mi>C</mi><mi>W</mi></mrow></msqrt><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>1</mn><mo>&#x02212;</mo><mi>a</mi></mrow></msup><msup><mi>X</mi><mi>a</mi></msup><mo>&#x0002E;</mo></mrow></math>
+<p>Wynik dla jednej pary lat liczymy w procentach jako</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>100</mn><mo>&#x000D7;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><mi>R</mi><mo>&#x0002F;</mo><mi>C</mi><mo>&#x0002C;</mo><mi>R</mi><mo>&#x0002F;</mo><mi>H</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+<p>Pierwszy ułamek odnosi spłatę do koszyka, drugi do dochodu. W tej próbie mierzymy bezpośrednio procentową utratę siły nabywczej. Formalny dowód w projekcie korzysta z odwrotnego ilorazu C/R i z płac zamiast dochodu.</p>
+<p>Porównujemy wszystkie pary lat osobno w blokach 2011–2020 (45 par) i 2021–2024 (6 par). Zachowujemy przerwę ze względu na zmianę podstawy uogólniania danych GUS. Dodatkowe wyniki obejmują porównania rok do roku oraz pomocniczą próbę z płacami zamiast dochodu.</p>
+<p><a href="materialy/pilot-skladnikow/dane.csv">Pobierz dane roczne (CSV)</a> i <a href="materialy/pilot-skladnikow/analiza.py">skrypt obliczeniowy</a> do jednego katalogu. Uruchom w nim <code>python3 analiza.py</code> i porównaj <a href="materialy/pilot-skladnikow/wyniki.txt">pełny wydruk</a>. Pliki wystarczają do powtórzenia rachunku bez dostępu do sieci.</p>
+<ul>
+<li><a href="https://github.com/kurek0010/talent/blob/main/prototyp/src/regret_poland.py">Ceny i płace w badaniu polskim</a>, <a href="https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/przecietne-miesieczne-wynagrodzenie-w-gospodarce-narodowej-w-latach-1950-2025,2,1.html">tabela wynagrodzeń GUS</a> oraz <a href="https://github.com/kurek0010/talent/blob/main/prototyp/src/walidacja_wag.py">dochody w walidacji wag</a>. Źródłem dochodów jest wykres 1 w <a href="https://stat.gov.pl/files/gfx/portalinformacyjny/pl/defaultaktualnosci/5486/9/23/1/budzety_gospodarstw_domowych_2024.pdf">raporcie GUS za 2024 r.</a>.</li>
+<li><a href="https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx">Dane Banku Światowego</a>, arkusz „Monthly Prices”, ceny metali w USD z wydania z 2 grudnia 2026 r. Koszyk jest średnią geometryczną czterech cen po przeliczeniu na złote.</li>
+<li><a href="https://fred.stlouisfed.org/series/SPASTT01USM661N">Ceny akcji w USA bez dywidend</a>, <a href="https://fred.stlouisfed.org/series/DEXUSEU">kurs dolara za euro</a> i <a href="https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/archiwum-kursow-srednich-tabela-a/">kursy NBP</a>. Miesięczne średnie w dolarach mnożymy przez średni kurs dolara w złotych w tym samym miesiącu, a potem uśredniamy 12 miesięcy. Kurs euro w złotych jest w tym ujęciu przybliżony.</li>
+</ul>
+<p class="gen"><a href="index.html#metoda">Metoda i źródła</a> · <a href="kalkulator.html">Kalkulator</a> · <a id="source-text" href="https://github.com/kurek0010/talent/blob/main/strona/artykuly/dlaczego-ceny-i-place.md">Tekst źródłowy w repozytorium</a></p>
+<script>function setTheme(t,persist=true){
+ document.documentElement.setAttribute('data-theme',t);
+ if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
+ document.querySelectorAll('.theme-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.themeBtn===t);
+  b.setAttribute('aria-pressed',String(b.dataset.themeBtn===t));
+ });
+}
+document.querySelectorAll('.theme-btn').forEach(b=>{
+ b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
+});
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);
+if(location.protocol==='file:'){
+ const source=document.getElementById('source-text');
+ source.href='strona/artykuly/dlaczego-ceny-i-place.md';
+ source.textContent='Tekst źródłowy (Markdown)';
+}
+</script>
+</body>
+</html>

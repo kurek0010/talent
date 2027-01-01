@@ -14,11 +14,11 @@
 </script>
 <title>Ceny i płace w umowie — porównanie wag — Talent (TLN)</title>
 <style>
-:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#8b949e;--ac:#d4a017;--border:#2a323c}
-:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#7a6a52;--ac:#9c6b1f;--border:#ded0b0}
-:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#a8720b;--border:#e2ded4}
+:root[data-theme="dark"]{--bg:#0f1419;--card:#1a2129;--tx:#e8e6e3;--mut:#aab4be;--ac:#d4a017;--border:#2a323c}
+:root[data-theme="sepia"]{--bg:#f2e8d5;--card:#fbf3e3;--tx:#3a2f1e;--mut:#695a44;--ac:#855311;--border:#ded0b0}
+:root[data-theme="light"]{--bg:#faf9f6;--card:#ffffff;--tx:#1c1c1c;--mut:#6b6b6b;--ac:#885709;--border:#e2ded4}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.65 Georgia,serif;padding:24px;max-width:900px;margin:0 auto;transition:background-color .2s,color .2s}
+body{background:var(--bg);color:var(--tx);font:17px/1.65 Georgia,serif;padding:24px;max-width:830px;margin:0 auto;transition:background-color .2s,color .2s}
 h1{font-size:1.6em;margin:0 0 14px}
 h2{font-size:1.2em;margin:28px 0 10px;color:var(--ac)}
 h3{font-size:1.05em;margin:18px 0 8px}
@@ -29,8 +29,12 @@ pre{background:var(--card);border-radius:8px;border-left:3px solid var(--ac);pad
 pre code{background:none;padding:0}
 math{font-size:1.04em}
 math[display="block"]{display:block;margin:16px 0 20px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0;text-align:center}
-@media(max-width:640px){body{padding:16px}table{display:block;max-width:100%;overflow-x:auto}}
-table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
+@media(max-width:640px){body{padding:16px}}
+.table-wrap{max-width:100%;overflow-x:auto;margin-bottom:16px}
+body{overflow-wrap:anywhere}
+h2,h3{scroll-margin-top:16px}
+h2:target,h3:target{border-left:3px solid var(--ac);padding-left:12px}
+table{overflow-wrap:normal;border-collapse:collapse;width:100%;margin:0 0 16px;font-size:.92em}
 th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
 th{color:var(--mut);font-weight:normal}
 a{color:var(--ac)}
@@ -48,7 +52,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 </head>
 <body>
 <div class="topbar">
-<p class="top"><a href="index.html">← strona główna Talenta</a></p>
+<p class="top"><a href="index.html">← strona główna Talentu</a></p>
 <div class="theme-switch" role="group" aria-label="Wybierz motyw strony">
 <button class="theme-btn" data-theme-btn="dark">Ciemny</button>
 <button class="theme-btn" data-theme-btn="sepia">Sepia</button>
@@ -66,7 +70,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <p><strong>Talent daje najmniejsze maksymalne odchylenie według miary z whitepaperu.</strong> W pełnej próbie największy „żal” wyniósł 17,43% dla Talenta, 18,95% dla średniej arytmetycznej i 27,26% dla każdej z nierównych wag. Te wartości są takie same dla faktury i rat, ponieważ w każdym harmonogramie występuje okres z największą rozbieżnością cen i płac. Do oceny płynności używamy osobnej miary. <a href="whitepaper.html">Definicja żalu w whitepaperze</a></p>
 <p><strong>W oknach z danymi o dochodzie GUS obie średnie 50/50 były do siebie zbliżone.</strong> Przykładowo przy ratach 5% mediana najwyższego obciążenia w umowie wyniosła 37,84% dochodu dla Talenta i 37,85% dla średniej arytmetycznej. Mediana realnych wpływów wierzyciela to odpowiednio 103,82% i 103,91% wartości harmonogramu bazowego. Przy przeciętnym dochodzie GUS faktura 2021–2022 oparta na Talencie pochłania 101,13% modelowego budżetu kupującego, wobec 101,05% przy budżecie zmieniającym się tak jak płace. Realna wartość wpływu sprzedawcy w obu przypadkach to 98,96% kwoty bazowej.</p>
 <p><strong>Najmniejsza skrajna luka zależy od umowy, zakresu próby i założeń o dochodzie.</strong> Poniżej największa luka którejkolwiek ze stron w badanych oknach przy obu szokach i rezerwie 5%. Kwoty podano w złotych o sile nabywczej z początku umowy, zaokrąglone do pełnego złotego. Maksima dla różnych metod mogą przypadać w innych oknach.</p>
-<table>
+<div class="table-wrap" role="region" aria-label="Tabela" tabindex="0"><table>
 <thead>
 <tr>
 <th>Reguła</th>
@@ -127,7 +131,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <td style="text-align: right;">81 886</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li><strong>Częstość i wielkość luki mogą prowadzić do różnych wyborów.</strong> W pełnej próbie rat 5% waga 75/25 obniża największą lukę którejkolwiek ze stron z 85 581 do 82 096 zł względem Talenta. Jednocześnie luka wierzyciela pojawia się w 57,72% okien wobec 24,88% dla Talenta. W próbie 51 okien z dochodem GUS nominał ma najniższą skrajną lukę przy ratach 5%, lecz luka wierzyciela występuje w 100% okien wobec 49,02% dla Talenta. To odsetki symulowanych okien, często nakładających się na siebie.</li>
 <li><strong>Krótkie umowy mogą przesądzać o maksimum.</strong> Gdy w pełnej próbie ograniczymy początki umów do lat od 1999 r. i horyzonty do 5–30 lat, w tym samym scenariuszu najniższą skrajną lukę daje CPI dla obu harmonogramów. Dla faktury jest to 14 890 zł wobec 18 241 zł w Talencie, a dla rat 5% odpowiednio 12 617 i 14 763 zł. W tej próbie jest po 231 okien na harmonogram.</li>
@@ -135,7 +139,7 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 </ul>
 <h2>Odtwórz obliczenie z komunikatów GUS</h2>
 <p>Załóżmy jedną płatność bazową <strong>10 000 zł</strong> i roczną regułę przykładową v1. Porównujemy średnie za lata 2021 i 2022 według komunikatów dostępnych na <strong>1 marca 2023 r.</strong> Do tego rachunku bierzemy roczny CPI ogłoszony bezpośrednio przez GUS. Symulacja historyczna korzysta z poziomów CPI z szeregu OECD/FRED, a miesięczny prototyp ma własny kalendarz i szeregi wejściowe.</p>
-<table>
+<div class="table-wrap" role="region" aria-label="Tabela" tabindex="0"><table>
 <thead>
 <tr>
 <th>Wejście</th>
@@ -164,24 +168,31 @@ blockquote{border-left:3px solid var(--border);padding-left:14px;color:var(--mut
 <td><a href="https://eli.gov.pl/eli/MP/2023/171/ogl">M.P. 2023 poz. 171</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Mnożnik cen to 114,4 ÷ 100 = 1,144. Mnożnik płac to 6 346,15 ÷ 5 662,53. Mnożymy 10 000 zł przez pierwiastek z iloczynu tych dwóch mnożników i zaokrąglamy dopiero końcową kwotę do grosza. Otrzymujemy <strong>11 323,04 zł</strong>. Wartości z komunikatów i wszystkie formuły są zapisane w <a href="materialy/odtworzenie-talenta-2021-2022.xlsx">arkuszu kontrolnym</a>.</p>
 <h2>Odtwórz badanie</h2>
 <p>W katalogu repozytorium uruchom Python 3.10 lub nowszy. Skrypt wypisuje tabele i opcjonalnie zapisuje 75 285 wierszy CSV z wynikami wszystkich harmonogramów, scenariuszy i reguł. Ścieżka wyjściowa musi wskazywać nowy plik. Dane potrzebne do obliczeń są w repozytorium.</p>
 <pre><code class="language-bash">python3 prototyp/src/walidacja_wag.py --csv wyniki-wag.csv
 </code></pre>
 <p><a href="https://github.com/kurek0010/talent/blob/main/prototyp/src/walidacja_wag.py">Kod porównania</a> · <a href="https://github.com/kurek0010/talent/blob/main/prototyp/src/walidacja_pl.py">Model przepływów</a></p>
-<p class="gen">Strona wygenerowana automatycznie z pliku <code>materialy/walidacja_wag_talenta.md</code> w
-<a href="https://github.com/kurek0010/talent">repozytorium</a> —
-wersja markdown jest kanoniczna.</p>
+<p class="gen"><a href="index.html#metoda">Metoda i źródła</a> · <a href="kalkulator.html">Kalkulator</a> · <a id="source-text" href="https://github.com/kurek0010/talent/blob/main/materialy/walidacja_wag_talenta.md">Tekst źródłowy w repozytorium</a></p>
 <script>function setTheme(t,persist=true){
  document.documentElement.setAttribute('data-theme',t);
  if(persist)try{localStorage.setItem('tln-theme',t);}catch(e){}
- document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.themeBtn===t));
+ document.querySelectorAll('.theme-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.themeBtn===t);
+  b.setAttribute('aria-pressed',String(b.dataset.themeBtn===t));
+ });
 }
 document.querySelectorAll('.theme-btn').forEach(b=>{
  b.addEventListener('click',()=>setTheme(b.dataset.themeBtn));
 });
-setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);</script>
+setTheme(document.documentElement.getAttribute('data-theme')||'sepia',false);
+if(location.protocol==='file:'){
+ const source=document.getElementById('source-text');
+ source.href='materialy/walidacja_wag_talenta.md';
+ source.textContent='Tekst źródłowy (Markdown)';
+}
+</script>
 </body>
 </html>

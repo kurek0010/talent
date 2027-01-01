@@ -8,6 +8,18 @@ Talent to propozycja wspólnego, dobrowolnie przyjmowanego standardu rozliczania
 
 Nie. To jednostka rozliczeniowa. W polskim wariancie kwotę wyrażoną w TLN przelicza się na złote i płaci w PLN.
 
+## Czy można oszczędzać w Talentach?
+
+Kiedy pożyczasz komuś własne pieniądze, Twoją należność można zapisać w TLN. Indeks określa sposób obliczenia zwrotu. Sam zapis nie jest lokatą i nie gwarantuje spłaty ani zachowania siły nabywczej. [Porównaj historyczne wyniki z obligacjami i wzrostem cen](../artykuly/pozyczanie-i-oszczedzanie.md#porownanie).
+
+## Jak spłacać kilka osób w rodzinie?
+
+W [kalkulatorze rodzinnym](../kalkulatory/rodzina.md) wpisz każdą pożyczkę osobno. Jeśli warunki pożyczek na to pozwalają, możesz dzielić wpłaty w różny sposób. Spłata dla jednej osoby pomniejsza tylko jej należność. [Zobacz przykład zakupu mieszkania](../artykuly/mieszkanie-z-pomoca-rodziny.md).
+
+## Dlaczego uwzględniamy ceny i płace, a pomijamy złoto albo kursy walut?
+
+Ceny opisują siłę nabywczą zwrotu, a płace pomagają ocenić ciężar spłaty. [Porównanie z dodatkowymi składnikami](../artykuly/dlaczego-ceny-i-place.md#pilot) pokazuje wyniki i ograniczenia próby z metalami, walutami i indeksem cen akcji.
+
 ## Od czego zależy kwota spłaty?
 
 Mnożnik waloryzacji jest średnią geometryczną zmian cen i przeciętnych płac. Gdy płace rosną szybciej od cen, kwota indeksowana rośnie szybciej, niż wynikałoby z CPI. Gdy ceny rosną szybciej od płac, spłata według TLN jest niższa od spłaty według CPI. Połowa realnej zmiany płac oznacza tu połowę zmiany **logarytmicznej**. Wzór wyznacza samą waloryzację kwoty. [Wzór i dowód](../metodologia/whitepaper.md)
@@ -24,11 +36,11 @@ Tak. Gdy ceny rosną szybciej niż płace, rośnie obciążenie w stosunku do pr
 
 ## Czy Talent jest niezależny od państwa i banków centralnych?
 
-Nie w sensie niezależności od skutków ich decyzji. Polityka gospodarcza może wpływać na ceny, płace i wskaźniki. Wartość Talentu ma wynikać z określonych źródeł i jawnej metody, nie z dowolnej decyzji podejmowanej dla wygody stron konkretnej umowy. Zmiany metodologii powinny być jawne; strony powinny wskazać uzgodnioną wersję reguły.
+Żadna ze stron nie wyznacza kursu na potrzeby własnej umowy. Wynik można odtworzyć z opublikowanych danych i wzoru. Na ceny i wynagrodzenia wpływają jednak również decyzje instytucji państwowych i banków centralnych. Ważne są też źródła danych, moment publikacji i wersja metody. [Reguła publikacyjna](../metodologia/regula_publikacyjna.md)
 
 ## Czy pożyczka w Talentach jest nieoprocentowana?
 
-Strony mogą uzgodnić zerowe odsetki od zobowiązania wyrażonego w TLN. Kwota w PLN nadal zależy od zmian wartości jednostki. Przy wzroście płac realnych może powstać zwrot powyżej inflacji, przy ich spadku poniżej inflacji. Odsetki i opłaty, jeśli występują, są odrębnymi elementami warunków umowy.
+Pożyczka w TLN może być udzielona bez odsetek. Kwota w PLN nadal zależy od zmian wartości jednostki. Przy wzroście płac realnych może powstać zwrot powyżej inflacji, przy ich spadku poniżej inflacji. Odsetki i opłaty, jeśli występują, są odrębnymi elementami warunków umowy.
 
 ## Kiedy ogłoszona wartość Talentu zaczyna obowiązywać?
 
@@ -46,15 +58,15 @@ Aktualizator korzysta z jednego źródła CPI. Przy jednym brakującym miesiącu
 
 ## Czy każdy może zweryfikować wartość Talentu?
 
-Publiczny kod i dane pozwalają sprawdzić, jak wynik zależy od wejść. Pełne odtworzenie konkretnej publikacji wymaga także dokładnej migawki użytych danych, wersji kodu i informacji o chwili publikacji. Archiwum wiążące te elementy z każdym odczytem pozostaje do ukończenia. [Weryfikacja obliczeń](../../dla_agenta.html)
+Publiczny kod i dane pozwalają sprawdzić, jak wynik zależy od wejść. Pełne odtworzenie konkretnej publikacji wymaga także dokładnej migawki użytych danych, wersji kodu i informacji o chwili publikacji. Archiwum wiążące te elementy z każdym odczytem pozostaje do ukończenia. [Przykład ze stycznia 2027 r.](../metodologia/regula_publikacyjna.md#styczen-2027) · [Weryfikacja obliczeń](../../dla_agenta.html)
 
 ## Jakie wyniki dały testy historyczne?
 
 W polskiej próbie z lat 1989–2024 maksimum projektowej miary żalu wyniosło 10,4% dla horyzontów 3, 5, 10, 20 i 30 lat, przy założeniach historycznego szeregu płac. Roczne poziomy zweryfikowano w GUS, a porównywalność przy zmianie definicji w 1999 r. wymaga dalszej weryfikacji. W próbie USA z tymi samymi horyzontami uzyskano 6,1% dla CPI i płac z lat 1939–2025 oraz 19,7% dla CPI i PKB na osobę z lat 1929–2025. Wyniki dotyczą symulacji opartych na danych historycznych i miarze przyjętej w projekcie. Nie dowodzą, że Talent zmniejsza niewypłacalność ani zawsze poprawia sytuację obu stron. [Raport polski](../../materialy/wyniki_kruche_gospodarki.md) · [Raport USA](../../materialy/wyniki_test_stulecia_usa.md)
 
-## Co strony musiałyby uzgodnić w umowie?
+## Co warto zapisać w umowie?
 
-Przykładowa konstrukcja wiąże zmianę kwoty w PLN z ilorazem dwóch odczytów TLN-PLN. Wymaga wskazania serii, wersji reguły, miesięcy właściwych dla terminów, postępowania w razie braku publikacji, wcześniejszej spłaty oraz odsetek lub opłat. Wzorzec klauzuli i jego weryfikacja prawna oraz podatkowa są osobnymi pracami.
+Przykładowa konstrukcja wiąże zmianę kwoty w PLN z ilorazem dwóch odczytów TLN-PLN. Wymaga wskazania serii, wersji reguły, miesięcy właściwych dla terminów, postępowania w razie braku publikacji, wcześniejszej spłaty oraz odsetek lub opłat. Wzorzec klauzuli i jego weryfikacja prawna oraz podatkowa są osobnymi pracami. [Podstawa prawna i ograniczenia](../artykuly/wprowadzenie.md#ograniczenia)
 
 ## Czy Talent można stosować między gospodarkami i walutami?
 

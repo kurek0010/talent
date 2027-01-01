@@ -1,5 +1,7 @@
-## Kalkulator waloryzacji umowy
+## Sprawdź własne liczby
 
-Porównaj rozliczenie faktury, sprawdź historyczną spłatę pożyczki przy różnych zasadach waloryzacji albo oblicz pozostałe saldo własnej pożyczki na podstawie dokonanych wpłat. Terminy rozliczeń wybierasz w skali miesięcy.
-
-[**Faktura**](../../kalkulator.html#faktura) · [**Pożyczki archiwalne**](../../kalkulator.html#pozyczki-archiwalne) · [**Pożyczka – rozliczenie spłat**](../../kalkulator.html#rozliczenie-pozyczki)
+- [Porównaj raty pożyczki](../../kalkulator.html#pozyczki-archiwalne) z ratami przy stałym oprocentowaniu.
+- [Oblicz saldo pożyczki](../../kalkulator.html#rozliczenie-pozyczki) po swoich wpłatach.
+- [Rozlicz pożyczki w rodzinie](../kalkulatory/rodzina.md) dla kilku osób.
+- [Porównaj oszczędności](../artykuly/pozyczanie-i-oszczedzanie.md#porownanie) z obligacjami i zmianą cen.
+- [Przelicz fakturę](../../kalkulator.html#faktura) według cen i TLN.
